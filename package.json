@@ -1,1 +1,22 @@
-{"name":"autoflow-company","private":true,"scripts":{"start":"node server.js"}}
+{
+  "name": "autoflow-company",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "sync:shared": "node scripts/sync-shared.mjs",
+    "check:shared": "node scripts/sync-shared.mjs --check",
+    "test": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "@autoflow/design-tokens": "file:vendor/autoflow-design-tokens",
+    "@autoflow/ui": "file:vendor/autoflow-ui",
+    "@autoflow/icons": "file:vendor/autoflow-icons",
+    "@autoflow/utils": "file:vendor/autoflow-utils"
+  },
+  "overrides": {
+    "@autoflow/design-tokens": "file:vendor/autoflow-design-tokens",
+    "@autoflow/icons": "file:vendor/autoflow-icons",
+    "@autoflow/utils": "file:vendor/autoflow-utils",
+    "@autoflow/ui": "file:vendor/autoflow-ui"
+  }
+}

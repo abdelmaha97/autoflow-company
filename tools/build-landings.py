@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""Generate the six AutoFlow system landing pages into systems/*.html.
+
+Source of truth for landing copy. Re-run after editing:
+    python3 tools/build-landings.py
+
+Guardrails (strategic plan 2026-12-28): six public systems only (no Market;
+Rent is the internal seventh — never add it here or link it publicly),
+no prices, no WhatsApp-AI-live claims, no Mohamed face/persona,
+Arabic first with full English, IBM Plex, blue/white.
+"""
+import html
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "systems")
+
+SYSTEMS = [
+    {
+        "slug": "usa",
+        "name": "AutoFlow USA",
+        "demo": "https://autoflow-web-production-772c86d8.up.railway.app",
+        "sector_ar": "معارض استيراد السيارات الأمريكية",
+        "sector_en": "US-import car showrooms",
+        "hook_ar": "لسّا تحسب تكلفة الاستيراد في Excel وتتابع الشحنات في الدفاتر؟",
+        "hook_en": "Still calculating import costs in Excel and tracking shipments in notebooks?",
+        "desc_ar": "من الشراء والشحن حتى البيع: تكلفة الاستيراد، عروض الأسعار، ومتابعة العملاء والسيارات في نظام واحد بالعربية.",
+        "desc_en": "From purchase and shipping to sale: import costs, price quotes, and customer and vehicle tracking in one Arabic-first system.",
+        "benefits": [
+            ("حاسبة تكلفة الاستيراد", "Import-cost calculator",
+             "احسب التكلفة الكاملة للسيارة من المزاد حتى باب المعرض، وأصدر عرض سعر PDF واضح للعميل.",
+             "Calculate the full landed cost from auction to your showroom door, and issue a clear PDF quote for the customer."),
+            ("تتبّع السيارات والشحن", "Vehicle & shipping tracking",
+             "كل سيارة وحالتها ومرحلة شحنها في مكان واحد، بدل ملفات متناثرة ومحادثات ضائعة.",
+             "Every vehicle, its status and shipping stage in one place, instead of scattered files and lost chats."),
+            ("معرض رقمي عام", "Public digital showroom",
+             "صفحة معرض رقمية لسياراتك يتصفحها العميل مباشرة، مرتبطة بمخزونك الحقيقي.",
+             "A digital showroom page customers can browse directly, connected to your real inventory."),
+            ("متابعة العملاء والطلبات", "Customer & lead tracking",
+             "طلبات العملاء ومتابعاتهم منظمة بمراحل واضحة حتى إتمام البيع.",
+             "Customer requests and follow-ups organized in clear stages through to the sale."),
+        ],
+    },
+    {
+        "slug": "showroom",
+        "name": "AutoFlow Showroom",
+        "demo": "https://autoflow-showroom-production.up.railway.app",
+        "sector_ar": "معارض السيارات العامة",
+        "sector_en": "Car showrooms",
+        "hook_ar": "مخزونك وعملاؤك وعروضك موزعة بين الدفاتر والملفات؟",
+        "hook_en": "Is your inventory, customer list and quoting scattered across notebooks and files?",
+        "desc_ar": "معرض رقمي ومخزون وعملاء وعروض أسعار في نظام واحد، بدل الدفاتر والملفات المتناثرة.",
+        "desc_en": "A digital showroom, inventory, customers and quotes in one system, instead of notebooks and scattered files.",
+        "benefits": [
+            ("مخزون منظم", "Organized inventory",
+             "سياراتك بمواصفاتها وصورها وحالتها محدثة في مكان واحد يعرفه فريقك كله.",
+             "Your cars with specs, photos and status kept up to date in one place your whole team can see."),
+            ("معرض رقمي للعملاء", "Customer-facing digital showroom",
+             "رابط واحد يتصفح منه العميل سياراتك المتاحة بدل إرسال الصور يدويًا كل مرة.",
+             "One link where customers browse your available cars, instead of sending photos manually every time."),
+            ("عروض أسعار وفواتير", "Quotes & invoices",
+             "عروض وفواتير مرتبة بالعربية والإنجليزية جاهزة للطباعة أو الإرسال PDF.",
+             "Tidy quotes and invoices in Arabic and English, ready to print or send as PDF."),
+            ("متابعة العملاء", "Customer follow-up",
+             "من سأل عن أي سيارة، ومن يحتاج متابعة اليوم — دون الاعتماد على الذاكرة.",
+             "Who asked about which car, and who needs a follow-up today — without relying on memory."),
+        ],
+    },
+    {
+        "slug": "edu",
+        "name": "AutoFlow Edu",
+        "demo": "https://autoflow-edu-production.up.railway.app",
+        "sector_ar": "المدارس والمعاهد ومراكز التدريب",
+        "sector_en": "Schools, institutes & training centers",
+        "hook_ar": "الطلاب والرسوم والحضور وتواصل أولياء الأمور في جداول منفصلة؟",
+        "hook_en": "Students, fees, attendance and parent communication in separate spreadsheets?",
+        "desc_ar": "طلاب ورسوم وحضور وتواصل أولياء أمور بخصوصية صارمة، في نظام واحد بالعربية.",
+        "desc_en": "Students, fees, attendance and parent communication with strict privacy, in one Arabic-first system.",
+        "benefits": [
+            ("ملفات الطلاب", "Student records",
+             "بيانات الطالب ومرحلته وملفه كاملًا في مكان واحد آمن.",
+             "Student data, level and full record in one secure place."),
+            ("الرسوم والمدفوعات", "Fees & payments",
+             "رسوم كل طالب وما دُفع وما تبقّى، بتقارير واضحة للإدارة.",
+             "Each student's fees, what was paid and what remains, with clear reports for management."),
+            ("الحضور والغياب", "Attendance",
+             "تسجيل حضور يومي سريع ومتابعة غياب دون أوراق متراكمة.",
+             "Fast daily attendance recording and absence tracking without piles of paper."),
+            ("خصوصية صارمة", "Strict privacy",
+             "بيانات الطالب الخاصة لا تصل إلا لولي أمر موثّق، وبصلاحيات محددة لكل دور.",
+             "A student's private data reaches only a verified parent, with defined permissions per role."),
+        ],
+    },
+    {
+        "slug": "car-service",
+        "name": "AutoFlow Car Service",
+        "demo": "https://autoflow-car-service-production-d555f29c.up.railway.app",
+        "sector_ar": "مغاسل السيارات والورش",
+        "sector_en": "Car washes & workshops",
+        "hook_ar": "الحجوزات والاستقبال والفواتير ومتابعة الصيانة كلٌّ في دفتر؟",
+        "hook_en": "Bookings, reception, invoices and maintenance follow-up each in a different notebook?",
+        "desc_ar": "نظام واحد للمغسلة أو الورشة أو الاثنين معًا: حجز واستقبال وفواتير ومتابعة صيانة، بفروع متعددة وبيانات موحّدة.",
+        "desc_en": "One system for a wash, a workshop, or both together: bookings, reception, invoices and maintenance follow-up, multi-branch with unified data.",
+        "benefits": [
+            ("ثلاثة أوضاع تشغيل", "Three operating modes",
+             "مغسلة فقط، ورشة فقط، أو القسمان معًا — ببيانات عميل وسيارة وزيارة موحّدة.",
+             "Wash only, workshop only, or both departments — with unified customer, vehicle and visit data."),
+            ("حجز واستقبال", "Booking & reception",
+             "حجوزات منظمة واستقبال سريع يعرف تاريخ السيارة وزياراتها السابقة.",
+             "Organized bookings and fast reception that knows the car's history and previous visits."),
+            ("فواتير ومتابعة صيانة", "Invoices & maintenance follow-up",
+             "فواتير واضحة وتذكير بمواعيد الصيانة الدورية بدل نسيانها.",
+             "Clear invoices and periodic-maintenance reminders instead of forgetting them."),
+            ("فروع متعددة", "Multi-branch",
+             "كل فرع يعمل باستقلال، والإدارة ترى الصورة كاملة من مكان واحد.",
+             "Each branch operates independently while management sees the full picture in one place."),
+        ],
+    },
+    {
+        "slug": "legal",
+        "name": "AutoFlow Legal",
+        "demo": "https://autoflow-legal-production.up.railway.app",
+        "sector_ar": "مكاتب المحاماة",
+        "sector_en": "Law firms",
+        "hook_ar": "القضايا والمواعيد والمستندات موزعة بين الملفات والمحادثات؟",
+        "hook_en": "Cases, appointments and documents scattered across files and chats?",
+        "desc_ar": "قضايا ومواعيد ومستندات بسرّية تامة في نظام واحد — تنظيم لعمل المكتب، دون أي استشارة قانونية آلية.",
+        "desc_en": "Cases, appointments and documents with full confidentiality in one system — organizing the firm's work, with no automated legal advice.",
+        "benefits": [
+            ("ملفات القضايا", "Case files",
+             "كل قضية بمراحلها وجلساتها وملاحظاتها مرتبة في ملف واحد.",
+             "Every case with its stages, hearings and notes organized in a single file."),
+            ("المواعيد والجلسات", "Appointments & hearings",
+             "تقويم واضح للجلسات والمواعيد حتى لا يفوت المكتب أي التزام.",
+             "A clear calendar of hearings and appointments so the firm never misses a commitment."),
+            ("المستندات", "Documents",
+             "مستندات كل قضية مرتبطة بملفها، بصلاحيات وصول محددة.",
+             "Each case's documents attached to its file, with defined access permissions."),
+            ("سرّية تامة", "Full confidentiality",
+             "بيانات العميل لا تظهر إلا لمن له صلاحية، وبعزل كامل بين المكاتب.",
+             "Client data is visible only to those authorized, with complete isolation between firms."),
+        ],
+    },
+    {
+        "slug": "cont",
+        "name": "AutoFlow Cont",
+        "demo": "https://autoflow-cont-production.up.railway.app",
+        "sector_ar": "المقاولات والمعدات والشاحنات",
+        "sector_en": "Contracting, equipment & trucks",
+        "hook_ar": "المشاريع والمعدات والتأجير والتكاليف في جداول لا تتكلم مع بعضها؟",
+        "hook_en": "Projects, equipment, rentals and costs in spreadsheets that don't talk to each other?",
+        "desc_ar": "مشاريع ومعدات وشاحنات وتأجير وصيانة وتكاليف مرتبطة في نظام واحد، لا جداول منفصلة.",
+        "desc_en": "Projects, equipment, trucks, rentals, maintenance and linked costs in one system, not separate spreadsheets.",
+        "benefits": [
+            ("المشاريع وتكاليفها", "Projects & their costs",
+             "كل مشروع بتكاليفه المرتبطة به أولًا بأول، لتعرف ربحيته الحقيقية.",
+             "Each project with its costs posted as they happen, so you know its true profitability."),
+            ("المعدات والشاحنات", "Equipment & trucks",
+             "سجل تشغيل لكل معدة وشاحنة: أين تعمل، وكم ساعة، وبأي حالة.",
+             "An operation log for every machine and truck: where it works, how many hours, and in what condition."),
+            ("التأجير والحجوزات", "Rentals & bookings",
+             "حجوزات تأجير منظمة تتحول إلى فواتير مسودة للمراجعة والاعتماد.",
+             "Organized rental bookings that become draft invoices for review and approval."),
+            ("الصيانة الدورية", "Periodic maintenance",
+             "مواعيد صيانة مجدولة للمعدات والشاحنات قبل أن تتعطل في موقع العمل.",
+             "Scheduled maintenance for equipment and trucks before they break down on site."),
+        ],
+    },
+]
+
+ICON = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M20 6 9 17l-5-5"/></svg>')
+
+# Shared UI strings: (arabic, english)
+UI = {
+    "home": ("الرئيسية", "Home"),
+    "try_demo": ("جرّب الـDemo الآن", "Try the demo now"),
+    "whatsapp": ("راسلنا واتساب", "Message us on WhatsApp"),
+    "interest": ("سجّل اهتمامك", "Register your interest"),
+    "demo_note": ("الـDemo بيانات تجريبية موسومة DEMO للتجربة فقط — ليست بيانات عملاء حقيقيين.",
+                  "The demo uses sample data labelled DEMO for trying the system — not real customer data."),
+    "benefits_title": ("ماذا يدير لك النظام؟", "What does the system run for you?"),
+    "steps_title": ("كيف تبدأ؟", "How do you start?"),
+    "step1_t": ("جرّب الـDemo", "Try the demo"),
+    "step1_p": ("افتح النظام ببيانات تجريبية وتجوّل فيه بنفسك، بالعربية أو الإنجليزية.",
+                "Open the system with sample data and explore it yourself, in Arabic or English."),
+    "step2_t": ("راسلنا أو سجّل اهتمامك", "Message us or register interest"),
+    "step2_p": ("أخبرنا بطبيعة نشاطك وعدد فروعك، وسنرد عليك بخطوات عملية واضحة.",
+                "Tell us about your business and branches, and we will reply with clear practical steps."),
+    "step3_t": ("عرض سريع على مقاسك", "A quick tailored walkthrough"),
+    "step3_p": ("نريك الأجزاء المناسبة لعملك في عرض قصير، دون أي التزام.",
+                "We show you the parts that fit your work in a short walkthrough, with no commitment."),
+    "form_title": ("سجّل اهتمامك بالنظام", "Register your interest"),
+    "form_desc": ("نموذج قصير. لا يُرسل أي شيء تلقائيًا ولا يُحفظ في الموقع: عند الضغط على الإرسال سيفتح واتساب (أو بريدك) برسالة جاهزة، وأنت من يرسلها بنفسك.",
+                  "A short form. Nothing is sent automatically and nothing is stored on this site: pressing send opens WhatsApp (or your email) with a ready message, and you send it yourself."),
+    "f_name": ("الاسم", "Name"),
+    "f_name_ph": ("اسمك أو اسم شركتك", "Your name or company"),
+    "f_phone": ("رقم التواصل (واتساب)", "Contact number (WhatsApp)"),
+    "f_business": ("طبيعة النشاط وعدد الفروع (اختياري)", "Business type & branches (optional)"),
+    "f_business_ph": ("مثال: معرض سيارات — فرعان", "e.g. Car showroom — 2 branches"),
+    "f_note": ("ما أكثر ما يضايقك حاليًا؟ (اختياري)", "What is your biggest current pain? (optional)"),
+    "consent": ("أوافق على أن يتواصل معي فريق AutoFlow بخصوص هذا النظام عبر الرقم الذي أدخلته.",
+                "I agree that the AutoFlow team may contact me about this system on the number I entered."),
+    "send_wa": ("إرسال عبر واتساب", "Send via WhatsApp"),
+    "send_email": ("إرسال عبر البريد", "Send via email"),
+    "form_note": ("لن تصلك رسائل تسويقية دون موافقتك، ويمكنك طلب إيقاف التواصل في أي وقت.",
+                  "No marketing messages without your consent, and you can ask us to stop contacting you at any time."),
+    "form_error": ("من فضلك أدخل الاسم ورقم التواصل ووافق على التواصل حتى نتمكن من الرد عليك.",
+                   "Please enter your name and contact number and agree to be contacted so we can reply."),
+    "form_done": ("فتحنا لك واتساب/البريد برسالة جاهزة — راجعها واضغط إرسال بنفسك لإتمام الطلب.",
+                  "We opened WhatsApp/email with a ready message — review it and press send yourself to complete your request."),
+    "others_title": ("أنظمة AutoFlow الأخرى", "Other AutoFlow systems"),
+    "others_desc": ("عائلة من ستة أنظمة قطاعية متخصصة، بهوية واحدة ونواة مجربة.",
+                    "A family of six specialized sector systems, with one identity and a proven core."),
+    "footer_tag": ("أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.",
+                   "AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify."),
+    "oman": ("سلطنة عُمان", "Sultanate of Oman"),
+}
+
+
+def esc(text):
+    return html.escape(text, quote=True)
+
+
+def t(key):
+    ar, en = UI[key]
+    return f'data-ar="{esc(ar)}" data-en="{esc(en)}">{esc(ar)}<'
+
+
+def render(system):
+    slug = system["slug"]
+    nav = "\n".join(
+        f'          <a href="/systems/{s["slug"]}"'
+        + (' aria-current="page"' if s["slug"] == slug else "")
+        + f'>{esc(s["name"].replace("AutoFlow ", ""))}</a>'
+        for s in SYSTEMS
+    )
+    benefits = "\n".join(
+        f"""          <article class="benefit">
+            <div class="icon">{ICON}</div>
+            <h3 data-ar="{esc(b[0])}" data-en="{esc(b[1])}">{esc(b[0])}</h3>
+            <p data-ar="{esc(b[2])}" data-en="{esc(b[3])}">{esc(b[2])}</p>
+          </article>"""
+        for b in system["benefits"]
+    )
+    others = "\n".join(
+        f"""          <a class="other" href="/systems/{s['slug']}">
+            <strong>{esc(s['name'])}</strong>
+            <span data-ar="{esc(s['sector_ar'])}" data-en="{esc(s['sector_en'])}">{esc(s['sector_ar'])}</span>
+          </a>"""
+        for s in SYSTEMS if s["slug"] != slug
+    )
+    title_ar = f"{system['name']} | {system['sector_ar']} — AutoFlow"
+    title_en = f"{system['name']} | {system['sector_en']} — AutoFlow"
+    return f"""<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a2a6b" />
+    <meta name="description" content="{esc(system['desc_ar'])}" />
+    <meta name="autoflow-system" content="{slug}" />
+    <meta name="autoflow-system-name" content="{esc(system['name'])}" />
+    <link rel="canonical" href="https://autoflow-company-production.up.railway.app/systems/{slug}" />
+    <meta property="og:title" content="{esc(title_ar)}" />
+    <meta property="og:description" content="{esc(system['desc_ar'])}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://autoflow-company-production.up.railway.app/systems/{slug}" />
+    <meta property="og:locale" content="ar_OM" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <title data-ar="{esc(title_ar)}" data-en="{esc(title_en)}">{esc(title_ar)}</title>
+    <script>
+      /* Apply saved language before first paint (shared with homepage) */
+      try {{
+        if (localStorage.getItem("autoflow-lang") === "en") {{
+          document.documentElement.setAttribute("lang", "en");
+          document.documentElement.setAttribute("dir", "ltr");
+        }}
+      }} catch (e) {{}}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <!-- Central @autoflow/* 0.1.0 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <link rel="stylesheet" href="/assets/shared/tokens.css" />
+    <link rel="stylesheet" href="/assets/shared/ui.css" />
+    <link rel="stylesheet" href="/assets/landing.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-in">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>
+            <span class="brand-name">AutoFlow</span><br />
+            <span class="brand-sub" data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</span>
+          </span>
+        </a>
+        <nav class="header-nav" aria-label="AutoFlow systems">
+          <a href="/" {t("home")}/a>
+{nav}
+          <button class="lang-btn" id="langBtn" type="button">English</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <span class="eyebrow">{esc(system['name'])}</span>
+          <h1 data-ar="{esc(system['hook_ar'])}" data-en="{esc(system['hook_en'])}">{esc(system['hook_ar'])}</h1>
+          <p class="hook" data-ar="{esc(system['desc_ar'])}" data-en="{esc(system['desc_en'])}">{esc(system['desc_ar'])}</p>
+          <p class="audience" data-ar="{esc(system['sector_ar'])} — سلطنة عُمان" data-en="{esc(system['sector_en'])} — Sultanate of Oman">{esc(system['sector_ar'])} — سلطنة عُمان</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{system['demo']}" target="_blank" rel="noopener" data-event="demo_click" data-system="{slug}" {t("try_demo")}/a>
+            <a class="btn btn-light" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}" {t("whatsapp")}/a>
+            <a class="btn btn-outline" href="#interest" {t("interest")}/a>
+          </div>
+          <p class="demo-note" {t("demo_note")}/p>
+        </div>
+      </div>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <h2 {t("benefits_title")}/h2>
+          </div>
+          <div class="benefits">
+{benefits}
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 {t("steps_title")}/h2>
+          </div>
+          <div class="steps">
+            <article class="step"><h3 {t("step1_t")}/h3><p {t("step1_p")}/p></article>
+            <article class="step"><h3 {t("step2_t")}/h3><p {t("step2_p")}/p></article>
+            <article class="step"><h3 {t("step3_t")}/h3><p {t("step3_p")}/p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="interest" style="padding-top:0">
+        <div class="wrap">
+          <div class="lead">
+            <h2 {t("form_title")}/h2>
+            <p class="desc" {t("form_desc")}/p>
+            <form id="leadForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="leadName" {t("f_name")}/label>
+                  <input id="leadName" name="name" type="text" autocomplete="name" required
+                         data-ar-ph="{esc(UI['f_name_ph'][0])}" data-en-ph="{esc(UI['f_name_ph'][1])}"
+                         placeholder="{esc(UI['f_name_ph'][0])}" />
+                </div>
+                <div class="field">
+                  <label for="leadPhone" {t("f_phone")}/label>
+                  <input id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+968 ..." />
+                </div>
+                <div class="field full">
+                  <label for="leadBusiness" {t("f_business")}/label>
+                  <input id="leadBusiness" name="business" type="text"
+                         data-ar-ph="{esc(UI['f_business_ph'][0])}" data-en-ph="{esc(UI['f_business_ph'][1])}"
+                         placeholder="{esc(UI['f_business_ph'][0])}" />
+                </div>
+                <div class="field full">
+                  <label for="leadNote" {t("f_note")}/label>
+                  <textarea id="leadNote" name="note"></textarea>
+                </div>
+              </div>
+              <label class="consent">
+                <input id="leadConsent" type="checkbox" required />
+                <span {t("consent")}/span>
+              </label>
+              <p class="form-error" id="leadError" role="alert" {t("form_error")}/p>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" {t("send_wa")}/button>
+                <button class="btn btn-outline" type="button" id="leadEmailBtn" {t("send_email")}/button>
+              </div>
+              <p class="form-note" {t("form_note")}/p>
+              <p class="form-done" id="leadDone" {t("form_done")}/p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 {t("others_title")}/h2>
+            <p {t("others_desc")}/p>
+          </div>
+          <div class="others">
+{others}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-in">
+        <div class="footer-contact">
+          <strong>AutoFlow Digital Solutions</strong>
+          <span {t("oman")}/span>
+        </div>
+        <div class="footer-contact">
+          <a class="phone" href="tel:+96897238047">+968 9723 8047</a>
+          <a href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}">WhatsApp</a>
+          <a href="mailto:autoflow.digitalsolutions@outlook.com">autoflow.digitalsolutions@outlook.com</a>
+        </div>
+        <p class="footer-note" {t("footer_tag")}/p>
+      </div>
+    </footer>
+
+    <script src="/assets/measurement.js" defer></script>
+    <script src="/assets/landing.js" defer></script>
+  </body>
+</html>
+"""
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for system in SYSTEMS:
+        path = os.path.join(OUT, system["slug"] + ".html")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(render(system))
+        print("wrote", path)
+
+
+if __name__ == "__main__":
+    main()
