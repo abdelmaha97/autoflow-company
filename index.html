@@ -45,7 +45,7 @@
             {"@type":"SoftwareApplication","position":3,"name":"AutoFlow Edu","applicationCategory":"BusinessApplication","url":"https://autoflow-edu-production.up.railway.app"},
             {"@type":"SoftwareApplication","position":4,"name":"AutoFlow Car Service","applicationCategory":"BusinessApplication","url":"https://autoflow-car-service-production-d555f29c.up.railway.app"},
             {"@type":"SoftwareApplication","position":5,"name":"AutoFlow Legal","applicationCategory":"BusinessApplication","url":"https://autoflow-legal-production.up.railway.app"},
-            {"@type":"SoftwareApplication","position":6,"name":"AutoFlow Cont","applicationCategory":"BusinessApplication","url":"https://autoflow-cont-production.up.railway.app/admin"}
+            {"@type":"SoftwareApplication","position":6,"name":"AutoFlow Cont","applicationCategory":"BusinessApplication","url":"https://autoflow-cont-production.up.railway.app"}
           ]
         }
       ]
@@ -490,6 +490,26 @@
       .to-top.show{display:flex}
       .to-top svg{width:22px; height:22px}
 
+
+      /* floating WhatsApp */
+      .wa-float{position:fixed; inset-inline-start:20px; bottom:calc(20px + env(safe-area-inset-bottom,0px)); z-index:85; display:flex; align-items:center; gap:0; height:60px; min-width:60px; padding:0; border-radius:999px; background:#25d366; color:#fff; text-decoration:none; box-shadow:0 14px 34px -8px rgba(37,211,102,.75),0 4px 14px rgba(0,0,0,.25); animation:wa-bob 2.6s ease-in-out infinite; -webkit-tap-highlight-color:transparent}
+      .wa-float::before,.wa-float::after{content:""; position:absolute; inset:0; border-radius:999px; border:2px solid rgba(37,211,102,.65); animation:wa-ring 2.2s ease-out infinite; pointer-events:none}
+      .wa-float::after{animation-delay:1.1s}
+      @keyframes wa-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.65);opacity:0}}
+      @keyframes wa-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
+      .wa-float .wa-ico{position:relative; flex:0 0 60px; width:60px; height:60px; display:flex; align-items:center; justify-content:center}
+      .wa-float .wa-ico svg{width:32px; height:32px; fill:#fff; animation:wa-wiggle 5s ease-in-out infinite; transform-origin:50% 60%}
+      @keyframes wa-wiggle{0%,88%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}93%{transform:rotate(12deg)}96%{transform:rotate(-8deg)}}
+      .wa-float .wa-dot{position:absolute; top:6px; inset-inline-end:8px; width:13px; height:13px; border-radius:50%; background:#ff3b30; border:2px solid #fff; animation:wa-dot 1.6s ease-in-out infinite}
+      @keyframes wa-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+      .wa-float .wa-label{max-width:0; overflow:hidden; white-space:nowrap; font-weight:700; font-size:15px; opacity:0; transition:max-width .45s ease,opacity .3s ease,padding .45s ease}
+      .wa-float:hover .wa-label,.wa-float:focus-visible .wa-label,.wa-float:active .wa-label{max-width:220px; opacity:1; padding-inline-end:20px}
+      .wa-float:hover,.wa-float:focus-visible{animation-play-state:paused; background:#1ebe5b}
+      .wa-float:focus-visible{outline:3px solid #fff; outline-offset:3px}
+      html[lang=en] .wa-ar{display:none} html[lang=en] .wa-en{display:inline!important}
+      @media (max-width:640px){.wa-float{inset-inline-start:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); height:56px; min-width:56px}.wa-float .wa-ico{flex-basis:56px;width:56px;height:56px}}
+      @media print{.wa-float{display:none}}
+      @media (prefers-reduced-motion:reduce){.wa-float,.wa-float::before,.wa-float::after,.wa-float .wa-ico svg,.wa-float .wa-dot{animation:none}.wa-float .wa-label{transition:none}}
       /* responsive */
       @media (max-width:1300px){ .header-cta{display:none} }
       @media (max-width:1120px){
@@ -583,12 +603,12 @@
             </button>
             <div class="drop-menu" role="menu" aria-label="AutoFlow products">
               <div class="drop-grid">
-                <a href="https://autoflow-web-production-772c86d8.up.railway.app" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><span><b>AutoFlow USA</b><small data-i18n="pUsaAr">معارض السيارات الأمريكية المستوردة</small></span></a>
-                <a href="https://autoflow-showroom-production.up.railway.app" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.6.7 2.8 2.8 0 0 1-5.6 0A2.8 2.8 0 0 1 3 6.5z"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b>AutoFlow Showroom</b><small data-i18n="pShowAr">إدارة ومبيعات معارض السيارات</small></span></a>
-                <a href="https://autoflow-edu-production.up.railway.app" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><span><b>AutoFlow Edu</b><small data-i18n="pEduAr">المدارس والمؤسسات التعليمية</small></span></a>
-                <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><span><b>AutoFlow Car Service</b><small data-i18n="pCarAr">خدمات السيارات ومراكز الصيانة</small></span></a>
-                <a href="https://autoflow-legal-production.up.railway.app" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><span><b>AutoFlow Legal</b><small data-i18n="pLegalAr">الحلول الرقمية للمكاتب القانونية</small></span></a>
-                <a href="https://autoflow-cont-production.up.railway.app/admin" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 0 1 6-7.7V8h4v2.3A8 8 0 0 1 20 18"/><path d="M2.5 18h19v2.5h-19z"/></svg></span><span><b>AutoFlow Cont</b><small data-i18n="pContAr">المقاولات والمعدات</small></span></a>
+                <a href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><span><b>AutoFlow USA</b><small data-i18n="pUsaAr">معارض السيارات الأمريكية المستوردة</small></span></a>
+                <a href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.6.7 2.8 2.8 0 0 1-5.6 0A2.8 2.8 0 0 1 3 6.5z"/><path d="M9.5 20v-5h5v5"/></svg></span><span><b>AutoFlow Showroom</b><small data-i18n="pShowAr">إدارة ومبيعات معارض السيارات</small></span></a>
+                <a href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><span><b>AutoFlow Edu</b><small data-i18n="pEduAr">المدارس والمؤسسات التعليمية</small></span></a>
+                <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><span><b>AutoFlow Car Service</b><small data-i18n="pCarAr">خدمات السيارات ومراكز الصيانة</small></span></a>
+                <a href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><span><b>AutoFlow Legal</b><small data-i18n="pLegalAr">الحلول الرقمية للمكاتب القانونية</small></span></a>
+                <a href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 0 1 6-7.7V8h4v2.3A8 8 0 0 1 20 18"/><path d="M2.5 18h19v2.5h-19z"/></svg></span><span><b>AutoFlow Cont</b><small data-i18n="pContAr">المقاولات والمعدات</small></span></a>
                 <a href="#products" role="menuitem"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span><b data-i18n="dropAllTitle">كل المنتجات</b><small data-i18n="dropAllDesc">قارن عائلة AutoFlow كاملة</small></span></a>
               </div>
               <a class="drop-all" href="#products" data-i18n="dropAll">استكشف عائلة المنتجات</a>
@@ -635,16 +655,16 @@
         <a href="#contact" data-nav="contact"><span class="n">08</span><span data-i18n="navContact">تواصل معنا</span></a>
         <div class="drawer-products">
           <h4 data-i18n="drawerProducts">عائلة منتجات AutoFlow</h4>
-          <a href="https://autoflow-web-production-772c86d8.up.railway.app" target="_blank" rel="noopener"><span>AutoFlow USA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-showroom-production.up.railway.app" target="_blank" rel="noopener"><span>AutoFlow Showroom</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-edu-production.up.railway.app" target="_blank" rel="noopener"><span>AutoFlow Edu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" target="_blank" rel="noopener"><span>AutoFlow Car Service</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-legal-production.up.railway.app" target="_blank" rel="noopener"><span>AutoFlow Legal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-cont-production.up.railway.app/admin" target="_blank" rel="noopener"><span>AutoFlow Cont</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener"><span>AutoFlow USA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener"><span>AutoFlow Showroom</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener"><span>AutoFlow Edu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener"><span>AutoFlow Car Service</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener"><span>AutoFlow Legal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener"><span>AutoFlow Cont</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </nav>
       <div class="drawer-foot">
-        <a class="btn btn-primary" href="https://wa.me/96897238047" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span data-i18n="ctaWhatsApp">تحدث معنا واتساب</span>
         </a>
@@ -717,7 +737,7 @@
                       <span class="status" data-i18n="statusAvailable">متاح</span>
                     </div>
                     <div class="cm-sector" id="cmSector" data-i18n="pUsaAr">معارض السيارات الأمريكية المستوردة</div>
-                    <p class="cm-desc" id="cmDesc" data-i18n="pUsaDesc">من المزاد الأمريكي حتى باب معرضك: تتبّع السيارات والشحن والتكاليف، ومساعد واتساب يرد على عملائك ويجهّز عروض الأسعار.</p>
+                    <p class="cm-desc" id="cmDesc" data-i18n="pUsaDesc">من المزاد الأمريكي حتى باب معرضك: تتبّع السيارات والشحن والتكاليف، وعروض أسعار جاهزة لعملائك ومعرض رقمي عام.</p>
                     <div class="cm-bars" aria-hidden="true">
                       <div class="cm-row"><span class="lbl" data-i18n="cmRow1">طلبات جديدة</span><span class="bar"><i id="cmBar1" style="width:78%"></i></span></div>
                       <div class="cm-row"><span class="lbl" data-i18n="cmRow2">متابعة العملاء</span><span class="bar"><i id="cmBar2" style="width:56%"></i></span></div>
@@ -725,7 +745,7 @@
                     </div>
                     <div class="cm-chat">
                       <span class="av" aria-hidden="true">A</span>
-                      <span class="bub" data-i18n-html="cmChat">مساعدك الذكي يرد على واتساب <b>فورًا</b>، ويحوّل المحادثة لفريقك متى احتاجت لمسة بشرية.</span>
+                      <span class="bub" data-i18n-html="cmChat">طلبات عملائك منظمة في مكان واحد، وفريقك يتابعها <b>بوضوح</b> حتى إتمام البيع.</span>
                     </div>
                   </div>
                 </div>
@@ -733,7 +753,7 @@
             </div>
             <div class="console-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span><span data-i18n="chipTitle">WhatsApp Business</span><small data-i18n="chipDesc">رد آلي ومتابعة دون رسالة ضائعة</small></span>
+              <span><span data-i18n="chipTitle">WhatsApp Business</span><small data-i18n="chipDesc">تواصل ومتابعة منظمة دون رسالة ضائعة</small></span>
             </div>
           </div>
         </div>
@@ -832,7 +852,7 @@
             <article class="service reveal"><span class="snum">04</span>
               <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
               <h3 data-i18n="s4t">حلول WhatsApp Business</h3>
-              <p data-i18n="s4d">رقم عملك مربوط بمنصة واحدة: ردود ذكية وإدارة محادثات ومتابعة دون رسالة ضائعة.</p>
+              <p data-i18n="s4d">قناة تواصل منظمة لعملك: إدارة محادثات ومتابعة عملاء دون رسالة ضائعة.</p>
               <a class="slink" href="#contact" data-service-link="whatsapp"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">05</span>
@@ -922,15 +942,15 @@
               <div class="pbody">
                 <div class="ptop"><span class="pen">AutoFlow USA</span><span class="status" data-i18n="statusAvailable">متاح</span></div>
                 <p class="par" data-i18n="pUsaAr">معارض السيارات الأمريكية المستوردة</p>
-                <p class="pdesc" data-i18n="pUsaDesc">من المزاد الأمريكي حتى باب معرضك: تتبّع السيارات والشحن والتكاليف، ومساعد واتساب يرد على عملائك ويجهّز عروض الأسعار.</p>
+                <p class="pdesc" data-i18n="pUsaDesc">من المزاد الأمريكي حتى باب معرضك: تتبّع السيارات والشحن والتكاليف، وعروض أسعار جاهزة لعملائك ومعرض رقمي عام.</p>
                 <ul class="pfeats">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF1">المزادات والشحن وتتبّع السيارات</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF2">حاسبة استيراد وعروض أسعار PDF</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF3">مساعد واتساب ومعرض رقمي عام</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF3">معرض رقمي عام ومتابعة عملاء</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="btn btn-primary btn-sm" href="https://autoflow-web-production-772c86d8.up.railway.app" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                  <a class="btn btn-outline btn-sm" href="#contact" data-service-link="usa" data-i18n="requestDemo">طلب عرض توضيحي</a>
+                  <a class="btn btn-primary btn-sm" href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="btn btn-outline btn-sm" href="/systems/usa" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
             </article>
@@ -956,8 +976,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF3">معرض رقمي ومتابعة العملاء</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="btn btn-primary btn-sm" href="https://autoflow-showroom-production.up.railway.app" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                  <a class="btn btn-outline btn-sm" href="#contact" data-service-link="showroom" data-i18n="requestDemo">طلب عرض توضيحي</a>
+                  <a class="btn btn-primary btn-sm" href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="btn btn-outline btn-sm" href="/systems/showroom" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
             </article>
@@ -983,8 +1003,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF3">الرسوم والعمليات الإدارية</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="btn btn-primary btn-sm" href="https://autoflow-edu-production.up.railway.app" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                  <a class="btn btn-outline btn-sm" href="#contact" data-service-link="edu" data-i18n="requestDemo">طلب عرض توضيحي</a>
+                  <a class="btn btn-primary btn-sm" href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="btn btn-outline btn-sm" href="/systems/edu" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
             </article>
@@ -1010,8 +1030,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF3">المخزون وقطع الغيار والفروع</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="btn btn-primary btn-sm" href="https://autoflow-car-service-production-d555f29c.up.railway.app" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                  <a class="btn btn-outline btn-sm" href="#contact" data-service-link="carservice" data-i18n="requestDemo">طلب عرض توضيحي</a>
+                  <a class="btn btn-primary btn-sm" href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="btn btn-outline btn-sm" href="/systems/car-service" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
             </article>
@@ -1037,8 +1057,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF3">الفواتير والمتابعة القانونية</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="btn btn-primary btn-sm" href="https://autoflow-legal-production.up.railway.app" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                  <a class="btn btn-outline btn-sm" href="#contact" data-service-link="legal" data-i18n="requestDemo">طلب عرض توضيحي</a>
+                  <a class="btn btn-primary btn-sm" href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="btn btn-outline btn-sm" href="/systems/legal" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
             </article>
@@ -1064,8 +1084,8 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF3">المخازن والمشتريات والمالية</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="btn btn-primary btn-sm" href="https://autoflow-cont-production.up.railway.app/admin" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                  <a class="btn btn-outline btn-sm" href="#contact" data-service-link="cont" data-i18n="requestDemo">طلب عرض توضيحي</a>
+                  <a class="btn btn-primary btn-sm" href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="btn btn-outline btn-sm" href="/systems/cont" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
             </article>
@@ -1092,7 +1112,7 @@
             <p data-i18n="sectorsSub">لكل قطاع لغته وعملياته وتحدياته. منتجاتنا وخدماتنا مبنية حول هذه التفاصيل، لا فوقها.</p>
           </div>
           <div class="sectors">
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><div><b data-i18n="sec1t">معارض واستيراد السيارات</b><span data-i18n="sec1d">مزادات وشحن ومبيعات ومعارض رقمية ومساعد واتساب.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><div><b data-i18n="sec1t">معارض واستيراد السيارات</b><span data-i18n="sec1d">مزادات وشحن ومبيعات ومعارض رقمية ومتابعة عملاء.</span></div></article>
             <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><div><b data-i18n="sec2t">الصيانة وخدمات السيارات</b><span data-i18n="sec2d">مغاسل وورش ومراكز عناية بحجوزات وأوامر عمل وفواتير.</span></div></article>
             <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><div><b data-i18n="sec3t">التعليم والمدارس</b><span data-i18n="sec3d">طلاب ومعلمون وحضور ودرجات ورسوم في نظام واحد.</span></div></article>
             <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><div><b data-i18n="sec4t">المكاتب القانونية</b><span data-i18n="sec4d">قضايا وجلسات ومستندات ومهام لا يضيع منها شيء.</span></div></article>
@@ -1159,7 +1179,7 @@
             <p data-i18n="ctaDesc">ابدأ باستشارة مجانية: نسمع احتياجك ونقترح عليك أنسب حل — منتج جاهز من العائلة أو نظام مخصص — بخطة واضحة وخطوات عملية.</p>
             <div class="hero-ctas">
               <a class="btn btn-light" href="#contact" data-i18n="ctaStart">ابدأ مشروعك</a>
-              <a class="btn btn-ghost" href="https://wa.me/96897238047" target="_blank" rel="noopener">
+              <a class="btn btn-ghost" href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                 <span data-i18n="ctaWhatsApp">تحدث معنا واتساب</span>
               </a>
@@ -1212,7 +1232,7 @@
               <div>
                 <h2 data-i18n="contactTitle">جاهز تطوّر عملك؟</h2>
                 <p class="desc" data-i18n="contactDesc">أخبرنا بما تحتاجه — نظام جديد، عرض توضيحي لأحد منتجاتنا، أتمتة لواتساب، أو هوية بصرية — وسنرد عليك بخطة واضحة وخطوات عملية.</p>
-                <a class="btn btn-light" href="https://wa.me/96897238047" target="_blank" rel="noopener">
+                <a class="btn btn-light" href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                   <span data-i18n="contactCta">ابدأ المحادثة على واتساب</span>
                 </a>
@@ -1295,12 +1315,12 @@
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerProductsTitle">منتجاتنا</h4>
-            <a href="https://autoflow-web-production-772c86d8.up.railway.app" target="_blank" rel="noopener">AutoFlow USA</a>
-            <a href="https://autoflow-showroom-production.up.railway.app" target="_blank" rel="noopener">AutoFlow Showroom</a>
-            <a href="https://autoflow-edu-production.up.railway.app" target="_blank" rel="noopener">AutoFlow Edu</a>
-            <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" target="_blank" rel="noopener">AutoFlow Car Service</a>
-            <a href="https://autoflow-legal-production.up.railway.app" target="_blank" rel="noopener">AutoFlow Legal</a>
-            <a href="https://autoflow-cont-production.up.railway.app/admin" target="_blank" rel="noopener">AutoFlow Cont</a>
+            <a href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener">AutoFlow USA</a>
+            <a href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener">AutoFlow Showroom</a>
+            <a href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener">AutoFlow Edu</a>
+            <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener">AutoFlow Car Service</a>
+            <a href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener">AutoFlow Legal</a>
+            <a href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener">AutoFlow Cont</a>
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerServicesTitle">خدماتنا</h4>
@@ -1314,7 +1334,7 @@
           </div>
           <div class="footer-col">
             <h4 data-i18n="navContact">تواصل معنا</h4>
-            <a href="https://wa.me/96897238047" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">WhatsApp</a>
             <a class="phone" href="tel:+96897238047">+968 9723 8047</a>
             <a class="email" href="mailto:autoflow.digitalsolutions@outlook.com">autoflow.digitalsolutions@outlook.com</a>
             <a href="https://facebook.com/100005915651228" target="_blank" rel="noopener">Facebook</a>
@@ -1328,6 +1348,11 @@
     <button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
     </button>
+
+    <a class="wa-float" href="https://wa.me/96897238047?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20AutoFlow%20Digital%20Solutions%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل معنا واتساب — Chat with us on WhatsApp">
+      <span class="wa-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.2C7.5 10.3 11.3 6.5 16 6.5s8.5 3.8 8.5 8.5-3.8 9.8-8.5 9.8zm4.7-6.6c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1a13.6 13.6 0 0 1-6.7-5.8c-.3-.4.2-.4.7-1.4.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1a15.4 15.4 0 0 0 6.2 6.5c2.3 1.3 3.2 1.4 4.4 1.2.7-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span class="wa-dot" aria-hidden="true"></span></span>
+      <span class="wa-label"><span class="wa-ar">تواصل معنا واتساب</span><span class="wa-en" hidden>Chat on WhatsApp</span></span>
+    </a>
     <script>
       (function () {
         var root = document.documentElement;
@@ -1535,8 +1560,8 @@
           mockBadge: "Smart automation 24/7", consoleSide: "Product family",
           statusAvailable: "Available",
           cmRow1: "New requests", cmRow2: "Customer follow-up", cmRow3: "Operations completed",
-          cmChat: 'Your smart assistant replies on WhatsApp <b>instantly</b>, and hands the conversation to your team whenever a human touch is needed.',
-          chipTitle: "WhatsApp Business", chipDesc: "Automated replies & follow-up, no message lost",
+          cmChat: 'Your customer requests organized in one place, and your team follows them up <b>clearly</b> through to the sale.',
+          chipTitle: "WhatsApp Business", chipDesc: "Organized contact & follow-up, no message lost",
           mq1: "Software Development", mq2: "Cloud Systems & SaaS", mq3: "AI & Automation",
           mq4: "WhatsApp Business Solutions", mq5: "Website Design & Development",
           mq6: "E-Commerce Stores", mq7: "Integrations", mq8: "UI/UX Design",
@@ -1570,7 +1595,7 @@
           s3t: "AI & Automation",
           s3d: "Smart assistants that reply, follow up and handle repetitive tasks, handing over to your team when needed.",
           s4t: "WhatsApp Business Solutions",
-          s4d: "Your business number connected to one platform: smart replies, conversation management and follow-up with no message lost.",
+          s4d: "An organized contact channel for your business: conversation management and customer follow-up with no message lost.",
           s5t: "Website Design & Development",
           s5d: "Fast, responsive company websites in Arabic and English, designed to turn visitors into customers.",
           s6t: "E-Commerce Store Design",
@@ -1595,10 +1620,10 @@
           productsEyebrow: "Our Products",
           productsTitle: "The Six AutoFlow Products",
           productsSub: "Ready, specialized systems for every sector, with one identity and a proven core. Visit a system directly, or request a demo and we will show you how it fits your business.",
-          visitSystem: "Visit the system", requestDemo: "Request a demo",
+          visitSystem: "Visit the system", requestDemo: "Explore the system",
           pUsaAr: "Imported American Car Showrooms",
-          pUsaDesc: "From the American auction to your showroom door: track cars, shipping and costs, with a WhatsApp assistant that replies to your customers and prepares quotes.",
-          pUsaF1: "Auctions, shipping & car tracking", pUsaF2: "Import calculator & PDF quotes", pUsaF3: "WhatsApp assistant & public digital showroom",
+          pUsaDesc: "From the American auction to your showroom door: track cars, shipping and costs, with ready price quotes for your customers and a public digital showroom.",
+          pUsaF1: "Auctions, shipping & car tracking", pUsaF2: "Import calculator & PDF quotes", pUsaF3: "Public digital showroom & customer tracking",
           pShowAr: "Car Showroom Management & Sales",
           pShowDesc: "Management and sales for local car showrooms: inventory, bookings, installments and customer follow-up, with a public showroom showcasing your cars.",
           pShowF1: "Inventory & available cars", pShowF2: "Sales, bookings & installments", pShowF3: "Digital showroom & customer follow-up",
@@ -1620,7 +1645,7 @@
           sectorsEyebrow: "Sectors We Serve",
           sectorsTitle: "Solutions that understand your sector, not generic systems",
           sectorsSub: "Every sector has its own language, operations and challenges. Our products and services are built around those details, not on top of them.",
-          sec1t: "Car Showrooms & Import", sec1d: "Auctions, shipping, sales, digital showrooms and a WhatsApp assistant.",
+          sec1t: "Car Showrooms & Import", sec1d: "Auctions, shipping, sales, digital showrooms and customer tracking.",
           sec2t: "Car Maintenance & Services", sec2d: "Washes, workshops and care centers with bookings, work orders and invoices.",
           sec3t: "Education & Schools", sec3d: "Students, teachers, attendance, grades and fees in one system.",
           sec4t: "Law Firms", sec4d: "Cases, hearings, documents and tasks where nothing gets lost.",
@@ -1797,9 +1822,15 @@
           if (phone) lines.push((lang === "ar" ? "رقم التواصل: " : "Phone: ") + phone);
           lines.push((lang === "ar" ? "نوع الخدمة: " : "Service type: ") + serviceText);
           if (msg) lines.push((lang === "ar" ? "تفاصيل المشروع: " : "Project details: ") + msg);
+          if (window.AutoFlowMeasure) {
+            window.AutoFlowMeasure.track("lead_form_submit");
+            var utm = window.AutoFlowMeasure.utm();
+            if (utm.utm_campaign) lines.push("[" + utm.utm_campaign + (utm.utm_source ? " / " + utm.utm_source : "") + "]");
+          }
           window.open("https://wa.me/96897238047?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
         });
       })();
     </script>
-  <script src="https://autoflow-analytics-production.up.railway.app/tracker.js" data-endpoint="https://autoflow-analytics-production.up.railway.app/collect" data-system="company" async></script></body>
+      <script src="/assets/measurement.js" defer></script>
+  </body>
 </html>
