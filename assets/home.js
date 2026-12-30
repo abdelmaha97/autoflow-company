@@ -127,7 +127,7 @@
   var cmBars = [document.getElementById("cmBar1"), document.getElementById("cmBar2"), document.getElementById("cmBar3")];
   var barSets = {
     usa: [78, 56, 88], showroom: [64, 72, 58], edu: [86, 68, 74],
-    carservice: [58, 82, 66], legal: [70, 60, 92], cont: [90, 76, 62]
+    carservice: [58, 82, 66], legal: [70, 60, 92], cont: [90, 76, 62], rent: [72, 84, 66]
   };
   var currentProduct = "usa";
   function selectProduct(key) {
@@ -185,11 +185,11 @@
     drawerProducts: "The AutoFlow Product Family",
     heroKicker: "AutoFlow Digital Solutions — Sultanate of Oman",
     heroTitle: 'We turn your business into <span class="text-gradient">smart systems</span> that work for you',
-    heroSub: "An integrated digital solutions company with a family of six specialized software products, building whatever you need from scratch: software, SaaS platforms, AI automation, and a brand identity worthy of your ambition.",
+    heroSub: "An integrated digital solutions company with a family of seven specialized software products, building whatever you need from scratch: software, SaaS platforms, AI automation, and a brand identity worthy of your ambition.",
     slogan1: "Automate.", slogan2: "Connect.", slogan3: "Simplify.",
     ctaExplore: "Explore our products", ctaStart: "Start your project",
     ctaWhatsApp: "Chat with us on WhatsApp",
-    hp1: "Six specialized systems, ready now", hp2: "Fully Arabic & English",
+    hp1: "Seven specialized systems, ready now", hp2: "Fully Arabic & English",
     hp3: "From idea to launch and support",
     mockBadge: "Smart automation 24/7", consoleSide: "Product family",
     statusAvailable: "Available",
@@ -202,11 +202,11 @@
     mq9: "Brand Identity & Logos", mq10: "Advertising & Print Design",
     aboutEyebrow: "About Us",
     aboutCardTitle: "One identity, a complete family",
-    aboutCardDesc: "Six specialized systems on the same proven core with a consistent identity — each sector with its own independent system.",
+    aboutCardDesc: "Seven specialized systems on the same proven core with a consistent identity — each sector with its own independent system.",
     aboutTitle: "A software company building systems that live and grow with your business",
     aboutDesc: "AutoFlow Digital Solutions is an Omani company bringing software development, design and automation together under one roof. We do not sell you a ready-made template; we understand how you work and build around it a system that saves your team's time and brings you closer to your customer.",
     ap1t: "Ready products or custom solutions",
-    ap1d: "Start with one of the six family systems, or let us build your own on the same core.",
+    ap1d: "Start with one of the seven family systems, or let us build your own on the same core.",
     ap2t: "Design & identity as strong as the engineering",
     ap2d: "Beautiful, easy interfaces in Arabic and English, and a complete brand identity.",
     ap3t: "A partner after launch, not just before it",
@@ -252,7 +252,7 @@
     b5t: "Launch & marketing", b5d: "Posts and ad campaigns with one identity everywhere your customer sees you.",
     brandCta: "Request your brand identity",
     productsEyebrow: "Our Products",
-    productsTitle: "The Six AutoFlow Products",
+    productsTitle: "The Seven AutoFlow Products",
     productsSub: "Ready, specialized systems for every sector, with one identity and a proven core. Visit a system directly, or request a demo and we will show you how it fits your business.",
     visitSystem: "Visit the system", requestDemo: "Explore the system",
     pUsaAr: "Imported American Car Showrooms",
@@ -273,6 +273,9 @@
     pContAr: "Contracting & Equipment",
     pContDesc: "An ERP platform for contracting companies and heavy-equipment rental and operation: projects, contracts, costs, equipment, warehouses, procurement and finance.",
     pContF1: "Projects, contracts & costs", pContF2: "Heavy equipment & its operation", pContF3: "Warehouses, procurement & finance",
+    pRentAr: "Car Rental Offices",
+    pRentDesc: "Fleet, bookings, contracts, handover and return, invoices, fines and maintenance in one system for car rental offices.",
+    pRentF1: "Fleet & bookings", pRentF2: "Contracts, handover & return", pRentF3: "Invoices, fines & maintenance",
     pCtaTitle: "Your sector is not here?",
     pCtaDesc: "We build your own system on the same proven AutoFlow core, or tailor one of the family products to fit your business exactly.",
     pCtaBtn: "Talk to us about your project",
@@ -289,7 +292,7 @@
     sec8t: "Service Entities & Institutions", sec8d: "Internal systems, integrations and automation that cut manual procedures.",
     whyEyebrow: "Why Choose AutoFlow?",
     whyTitle: "A technology partner who understands your business, not just a software vendor",
-    w1t: "A proven product family", w1d: "Six specialized systems already working — start from them instead of from zero, and do not pay the price of experimentation.",
+    w1t: "A proven product family", w1d: "Seven specialized systems already working — start from them instead of from zero, and do not pay the price of experimentation.",
     w2t: "Designed for our market", w2d: "We understand how businesses in Oman and the Gulf operate, and build around that in Arabic and English.",
     w3t: "Everything under one roof", w3d: "Identity, design, development, automation and support from one team, with no running between vendors.",
     w4t: "Grows with you", w4d: "We start with what you actually need today, and add features step by step as your business grows.",
@@ -345,6 +348,7 @@
     optCarService: "AutoFlow Car Service — Car services",
     optLegal: "AutoFlow Legal — Law firms",
     optCont: "AutoFlow Cont — Contracting & equipment",
+    optRent: "AutoFlow Rent — Car rental offices",
     optOther: "Something else",
     formMsg: "Project details", formMsgPh: "Tell us briefly about your project or need…",
     formSend: "Send via WhatsApp",
@@ -428,7 +432,7 @@
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", lang === "ar"
       ? "AutoFlow Digital Solutions — أوتوفلو للحلول الرقمية: تطوير برمجيات وأنظمة مخصصة، منصات SaaS سحابية، ذكاء اصطناعي وأتمتة، حلول WhatsApp Business، مواقع ومتاجر إلكترونية، وهوية بصرية. عائلة من ستة منتجات متخصصة للسيارات والتعليم والقانون والمقاولات من سلطنة عُمان."
-      : "AutoFlow Digital Solutions: custom software development, cloud SaaS platforms, AI and automation, WhatsApp Business solutions, websites, e-commerce stores and brand identity — with a family of six specialized products for automotive, education, legal and contracting, from the Sultanate of Oman.");
+      : "AutoFlow Digital Solutions: custom software development, cloud SaaS platforms, AI and automation, WhatsApp Business solutions, websites, e-commerce stores and brand identity — with a family of seven specialized products for automotive, education, legal and contracting, from the Sultanate of Oman.");
     selectProduct(currentProduct);
     if (save) store.set("af-lang", lang);
     syncLabels();

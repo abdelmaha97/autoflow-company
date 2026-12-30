@@ -1,9 +1,8 @@
 // Site checks (npm test): central CSS served from vendor (no local copies), stylesheet load order,
 // no pre-unification drift blues, no local copies/overrides of central
-// @autoflow/* classes, Rent stays unannounced on public pages,
-// the six public systems stay present, and no broken internal links/anchors.
-// Rent is the internal seventh system: systems/rent.html exists on disk but
-// must not be linked or listed from index.html or the six public landings.
+// @autoflow/* classes, Rent is public again as the seventh system
+// (Mohamed 2026-12-30 evening; Reels publishing deferred), the seven
+// public systems stay present, and no broken internal links/anchors.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,8 +32,8 @@ for (const v of ["--af-navy: #0a2a6b", "--af-brand: #1d4ed8", "--af-brand-2: #25
 ok("canonical tokens present (navy #0a2a6b, brand #1d4ed8, IBM Plex)");
 
 // 3. Load order on every page: tokens.css, then ui.css, then page CSS.
-const PUBLIC = ["usa", "showroom", "edu", "car-service", "legal", "cont"];
-const pages = ["index.html", ...PUBLIC.map((s) => `systems/${s}.html`), "systems/rent.html"];
+const PUBLIC = ["usa", "showroom", "edu", "car-service", "legal", "cont", "rent"];
+const pages = ["index.html", ...PUBLIC.map((s) => `systems/${s}.html`)];
 for (const page of pages) {
   const html = read(page);
   const t = html.indexOf("/assets/shared/tokens.css");
@@ -50,18 +49,16 @@ for (const f of [...pages, "assets/landing.css", "tools/build-landings.py"])
   if (DRIFT.test(read(f))) fail(`drift blue in ${f}`);
 ok("no drift blues in pages / landing.css / landing generator");
 
-// 5. Rent unannounced: no Rent link, card, option or copy on public pages,
-//    and the six public systems are all still listed on the homepage.
-const RENT = /autoflow-rent|\/systems\/rent|data-system="rent"|AutoFlow Rent|product-rent|optRent|pRent|data-console="rent"/;
-for (const page of ["index.html", ...PUBLIC.map((s) => `systems/${s}.html`)])
-  if (RENT.test(read(page))) fail(`Rent exposed on public page ${page}`);
-if (!existsSync(join(root, "systems/rent.html"))) fail("systems/rent.html missing (must stay, unlinked)");
+// 5. Rent public as seventh: linked/listed on homepage and landings,
+//    and all seven public systems are listed on the homepage.
 const index = read("index.html");
+for (const needle of ['id="product-rent"', '/systems/rent', 'data-system="rent"', 'data-console="rent"', 'optRent'])
+  if (!index.includes(needle)) fail(`homepage missing Rent marker ${needle}`);
 for (const slug of PUBLIC)
   if (!index.includes(`id="product-${slug === "car-service" ? "carservice" : slug}"`))
     fail(`homepage missing product card ${slug}`);
-if (/سبعة|السبعة|seven/i.test(index)) fail("homepage still claims seven public products");
-ok("Rent unlinked from public pages; six public systems present");
+if (/ستة|الستة|\bsix\b/i.test(index)) fail("homepage still claims six public products");
+ok("Rent public seventh; seven public systems present");
 
 // 6. Internal links and anchors resolve.
 let links = 0;
@@ -248,7 +245,7 @@ const ui = read("vendor/autoflow-ui/ui.css");
 if (!/\.af-menu-btn\{display:none/.test(ui) ||
     !/@media \(max-width:959px\)\{\.af-menu-btn\{display:inline-flex\}\}/.test(ui))
   fail("central .af-menu-btn desktop-hidden rules changed — re-audit hamburger");
-for (const page of [...PUBLIC.map((s) => `systems/${s}.html`), "systems/rent.html"])
+for (const page of PUBLIC.map((s) => `systems/${s}.html`))
   if (!read(page).includes('class="af-lp-btn af-lp-btn-outline" href="https://wa.me/'))
     fail(`${page}: WhatsApp CTA is not the central outline button`);
 ok("visual regressions: sized icons, LTR flip, desktop-hidden hamburger, outline CTA, no h1 tanween, JS footer year");

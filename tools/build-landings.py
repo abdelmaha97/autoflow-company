@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate the six AutoFlow system landing pages into systems/*.html.
+"""Generate the seven AutoFlow system landing pages into systems/*.html.
 
 Source of truth for landing copy. Re-run after editing:
     python3 tools/build-landings.py
 
-Guardrails (strategic plan 2026-12-28): six public systems only (no Market;
-Rent is the internal seventh — never add it here or link it publicly),
+Guardrails (Mohamed 2026-12-30 evening): seven public systems (no Market;
+Rent returned publicly as the seventh — Reels publishing stays deferred),
 no prices, no WhatsApp-AI-live claims, no Mohamed face/persona,
 Arabic first with full English, IBM Plex, blue/white.
 """
@@ -173,6 +173,32 @@ SYSTEMS = [
              "Scheduled maintenance for equipment and trucks before they break down on site."),
         ],
     },
+    {
+        "slug": "rent",
+        "icons": ['car', 'calendar', 'key', 'receipt'],
+        "name": "AutoFlow Rent",
+        "demo": "https://autoflow-rent-production.up.railway.app",
+        "sector_ar": "مكاتب تأجير السيارات",
+        "sector_en": "Car Rental Offices",
+        "hook_ar": "حجوزات وعقود وأسطول في جداول لا تتكلم مع بعضها؟",
+        "hook_en": "Bookings, contracts and fleet in spreadsheets that don't talk to each other?",
+        "desc_ar": "الأسطول والحجوزات والعقود والتسليم والاستلام والفواتير والمخالفات والصيانة في نظام واحد.",
+        "desc_en": "Fleet, bookings, contracts, handover and return, invoices, fines and maintenance in one system.",
+        "benefits": [
+            ("الأسطول والحجوزات", "Fleet & bookings",
+             "كل سيارة وحالتها وتوفرها وحجوزاتها في مكان واحد، فلا حجز مزدوج ولا سيارة ضائعة.",
+             "Every car, its status, availability and bookings in one place — no double bookings, no lost cars."),
+            ("العقود والتسليم والاستلام", "Contracts, handover & return",
+             "عقد واضح وتسليم واستلام موثقان بحالة السيارة، من الاستلام حتى الإرجاع.",
+             "A clear contract with documented handover and return of the car's condition, start to finish."),
+            ("الفواتير والمخالفات", "Invoices & fines",
+             "فواتير مرتبة ومخالفات مرتبطة بالعقد والعميل، دون مطاردة في الدفاتر.",
+             "Tidy invoices and fines linked to the contract and customer, without chasing notebooks."),
+            ("الصيانة الدورية", "Periodic maintenance",
+             "مواعيد صيانة مجدولة للأسطول قبل أن تتعطل سيارة أثناء تأجيرها.",
+             "Scheduled fleet maintenance before a car breaks down mid-rental."),
+        ],
+    },
 ]
 
 # Icons come from central @autoflow/icons (vendored paths) — no local copies.
@@ -255,8 +281,8 @@ UI = {
     "form_done": ("فتحنا لك واتساب/البريد برسالة جاهزة — راجعها واضغط إرسال بنفسك لإتمام الطلب.",
                   "We opened WhatsApp/email with a ready message — review it and press send yourself to complete your request."),
     "others_title": ("أنظمة AutoFlow الأخرى", "Other AutoFlow systems"),
-    "others_desc": ("عائلة من ستة أنظمة قطاعية متخصصة، بهوية واحدة ونواة مجربة.",
-                    "A family of six specialized sector systems, with one identity and a proven core."),
+    "others_desc": ("عائلة من سبعة أنظمة قطاعية متخصصة، بهوية واحدة ونواة مجربة.",
+                    "A family of seven specialized sector systems, with one identity and a proven core."),
     "footer_tag": ("أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.",
                    "AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify."),
     "oman": ("سلطنة عُمان", "Sultanate of Oman"),
