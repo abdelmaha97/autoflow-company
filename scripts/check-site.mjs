@@ -1,8 +1,11 @@
 // Site checks (npm test): central CSS served from vendor (no local copies), stylesheet load order,
 // no pre-unification drift blues, no local copies/overrides of central
-// @autoflow/* classes, Rent is public again as the seventh system
-// (Mohamed 2026-12-30 evening; Reels publishing deferred), the seven
-// public systems stay present, and no broken internal links/anchors.
+// @autoflow/* classes, the seven public systems in the canonical order
+// USA / Showroom / Rent / Car Service (Next) / Legal / Edu / Cont
+// (Mohamed 2026-12-30 evening; Rent public again, Reels publishing
+// deferred), the old car-service system cancelled outright with
+// Car Service (Next) the sole car-service destination, and no broken
+// internal links/anchors.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,7 +35,7 @@ for (const v of ["--af-navy: #0a2a6b", "--af-brand: #1d4ed8", "--af-brand-2: #25
 ok("canonical tokens present (navy #0a2a6b, brand #1d4ed8, IBM Plex)");
 
 // 3. Load order on every page: tokens.css, then ui.css, then page CSS.
-const PUBLIC = ["usa", "showroom", "edu", "car-service", "legal", "cont", "rent"];
+const PUBLIC = ["usa", "showroom", "rent", "car-service", "legal", "edu", "cont"];
 const pages = ["index.html", ...PUBLIC.map((s) => `systems/${s}.html`)];
 for (const page of pages) {
   const html = read(page);
@@ -49,8 +52,15 @@ for (const f of [...pages, "assets/landing.css", "tools/build-landings.py"])
   if (DRIFT.test(read(f))) fail(`drift blue in ${f}`);
 ok("no drift blues in pages / landing.css / landing generator");
 
-// 5. Rent public as seventh: linked/listed on homepage and landings,
-//    and all seven public systems are listed on the homepage.
+// 5. Seven public systems in canonical order everywhere (drawer, hero
+//    console, product cards, contact form, footer, JSON-LD meta, landing
+//    nav/drawer/others, generator, server slug list); Rent is public;
+//    the old car-service system is cancelled — Car Service (Next) at
+//    autoflow-car-service-next-production.up.railway.app is the sole
+//    car-service destination and /systems/car-service is its landing
+//    page, so zero references to the old host/name may remain. The old
+//    host is matched by pattern (production not followed by -next) so
+//    this guard itself carries no reference to it.
 const index = read("index.html");
 for (const needle of ['id="product-rent"', '/systems/rent', 'data-system="rent"', 'data-console="rent"', 'optRent'])
   if (!index.includes(needle)) fail(`homepage missing Rent marker ${needle}`);
@@ -58,7 +68,56 @@ for (const slug of PUBLIC)
   if (!index.includes(`id="product-${slug === "car-service" ? "carservice" : slug}"`))
     fail(`homepage missing product card ${slug}`);
 if (/ستة|الستة|\bsix\b/i.test(index)) fail("homepage still claims six public products");
-ok("Rent public seventh; seven public systems present");
+const NAMES = ["AutoFlow USA", "AutoFlow Showroom", "AutoFlow Rent",
+  "AutoFlow Car Service (Next)", "AutoFlow Legal", "AutoFlow Edu", "AutoFlow Cont"];
+const NEXT_URL = "https://autoflow-car-service-next-production.up.railway.app/";
+const norm = (v) => (v === "carservice" ? "car-service" : v);
+const seq = (label, got, want = PUBLIC) => {
+  if (JSON.stringify(got) !== JSON.stringify(want))
+    fail(`${label} order ${JSON.stringify(got)} != canonical ${JSON.stringify(want)}`);
+};
+const slice = (html, from, to) => {
+  const a = html.indexOf(from), b = a < 0 ? -1 : html.indexOf(to, a);
+  return a < 0 || b < 0 ? "" : html.slice(a, b);
+};
+seq("homepage drawer", [...slice(index, "drawer-products", "</div>")
+  .matchAll(/data-system="([^"]+)"/g)].map((m) => m[1]));
+seq("homepage hero console", [...index.matchAll(/data-console="([^"]+)"/g)].map((m) => norm(m[1])));
+seq("homepage product cards", [...index.matchAll(/id="product-([a-z]+)"/g)].map((m) => norm(m[1])));
+seq("homepage contact form", [...slice(index, "optGroupProducts", "</optgroup>")
+  .matchAll(/<option value="([^"]+)"/g)].map((m) => norm(m[1])));
+seq("homepage footer", [...slice(index, "af-foot-links", "</div>")
+  .matchAll(/data-system="([^"]+)"/g)].map((m) => m[1]));
+seq("homepage JSON-LD meta", [...index.matchAll(/"position":(\d+),"name":"([^"]+)"/g)]
+  .sort((a, b) => a[1] - b[1]).map((m) => m[2]), NAMES);
+if (!index.includes(`"name":"AutoFlow Car Service (Next)","applicationCategory":"BusinessApplication","url":"${NEXT_URL}"`))
+  fail("JSON-LD Car Service (Next) url is not the Next system");
+for (const slug of PUBLIC) {
+  const html = read(`systems/${slug}.html`);
+  for (const navCls of ["af-site-links", "menu-nav"])
+    seq(`systems/${slug}.html ${navCls}`, [...slice(html, navCls, "</nav>")
+      .matchAll(/href="\/systems\/([a-z-]+)"/g)].map((m) => m[1]));
+  seq(`systems/${slug}.html others`, [...html.matchAll(/class="other" href="\/systems\/([a-z-]+)"/g)]
+    .map((m) => m[1]), PUBLIC.filter((s) => s !== slug));
+}
+seq("landing generator", [...read("tools/build-landings.py")
+  .matchAll(/"slug": "([^"]+)"/g)].map((m) => m[1]));
+seq("server SYSTEM_SLUGS", [...(read("server.js")
+  .match(/SYSTEM_SLUGS = \[([^\]]+)\]/)?.[1] ?? "")
+  .matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+const OLD_HOST = /autoflow-car-service-production(?!-next)/;
+for (const f of [...pages, "tools/build-landings.py", "assets/home.js",
+                 "server.js", "README.md", "PRODUCT-FAMILY.md"]) {
+  const text = read(f);
+  if (OLD_HOST.test(text)) fail(`${f}: reference to the cancelled old car-service host remains`);
+  if (/AutoFlow Car Service(?! \(Next\))/.test(text))
+    fail(`${f}: "AutoFlow Car Service" without (Next) remains`);
+}
+for (const [f, min] of [["index.html", 4], ["systems/car-service.html", 1],
+                        ["tools/build-landings.py", 1]])
+  if (read(f).split(NEXT_URL).length - 1 < min)
+    fail(`${f}: Car Service (Next) destination ${NEXT_URL} missing`);
+ok("seven public systems in canonical order; Car Service (Next) sole destination, old system gone");
 
 // 6. Internal links and anchors resolve.
 let links = 0;
@@ -249,6 +308,32 @@ for (const page of PUBLIC.map((s) => `systems/${s}.html`))
   if (!read(page).includes('class="af-lp-btn af-lp-btn-outline" href="https://wa.me/'))
     fail(`${page}: WhatsApp CTA is not the central outline button`);
 ok("visual regressions: sized icons, LTR flip, desktop-hidden hamburger, outline CTA, no h1 tanween, JS footer year");
+
+// 11. Drawer logo phrase (2026-12-30): the central @autoflow/ui full
+//     wordmark artwork (brand-logo-data.js / vendor assets, USA-literal)
+//     carries the USA phrase «منصة معارض السيارات», not the company
+//     «للحلول الرقمية» its own comment claims. The homepage drawer is
+//     where that full logo showed on phones (the header swaps to the
+//     mark <400px), so the drawer head uses the literal central Header
+//     brand composition instead — BrandLogo variant="mark" (38px) +
+//     .af-brand-txt (AutoFlow / <small>للحلول الرقمية</small>) — and
+//     must never render the full wordmark again until the central
+//     artwork itself is corrected (central fix, not a local copy/CSS).
+{
+  const drawer = slice(index, 'id="drawer"', "</aside>");
+  if (!drawer) fail("homepage drawer markup not found");
+  if (drawer.includes("logo-full") || drawer.includes("af-logo-full"))
+    fail("drawer renders the central full wordmark (USA «منصة معارض السيارات» phrase)");
+  for (const needle of ['class="af-header-brand"',
+      'class="af-logo af-logo-mark"',
+      'src="/assets/shared/logo-mark-on-light.webp"',
+      'data-logo-dark="/assets/shared/logo-mark-on-dark.webp"',
+      'class="af-brand-txt">AutoFlow<small data-i18n="drawerBrandSub">للحلول الرقمية</small>'])
+    if (!drawer.includes(needle)) fail(`drawer brand missing central mark+text: ${needle}`);
+  if (!read("assets/home.js").includes('drawerBrandSub: "Digital Solutions"'))
+    fail("home.js EN drawerBrandSub (Digital Solutions) missing");
+}
+ok("drawer logo: central mark + للحلول الرقمية text, no full wordmark (USA phrase)");
 
 if (failures) { console.error(`check-site: ${failures} failure(s)`); process.exit(1); }
 console.log("check-site: all checks passed");

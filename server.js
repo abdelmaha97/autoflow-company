@@ -86,7 +86,10 @@ const LOGO_ROUTES = (() => {
 
 // Only these directories are web-served; everything else 404s.
 const STATIC_DIRS = ["assets", "systems"];
-const SYSTEM_SLUGS = ["usa", "showroom", "edu", "car-service", "legal", "cont", "rent"];
+// Canonical public order (Mohamed 2026-12-30): USA, Showroom, Rent,
+// Car Service (Next) — /systems/car-service is the Next landing, the old
+// car-service system is cancelled — Legal, Edu, Cont.
+const SYSTEM_SLUGS = ["usa", "showroom", "rent", "car-service", "legal", "edu", "cont"];
 
 function send(res, status, type, body, method) {
   res.writeHead(status, {

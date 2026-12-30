@@ -126,8 +126,8 @@
   var cmDesc = document.getElementById("cmDesc");
   var cmBars = [document.getElementById("cmBar1"), document.getElementById("cmBar2"), document.getElementById("cmBar3")];
   var barSets = {
-    usa: [78, 56, 88], showroom: [64, 72, 58], edu: [86, 68, 74],
-    carservice: [58, 82, 66], legal: [70, 60, 92], cont: [90, 76, 62], rent: [72, 84, 66]
+    usa: [78, 56, 88], showroom: [64, 72, 58], rent: [72, 84, 66],
+    carservice: [58, 82, 66], legal: [70, 60, 92], edu: [86, 68, 74], cont: [90, 76, 62]
   };
   var currentProduct = "usa";
   function selectProduct(key) {
@@ -182,6 +182,7 @@
     navAbout: "About Us", navServices: "Services", navProducts: "Our Products",
     navSectors: "Sectors", navProcess: "How We Work", navFaq: "FAQ", navContact: "Contact Us",
     menuLabel: "Menu",
+    drawerBrandSub: "Digital Solutions",
     drawerProducts: "The AutoFlow Product Family",
     heroKicker: "AutoFlow Digital Solutions — Sultanate of Oman",
     heroTitle: 'We turn your business into <span class="text-gradient">smart systems</span> that work for you',
@@ -261,21 +262,21 @@
     pShowAr: "Car Showroom Management & Sales",
     pShowDesc: "Management and sales for local car showrooms: inventory, bookings, installments and customer follow-up, with a public showroom showcasing your cars.",
     pShowF1: "Inventory & available cars", pShowF2: "Sales, bookings & installments", pShowF3: "Digital showroom & customer follow-up",
-    pEduAr: "Schools & Educational Institutions",
-    pEduDesc: "A management system for schools and educational institutions bringing students, teachers, classes, attendance, grades and fees together in one place.",
-    pEduF1: "Students, teachers & classes", pEduF2: "Attendance, grades & schedules", pEduF3: "Fees & administrative operations",
+    pRentAr: "Car Rental Offices",
+    pRentDesc: "Fleet, bookings, contracts, handover and return, invoices, fines and maintenance in one system for car rental offices.",
+    pRentF1: "Fleet & bookings", pRentF2: "Contracts, handover & return", pRentF3: "Invoices, fines & maintenance",
     pCarAr: "Car Services & Maintenance Centers",
     pCarDesc: "An integrated solution for car washes, workshops, or a company combining both: bookings, work orders, invoices, inventory and spare parts.",
     pCarF1: "Bookings & work orders", pCarF2: "Invoices, customers & vehicles", pCarF3: "Inventory, spare parts & branches",
     pLegalAr: "Digital Solutions for Law Firms",
     pLegalDesc: "A system for law firms organizing cases, hearings, clients, documents, tasks and invoices — so no appointment or file is ever lost.",
     pLegalF1: "Cases, hearings & appointments", pLegalF2: "Clients, documents & tasks", pLegalF3: "Invoices & legal follow-up",
+    pEduAr: "Schools & Educational Institutions",
+    pEduDesc: "A management system for schools and educational institutions bringing students, teachers, classes, attendance, grades and fees together in one place.",
+    pEduF1: "Students, teachers & classes", pEduF2: "Attendance, grades & schedules", pEduF3: "Fees & administrative operations",
     pContAr: "Contracting & Equipment",
     pContDesc: "An ERP platform for contracting companies and heavy-equipment rental and operation: projects, contracts, costs, equipment, warehouses, procurement and finance.",
     pContF1: "Projects, contracts & costs", pContF2: "Heavy equipment & its operation", pContF3: "Warehouses, procurement & finance",
-    pRentAr: "Car Rental Offices",
-    pRentDesc: "Fleet, bookings, contracts, handover and return, invoices, fines and maintenance in one system for car rental offices.",
-    pRentF1: "Fleet & bookings", pRentF2: "Contracts, handover & return", pRentF3: "Invoices, fines & maintenance",
     pCtaTitle: "Your sector is not here?",
     pCtaDesc: "We build your own system on the same proven AutoFlow core, or tailor one of the family products to fit your business exactly.",
     pCtaBtn: "Talk to us about your project",
@@ -344,11 +345,11 @@
     optAds: "Advertising & print design",
     optUsa: "AutoFlow USA — Imported American cars",
     optShowroom: "AutoFlow Showroom — Car showrooms",
-    optEdu: "AutoFlow Edu — Education",
-    optCarService: "AutoFlow Car Service — Car services",
-    optLegal: "AutoFlow Legal — Law firms",
-    optCont: "AutoFlow Cont — Contracting & equipment",
     optRent: "AutoFlow Rent — Car rental offices",
+    optCarService: "AutoFlow Car Service (Next) — Car services",
+    optLegal: "AutoFlow Legal — Law firms",
+    optEdu: "AutoFlow Edu — Education",
+    optCont: "AutoFlow Cont — Contracting & equipment",
     optOther: "Something else",
     formMsg: "Project details", formMsgPh: "Tell us briefly about your project or need…",
     formSend: "Send via WhatsApp",
