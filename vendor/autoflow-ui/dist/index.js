@@ -8,6 +8,7 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 import { useEffect, useId } from "react";
 import { Icon, iconPaths } from "@autoflow/icons";
 import { cx } from "@autoflow/utils";
+import { LOGO_FULL_LG, LOGO_FULL_SM, LOGO_MARK, LOGO_RATIO } from "./brand-logo-data.js";
 export function Button({ variant = "primary", size = "md", href, icon, loading, className, children, disabled, ...rest }) {
     const cls = cx("af-btn", `af-btn-${variant}`, size === "sm" && "af-btn-sm", className);
     const body = (_jsxs(_Fragment, { children: [loading ? _jsx("span", { className: "af-spinner", "aria-hidden": "true" }) : icon ? _jsx(Icon, { name: icon, size: 18 }) : null, children] }));
@@ -188,4 +189,45 @@ export function LoginCard({ title, titleSrOnly, subtitle, logo, lang, actions, e
     return (_jsx("main", { className: "af-login-wrap", children: _jsxs("div", { className: "af-login-box", children: [(lang ?? actions) && _jsx("div", { className: "af-login-lang", children: lang ?? actions }), _jsxs("section", { className: "af-card af-login-card", children: [_jsxs("div", { className: "af-login-head", children: [logo, title && _jsx("h1", { className: titleSrOnly ? "af-ltr-title af-sr-only" : undefined, children: title }), subtitle && _jsx("p", { className: "af-login-sub", children: subtitle })] }), error && _jsx(Alert, { tone: "bad", children: error }), children] }), backHref
                     ? _jsx("a", { href: backHref, className: "af-login-back", children: backLabel })
                     : footer && _jsx("div", { className: "af-login-foot", children: footer })] }) }));
+}
+/* ---------- Brand logo / language pill / theme button (USA literal) ---------- */
+/** AutoFlow platform logo (wordmark incl. «للحلول الرقمية» / square mark).
+ *  Dark artwork embedded (brand-logo-data.ts, USA literal); light artwork is
+ *  served by each app at /brand/logo-*-light.webp (USA route). Both imgs are
+ *  rendered; ui.css html[data-theme] rules show one. surface="navy" always
+ *  renders the white artwork. This is the ONLY BrandLogo — systems import it
+ *  from @autoflow/ui, no local copies. */
+export function BrandLogo({ variant = "full", height = 40, large = false, alt = "AutoFlow", className = "", priority = false, surface = "auto" }) {
+    const cls = `af-logo af-logo-${variant}${className ? " " + className : ""}`;
+    const loading = priority ? "eager" : "lazy";
+    const isMark = variant === "mark";
+    const width = isMark ? height : Math.round(height * LOGO_RATIO);
+    const src = isMark ? LOGO_MARK : large ? LOGO_FULL_LG : LOGO_FULL_SM;
+    if (surface === "navy") {
+        return _jsx("img", { src: src, alt: alt, width: width, height: height, className: cls, loading: loading, decoding: "async", "data-af-logo": variant });
+    }
+    const lightSrc = isMark ? "/brand/logo-mark-light.webp" : large ? "/brand/logo-full-lg-light.webp" : "/brand/logo-full-sm-light.webp";
+    return (_jsxs(_Fragment, { children: [_jsx("img", { src: src, alt: alt, width: width, height: height, className: `${cls} af-v-dk`, loading: loading, decoding: "async", "data-af-logo": variant, "data-af-theme": "dark" }), _jsx("img", { src: lightSrc, alt: alt, width: width, height: height, className: `${cls} af-v-lt`, loading: loading, decoding: "async", "data-af-logo": variant, "data-af-theme": "light" })] }));
+}
+/** USA LangToggle markup literally: globe + EN | عربي segmented pill.
+ *  Logic stays per system: pass `hrefs` (crawlable links), `formAction`
+ *  (POST form, buttons name="lang"), or `onSelect` (client switch).
+ *  English mode shows "AR" (no Arabic script), as USA. */
+export function LangPill({ lang, label, className, hrefs, formAction, nextPath, onSelect, pending, titles, onSubmit }) {
+    const cls = `lang-pill${className ? " " + className : ""}`;
+    const globe = _jsx("span", { className: "lang-globe", "aria-hidden": "true", children: _jsx(Icon, { name: "globe", size: 16 }) });
+    const arLabel = lang === "en" ? "AR" : "عربي";
+    if (hrefs) {
+        return (_jsxs("nav", { className: cls, "aria-label": label, children: [globe, _jsx("a", { href: hrefs.en, lang: "en", "aria-current": lang === "en" ? "true" : undefined, hrefLang: "en", children: "EN" }), _jsx("a", { href: hrefs.ar, lang: lang === "en" ? "en" : "ar", "aria-current": lang === "ar" ? "true" : undefined, hrefLang: "ar", children: arLabel })] }));
+    }
+    const buttons = (_jsxs(_Fragment, { children: [globe, _jsx("button", { type: formAction ? "submit" : "button", name: formAction ? "lang" : undefined, value: formAction ? "en" : undefined, lang: "en", "aria-pressed": lang === "en", title: titles?.toEn, disabled: lang === "en" || pending, onClick: onSelect ? () => onSelect("en") : undefined, children: "EN" }), _jsx("button", { type: formAction ? "submit" : "button", name: formAction ? "lang" : undefined, value: formAction ? "ar" : undefined, lang: lang === "en" ? "en" : "ar", "aria-pressed": lang === "ar", title: titles?.toAr, disabled: lang === "ar" || pending, onClick: onSelect ? () => onSelect("ar") : undefined, children: arLabel })] }));
+    if (formAction) {
+        return (_jsxs("form", { action: formAction, method: "post", className: cls, role: "group", "aria-label": label, "aria-busy": pending || undefined, onSubmit: onSubmit, children: [nextPath !== undefined && _jsx("input", { type: "hidden", name: "next", value: nextPath }), buttons] }));
+    }
+    return _jsx("span", { className: cls, role: "group", "aria-label": label, children: buttons });
+}
+/** USA ThemeToggle button markup literally (moon/sun, CSS picks by theme).
+ *  Theme state/persistence stays per system; this is the only button. */
+export function ThemeButton({ label, className, onClick }) {
+    return (_jsxs("button", { type: "button", className: `hdr-icon-btn theme-btn${className ? " " + className : ""}`, "aria-label": label, title: label, onClick: onClick, children: [_jsx("span", { className: "th-moon", children: _jsx(Icon, { name: "moon", size: 18 }) }), _jsx("span", { className: "th-sun", children: _jsx(Icon, { name: "sun", size: 18 }) })] }));
 }

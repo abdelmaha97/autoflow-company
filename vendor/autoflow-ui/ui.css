@@ -383,7 +383,6 @@ html[data-theme="dark"] .theme-btn .th-moon { display: none; }
 @media (min-width: 760px) { .af-header .af-who { display: inline; } }
 /* USA .topbar form/button pill */
 .af-header form { display: inline; margin: 0; }
-.af-header button { background: var(--af-card); color: var(--af-navy); border: 1px solid var(--af-line); min-height: 36px; padding: 4px 12px; font-size: .85rem; border-radius: 999px; }
 .af-header button:hover { border-color: var(--af-brand-line); background: var(--af-brand-soft); }
 /* ===== USA footers: simple navy .site-foot + dash-foot links + unified af-foot bar — literal. ===== */
 .af-site-foot { background: var(--af-navy); color: rgba(255,255,255,.85); padding: 18px 0; font-size: .88rem; }

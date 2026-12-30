@@ -282,47 +282,44 @@ def render(system):
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.1.0 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <!-- Central @autoflow/* 0.2.0 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <link rel="stylesheet" href="/assets/landing.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-in">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span>
-            <span class="brand-name">AutoFlow</span><br />
-            <span class="brand-sub" data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</span>
-          </span>
+    <header class="af-site-top">
+      <div class="af-lp-wrap af-site-top-in">
+        <a class="af-site-logo" href="/">
+          <span class="af-brand-mark" aria-hidden="true">A</span>
+          <span class="af-brand-txt"><span>AutoFlow</span><small data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</small></span>
         </a>
-        <nav class="header-nav" aria-label="AutoFlow systems">
+        <nav class="af-site-links" aria-label="AutoFlow systems">
           <a href="/" {t("home")}/a>
 {nav}
-          <button class="lang-btn" id="langBtn" type="button">English</button>
         </nav>
+        <div class="af-site-top-actions"><button class="af-btn af-btn-ghost af-btn-sm" id="langBtn" type="button">English</button></div>
       </div>
     </header>
 
     <main>
-      <div class="hero">
-        <div class="wrap">
+      <div class="af-hero bg-hero pattern-bg">
+        <div class="af-hero-in"><div class="af-hero-copy">
           <span class="eyebrow">{esc(system['name'])}</span>
           <h1 data-ar="{esc(system['hook_ar'])}" data-en="{esc(system['hook_en'])}">{esc(system['hook_ar'])}</h1>
           <p class="hook" data-ar="{esc(system['desc_ar'])}" data-en="{esc(system['desc_en'])}">{esc(system['desc_ar'])}</p>
           <p class="audience" data-ar="{esc(system['sector_ar'])} — سلطنة عُمان" data-en="{esc(system['sector_en'])} — Sultanate of Oman">{esc(system['sector_ar'])} — سلطنة عُمان</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="{system['demo']}" target="_blank" rel="noopener" data-event="demo_click" data-system="{slug}" {t("try_demo")}/a>
-            <a class="btn btn-light" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}" {t("whatsapp")}/a>
-            <a class="btn btn-outline" href="#interest" {t("interest")}/a>
+          <div class="af-hero-cta">
+            <a class="af-lp-btn af-lp-btn-primary" href="{system['demo']}" target="_blank" rel="noopener" data-event="demo_click" data-system="{slug}" {t("try_demo")}/a>
+            <a class="af-lp-btn af-lp-btn-ghost" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}" {t("whatsapp")}/a>
+            <a class="af-lp-btn af-lp-btn-outline" href="#interest" {t("interest")}/a>
           </div>
           <p class="demo-note" {t("demo_note")}/p>
-        </div>
+        </div></div>
       </div>
 
       <section>
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="section-head">
             <h2 {t("benefits_title")}/h2>
           </div>
@@ -333,7 +330,7 @@ def render(system):
       </section>
 
       <section style="padding-top:0">
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="section-head">
             <h2 {t("steps_title")}/h2>
           </div>
@@ -346,31 +343,31 @@ def render(system):
       </section>
 
       <section id="interest" style="padding-top:0">
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="lead">
             <h2 {t("form_title")}/h2>
             <p class="desc" {t("form_desc")}/p>
             <form id="leadForm" novalidate>
               <div class="form-grid">
-                <div class="field">
-                  <label for="leadName" {t("f_name")}/label>
-                  <input id="leadName" name="name" type="text" autocomplete="name" required
+                <div class="af-field">
+                  <label class="af-label" for="leadName" {t("f_name")}/label>
+                  <input class="af-input" id="leadName" name="name" type="text" autocomplete="name" required
                          data-ar-ph="{esc(UI['f_name_ph'][0])}" data-en-ph="{esc(UI['f_name_ph'][1])}"
                          placeholder="{esc(UI['f_name_ph'][0])}" />
                 </div>
-                <div class="field">
-                  <label for="leadPhone" {t("f_phone")}/label>
-                  <input id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+968 ..." />
+                <div class="af-field">
+                  <label class="af-label" for="leadPhone" {t("f_phone")}/label>
+                  <input class="af-input" id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+968 ..." />
                 </div>
-                <div class="field full">
-                  <label for="leadBusiness" {t("f_business")}/label>
-                  <input id="leadBusiness" name="business" type="text"
+                <div class="af-field af-field-full">
+                  <label class="af-label" for="leadBusiness" {t("f_business")}/label>
+                  <input class="af-input" id="leadBusiness" name="business" type="text"
                          data-ar-ph="{esc(UI['f_business_ph'][0])}" data-en-ph="{esc(UI['f_business_ph'][1])}"
                          placeholder="{esc(UI['f_business_ph'][0])}" />
                 </div>
-                <div class="field full">
-                  <label for="leadNote" {t("f_note")}/label>
-                  <textarea id="leadNote" name="note"></textarea>
+                <div class="af-field af-field-full">
+                  <label class="af-label" for="leadNote" {t("f_note")}/label>
+                  <textarea class="af-input af-textarea" id="leadNote" name="note"></textarea>
                 </div>
               </div>
               <label class="consent">
@@ -379,8 +376,8 @@ def render(system):
               </label>
               <p class="form-error" id="leadError" role="alert" {t("form_error")}/p>
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit" {t("send_wa")}/button>
-                <button class="btn btn-outline" type="button" id="leadEmailBtn" {t("send_email")}/button>
+                <button class="af-lp-btn af-lp-btn-primary" type="submit" {t("send_wa")}/button>
+                <button class="af-lp-btn af-lp-btn-outline" type="button" id="leadEmailBtn" {t("send_email")}/button>
               </div>
               <p class="form-note" {t("form_note")}/p>
               <p class="form-done" id="leadDone" {t("form_done")}/p>
@@ -390,7 +387,7 @@ def render(system):
       </section>
 
       <section style="padding-top:0">
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="section-head">
             <h2 {t("others_title")}/h2>
             <p {t("others_desc")}/p>
@@ -402,18 +399,18 @@ def render(system):
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-in">
-        <div class="footer-contact">
+    <footer class="af-site-foot">
+      <div class="af-lp-wrap">
+        <div>
           <strong>AutoFlow Digital Solutions</strong>
           <span {t("oman")}/span>
         </div>
-        <div class="footer-contact">
+        <div>
           <a class="phone" href="tel:+96897238047">+968 9723 8047</a>
           <a href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}">WhatsApp</a>
           <a href="mailto:autoflow.digitalsolutions@outlook.com">autoflow.digitalsolutions@outlook.com</a>
         </div>
-        <p class="footer-note" {t("footer_tag")}/p>
+        <p {t("footer_tag")}/p>
       </div>
     </footer>
 

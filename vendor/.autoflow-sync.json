@@ -19,10 +19,12 @@
     },
     "ui": {
       "README.md": "298bb0cae401292abfaa93168c38f69cd3e17d25812818fed19bef45f8afd735",
-      "dist/index.d.ts": "f88bdce4c4ef0e12d2f440e320d4535c7dc0e4aa1578c98cbe06b60a8c8be724",
-      "dist/index.js": "efda1749a5f883b51ebb54a8a7e87b12a3f9e0526ea17c0cc4646b5f6a51f66b",
+      "dist/brand-logo-data.d.ts": "685f9978fce8f0646dc4f4434fa6f6cfdfe8a56acaaa3da1db0c557dbe5f8a52",
+      "dist/brand-logo-data.js": "e4c6f50d02da34ef25c095e372161ff899eabf37b8b806ac660a2f7762208f18",
+      "dist/index.d.ts": "f4936af022078bc65c114dc9125bd4a7cf807b278a9115d344e0179fa17fc2e7",
+      "dist/index.js": "c3533c36e9db557aaf8b8a6190dcf796df34b4e90a61bd83690d3c67e71ffe84",
       "package.json": "04ba29a5891ce7811ad6dce3fe11137aae5d8fcf1318c7076aeb01165a2eda88",
-      "ui.css": "585aedd1bd8308c839245c50eff0cf664c52a5e62c3cc4756cacb03ce1d83fcb"
+      "ui.css": "1f0a3fdc8f0778b3bf54146a467b916d0f5f1231bba846cff7d2aa2cbc6c1d95"
     },
     "hooks": {
       "README.md": "2621186e1954ca7971d66efb7df657b27689bd284723f0ed6bea25bcc449ad50",

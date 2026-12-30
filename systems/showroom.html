@@ -33,16 +33,13 @@
     <link rel="stylesheet" href="/assets/landing.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-in">
-        <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span>
-            <span class="brand-name">AutoFlow</span><br />
-            <span class="brand-sub" data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</span>
-          </span>
+    <header class="af-site-top">
+      <div class="af-lp-wrap af-site-top-in">
+        <a class="af-site-logo" href="/">
+          <span class="af-brand-mark" aria-hidden="true">A</span>
+          <span class="af-brand-txt"><span>AutoFlow</span><small data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</small></span>
         </a>
-        <nav class="header-nav" aria-label="AutoFlow systems">
+        <nav class="af-site-links" aria-label="AutoFlow systems">
           <a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
           <a href="/systems/usa">USA</a>
           <a href="/systems/showroom" aria-current="page">Showroom</a>
@@ -50,29 +47,29 @@
           <a href="/systems/car-service">Car Service</a>
           <a href="/systems/legal">Legal</a>
           <a href="/systems/cont">Cont</a>
-          <button class="lang-btn" id="langBtn" type="button">English</button>
         </nav>
+        <div class="af-site-top-actions"><button class="af-btn af-btn-ghost af-btn-sm" id="langBtn" type="button">English</button></div>
       </div>
     </header>
 
     <main>
-      <div class="hero">
-        <div class="wrap">
+      <div class="af-hero bg-hero pattern-bg">
+        <div class="af-hero-in"><div class="af-hero-copy">
           <span class="eyebrow">AutoFlow Showroom</span>
           <h1 data-ar="مخزونك وعملاؤك وعروضك موزعة بين الدفاتر والملفات؟" data-en="Is your inventory, customer list and quoting scattered across notebooks and files?">مخزونك وعملاؤك وعروضك موزعة بين الدفاتر والملفات؟</h1>
           <p class="hook" data-ar="معرض رقمي ومخزون وعملاء وعروض أسعار في نظام واحد، بدل الدفاتر والملفات المتناثرة." data-en="A digital showroom, inventory, customers and quotes in one system, instead of notebooks and scattered files.">معرض رقمي ومخزون وعملاء وعروض أسعار في نظام واحد، بدل الدفاتر والملفات المتناثرة.</p>
           <p class="audience" data-ar="معارض السيارات العامة — سلطنة عُمان" data-en="Car showrooms — Sultanate of Oman">معارض السيارات العامة — سلطنة عُمان</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://autoflow-showroom-production.up.railway.app" target="_blank" rel="noopener" data-event="demo_click" data-system="showroom" data-ar="جرّب الـDemo الآن" data-en="Try the demo now">جرّب الـDemo الآن</a>
-            <a class="btn btn-light" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="showroom" data-ar="راسلنا واتساب" data-en="Message us on WhatsApp">راسلنا واتساب</a>
-            <a class="btn btn-outline" href="#interest" data-ar="سجّل اهتمامك" data-en="Register your interest">سجّل اهتمامك</a>
+          <div class="af-hero-cta">
+            <a class="af-lp-btn af-lp-btn-primary" href="https://autoflow-showroom-production.up.railway.app" target="_blank" rel="noopener" data-event="demo_click" data-system="showroom" data-ar="جرّب الـDemo الآن" data-en="Try the demo now">جرّب الـDemo الآن</a>
+            <a class="af-lp-btn af-lp-btn-ghost" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="showroom" data-ar="راسلنا واتساب" data-en="Message us on WhatsApp">راسلنا واتساب</a>
+            <a class="af-lp-btn af-lp-btn-outline" href="#interest" data-ar="سجّل اهتمامك" data-en="Register your interest">سجّل اهتمامك</a>
           </div>
           <p class="demo-note" data-ar="الـDemo بيانات تجريبية موسومة DEMO للتجربة فقط — ليست بيانات عملاء حقيقيين." data-en="The demo uses sample data labelled DEMO for trying the system — not real customer data.">الـDemo بيانات تجريبية موسومة DEMO للتجربة فقط — ليست بيانات عملاء حقيقيين.</p>
-        </div>
+        </div></div>
       </div>
 
       <section>
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="section-head">
             <h2 data-ar="ماذا يدير لك النظام؟" data-en="What does the system run for you?">ماذا يدير لك النظام؟</h2>
           </div>
@@ -102,7 +99,7 @@
       </section>
 
       <section style="padding-top:0">
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="section-head">
             <h2 data-ar="كيف تبدأ؟" data-en="How do you start?">كيف تبدأ؟</h2>
           </div>
@@ -115,31 +112,31 @@
       </section>
 
       <section id="interest" style="padding-top:0">
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="lead">
             <h2 data-ar="سجّل اهتمامك بالنظام" data-en="Register your interest">سجّل اهتمامك بالنظام</h2>
             <p class="desc" data-ar="نموذج قصير. لا يُرسل أي شيء تلقائيًا ولا يُحفظ في الموقع: عند الضغط على الإرسال سيفتح واتساب (أو بريدك) برسالة جاهزة، وأنت من يرسلها بنفسك." data-en="A short form. Nothing is sent automatically and nothing is stored on this site: pressing send opens WhatsApp (or your email) with a ready message, and you send it yourself.">نموذج قصير. لا يُرسل أي شيء تلقائيًا ولا يُحفظ في الموقع: عند الضغط على الإرسال سيفتح واتساب (أو بريدك) برسالة جاهزة، وأنت من يرسلها بنفسك.</p>
             <form id="leadForm" novalidate>
               <div class="form-grid">
-                <div class="field">
-                  <label for="leadName" data-ar="الاسم" data-en="Name">الاسم</label>
-                  <input id="leadName" name="name" type="text" autocomplete="name" required
+                <div class="af-field">
+                  <label class="af-label" for="leadName" data-ar="الاسم" data-en="Name">الاسم</label>
+                  <input class="af-input" id="leadName" name="name" type="text" autocomplete="name" required
                          data-ar-ph="اسمك أو اسم شركتك" data-en-ph="Your name or company"
                          placeholder="اسمك أو اسم شركتك" />
                 </div>
-                <div class="field">
-                  <label for="leadPhone" data-ar="رقم التواصل (واتساب)" data-en="Contact number (WhatsApp)">رقم التواصل (واتساب)</label>
-                  <input id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+968 ..." />
+                <div class="af-field">
+                  <label class="af-label" for="leadPhone" data-ar="رقم التواصل (واتساب)" data-en="Contact number (WhatsApp)">رقم التواصل (واتساب)</label>
+                  <input class="af-input" id="leadPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+968 ..." />
                 </div>
-                <div class="field full">
-                  <label for="leadBusiness" data-ar="طبيعة النشاط وعدد الفروع (اختياري)" data-en="Business type &amp; branches (optional)">طبيعة النشاط وعدد الفروع (اختياري)</label>
-                  <input id="leadBusiness" name="business" type="text"
+                <div class="af-field af-field-full">
+                  <label class="af-label" for="leadBusiness" data-ar="طبيعة النشاط وعدد الفروع (اختياري)" data-en="Business type &amp; branches (optional)">طبيعة النشاط وعدد الفروع (اختياري)</label>
+                  <input class="af-input" id="leadBusiness" name="business" type="text"
                          data-ar-ph="مثال: معرض سيارات — فرعان" data-en-ph="e.g. Car showroom — 2 branches"
                          placeholder="مثال: معرض سيارات — فرعان" />
                 </div>
-                <div class="field full">
-                  <label for="leadNote" data-ar="ما أكثر ما يضايقك حاليًا؟ (اختياري)" data-en="What is your biggest current pain? (optional)">ما أكثر ما يضايقك حاليًا؟ (اختياري)</label>
-                  <textarea id="leadNote" name="note"></textarea>
+                <div class="af-field af-field-full">
+                  <label class="af-label" for="leadNote" data-ar="ما أكثر ما يضايقك حاليًا؟ (اختياري)" data-en="What is your biggest current pain? (optional)">ما أكثر ما يضايقك حاليًا؟ (اختياري)</label>
+                  <textarea class="af-input af-textarea" id="leadNote" name="note"></textarea>
                 </div>
               </div>
               <label class="consent">
@@ -148,8 +145,8 @@
               </label>
               <p class="form-error" id="leadError" role="alert" data-ar="من فضلك أدخل الاسم ورقم التواصل ووافق على التواصل حتى نتمكن من الرد عليك." data-en="Please enter your name and contact number and agree to be contacted so we can reply.">من فضلك أدخل الاسم ورقم التواصل ووافق على التواصل حتى نتمكن من الرد عليك.</p>
               <div class="form-actions">
-                <button class="btn btn-primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
-                <button class="btn btn-outline" type="button" id="leadEmailBtn" data-ar="إرسال عبر البريد" data-en="Send via email">إرسال عبر البريد</button>
+                <button class="af-lp-btn af-lp-btn-primary" type="submit" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">إرسال عبر واتساب</button>
+                <button class="af-lp-btn af-lp-btn-outline" type="button" id="leadEmailBtn" data-ar="إرسال عبر البريد" data-en="Send via email">إرسال عبر البريد</button>
               </div>
               <p class="form-note" data-ar="لن تصلك رسائل تسويقية دون موافقتك، ويمكنك طلب إيقاف التواصل في أي وقت." data-en="No marketing messages without your consent, and you can ask us to stop contacting you at any time.">لن تصلك رسائل تسويقية دون موافقتك، ويمكنك طلب إيقاف التواصل في أي وقت.</p>
               <p class="form-done" id="leadDone" data-ar="فتحنا لك واتساب/البريد برسالة جاهزة — راجعها واضغط إرسال بنفسك لإتمام الطلب." data-en="We opened WhatsApp/email with a ready message — review it and press send yourself to complete your request.">فتحنا لك واتساب/البريد برسالة جاهزة — راجعها واضغط إرسال بنفسك لإتمام الطلب.</p>
@@ -159,7 +156,7 @@
       </section>
 
       <section style="padding-top:0">
-        <div class="wrap">
+        <div class="af-lp-wrap">
           <div class="section-head">
             <h2 data-ar="أنظمة AutoFlow الأخرى" data-en="Other AutoFlow systems">أنظمة AutoFlow الأخرى</h2>
             <p data-ar="عائلة من ستة أنظمة قطاعية متخصصة، بهوية واحدة ونواة مجربة." data-en="A family of six specialized sector systems, with one identity and a proven core.">عائلة من ستة أنظمة قطاعية متخصصة، بهوية واحدة ونواة مجربة.</p>
@@ -190,18 +187,18 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-in">
-        <div class="footer-contact">
+    <footer class="af-site-foot">
+      <div class="af-lp-wrap">
+        <div>
           <strong>AutoFlow Digital Solutions</strong>
           <span data-ar="سلطنة عُمان" data-en="Sultanate of Oman">سلطنة عُمان</span>
         </div>
-        <div class="footer-contact">
+        <div>
           <a class="phone" href="tel:+96897238047">+968 9723 8047</a>
           <a href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="showroom">WhatsApp</a>
           <a href="mailto:autoflow.digitalsolutions@outlook.com">autoflow.digitalsolutions@outlook.com</a>
         </div>
-        <p class="footer-note" data-ar="أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify." data-en="AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify.">أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.</p>
+        <p data-ar="أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify." data-en="AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify.">أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.</p>
       </div>
     </footer>
 

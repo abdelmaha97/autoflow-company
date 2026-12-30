@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type FormEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { type IconName } from "@autoflow/icons";
 export type Tone = "ok" | "warn" | "bad" | "info" | "muted" | "brand";
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -286,5 +286,49 @@ export declare function LoginCard({ title, titleSrOnly, subtitle, logo, lang, ac
     footer?: ReactNode;
     backHref?: string;
     backLabel?: ReactNode;
+}): import("react").JSX.Element;
+/** AutoFlow platform logo (wordmark incl. «للحلول الرقمية» / square mark).
+ *  Dark artwork embedded (brand-logo-data.ts, USA literal); light artwork is
+ *  served by each app at /brand/logo-*-light.webp (USA route). Both imgs are
+ *  rendered; ui.css html[data-theme] rules show one. surface="navy" always
+ *  renders the white artwork. This is the ONLY BrandLogo — systems import it
+ *  from @autoflow/ui, no local copies. */
+export declare function BrandLogo({ variant, height, large, alt, className, priority, surface }: {
+    variant?: "full" | "mark";
+    height?: number;
+    large?: boolean;
+    alt?: string;
+    className?: string;
+    priority?: boolean;
+    surface?: "auto" | "navy";
+}): import("react").JSX.Element;
+/** USA LangToggle markup literally: globe + EN | عربي segmented pill.
+ *  Logic stays per system: pass `hrefs` (crawlable links), `formAction`
+ *  (POST form, buttons name="lang"), or `onSelect` (client switch).
+ *  English mode shows "AR" (no Arabic script), as USA. */
+export declare function LangPill({ lang, label, className, hrefs, formAction, nextPath, onSelect, pending, titles, onSubmit }: {
+    lang: "ar" | "en";
+    label: string;
+    className?: string;
+    hrefs?: {
+        ar: string;
+        en: string;
+    };
+    formAction?: string;
+    nextPath?: string;
+    onSelect?: (next: "ar" | "en") => void;
+    pending?: boolean;
+    onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
+    titles?: {
+        toEn?: string;
+        toAr?: string;
+    };
+}): import("react").JSX.Element;
+/** USA ThemeToggle button markup literally (moon/sun, CSS picks by theme).
+ *  Theme state/persistence stays per system; this is the only button. */
+export declare function ThemeButton({ label, className, onClick }: {
+    label: string;
+    className?: string;
+    onClick?: () => void;
 }): import("react").JSX.Element;
 export {};
