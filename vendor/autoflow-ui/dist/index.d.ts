@@ -166,15 +166,74 @@ export declare function Sidebar({ items, label, children }: {
     label?: string;
     children?: ReactNode;
 }): import("react").JSX.Element;
-export declare function Header({ brand, sub, logo, actions, children }: {
+/** USA dashboard topbar (.topbar): brand link (mark + name + tenant sub), middle
+ *  slot (search), actions (clock/showroom/AI/theme/bell/lang/who/logout).
+ *  Header sub-component class names (hdr-*, lang-pill, theme-btn) are USA's, kept
+ *  in ui.css so system header pieces drop into the slots unchanged. */
+export declare function Header({ brand, sub, logo, brandHref, who, actions, children, className }: {
     brand?: ReactNode;
     sub?: ReactNode;
     logo?: ReactNode;
+    brandHref?: string;
+    who?: ReactNode;
     actions?: ReactNode;
     children?: ReactNode;
+    className?: string;
 }): import("react").JSX.Element;
-export declare function Footer({ children }: {
+/** USA landing site header (.lp-top): sticky white bar, logo (full >=400px /
+ *  mark below via CSS), section links (hidden <960px), actions + primary CTA. */
+export interface SiteNavLink {
+    href: string;
+    label: ReactNode;
+}
+export declare function SiteHeader({ logo, logoHref, logoLabel, links, navLabel, actions, cta }: {
+    logo?: ReactNode;
+    logoHref?: string;
+    logoLabel?: string;
+    links?: SiteNavLink[];
+    navLabel?: string;
+    actions?: ReactNode;
+    cta?: {
+        href: string;
+        label: ReactNode;
+    };
+}): import("react").JSX.Element;
+/** USA public/showroom header (.site-top): navy patterned bar, brand mark/name/sub, actions. */
+export declare function PublicHeader({ logo, name, sub, homeHref, actions }: {
+    logo?: ReactNode;
+    name?: ReactNode;
+    sub?: ReactNode;
+    homeHref?: string;
+    actions?: ReactNode;
+}): import("react").JSX.Element;
+export declare function Footer({ children, className }: {
     children?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+/** USA SiteFooter, literally: without `full` the single centered bottom bar
+ *  (variant "dash" = dashboard .dash-foot surface, "site" = navy .site-foot);
+ *  with `full` the deep 3-column footer (brand/about, quick links + sign-in,
+ *  AI note) over the same bottom bar. Content is props; defaults are USA's. */
+export declare function SiteFooter({ variant, full, brandLine, bottom, devUrl, devLabel, developedByLabel }: {
+    variant?: "site" | "dash";
+    brandLine?: ReactNode;
+    devUrl?: string;
+    devLabel?: ReactNode;
+    developedByLabel?: ReactNode;
+    /** Set false when the app layout already renders the bottom bar on every page. */
+    bottom?: boolean;
+    full?: {
+        appName: ReactNode;
+        about: ReactNode;
+        icon: IconName;
+        quickLinks: string;
+        links: SiteNavLink[];
+        signIn: ReactNode;
+        signInHref?: string;
+        aiNoteTitle: ReactNode;
+        aiNote: ReactNode;
+        aiNoteIcon?: IconName;
+    };
 }): import("react").JSX.Element;
 /** USA dashboard shell: top bar + nav (horizontal on phone, sidebar >=960px) + content + footer. */
 export declare function DashboardShell({ header, nav, footer, children }: {
@@ -183,12 +242,49 @@ export declare function DashboardShell({ header, nav, footer, children }: {
     footer?: ReactNode;
     children: ReactNode;
 }): import("react").JSX.Element;
-export declare function LoginCard({ title, subtitle, logo, error, children, footer }: {
+/** Decorative hero artwork: two capsule ribbons on an S-curve (currentColor,
+ *  follows light/dark) with the product icon in a central disc. USA default
+ *  icon is "car"; pass `icon` to swap only the central glyph. */
+export declare function HeroArt({ className, icon }: {
+    className?: string;
+    icon?: IconName;
+}): import("react").JSX.Element;
+export interface LandingHeroText {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    primaryCta: string;
+    primaryHref: string;
+    secondaryCta: string;
+    secondaryHref: string;
+    statValue: string;
+    statLabel: string;
+    chip: string;
+    points?: string[];
+}
+/** USA LandingHero literally (aurora + pattern fade, gradient title, ink/soft
+ *  CTAs, check points, floating art + stat card + glass chip). */
+export declare function LandingHero({ locale, t, artIcon, chipIcon, ctaIcon }: {
+    locale: string;
+    t: LandingHeroText;
+    artIcon?: IconName;
+    chipIcon?: IconName;
+    ctaIcon?: IconName;
+}): import("react").JSX.Element;
+/** Navy patterned wrap, 420px white card, centered brand head (logo slot,
+ *  title — `titleSrOnly` for USA's logo + sr-only "AutoFlow" pattern — and
+ *  .af-login-sub), optional language slot above the card, back link below. */
+export declare function LoginCard({ title, titleSrOnly, subtitle, logo, lang, actions, error, children, footer, backHref, backLabel }: {
     title?: ReactNode;
+    titleSrOnly?: boolean;
     subtitle?: ReactNode;
     logo?: ReactNode;
+    lang?: ReactNode;
+    actions?: ReactNode;
     error?: ReactNode;
     children?: ReactNode;
     footer?: ReactNode;
+    backHref?: string;
+    backLabel?: ReactNode;
 }): import("react").JSX.Element;
 export {};

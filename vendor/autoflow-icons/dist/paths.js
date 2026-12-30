@@ -60,6 +60,8 @@ export const iconPaths = {
     wifi: "M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0",
     "wifi-off": "M12 20h.01M8.5 16.429a5 5 0 0 1 7 0M5 12.859a10 10 0 0 1 5.17-2.69M19 12.859a10 10 0 0 0-2.007-1.523M2 8.82a15 15 0 0 1 4.177-2.643M22 8.82a15 15 0 0 0-11.288-3.764 m2 2 20 20",
     "arrow-left": "m12 19-7-7 7-7M19 12H5",
+    // AutoFlow Legal addition from Lucide (ISC, see header note): sector icon.
+    scale: "M12 3v18M19 8l3 8a5 5 0 0 1-6 0zV7M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7M7 21h10",
 };
 export const iconNames = Object.keys(iconPaths);
 export const isIconName = (v) => v in iconPaths;

@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "packages": {
+    "design-tokens": {
+      "README.md": "832dff18fd8a879f92520ac855e1571b8e364aa34ef7737158f7a885c2c82e2f",
+      "dist/index.cjs": "670c135ec025529397d09ea779ee207e360b368b7d221495fb502983dc7bab98",
+      "dist/index.d.ts": "b23d86cde3dd55488c28527c4da016121fea0c3f039fe528b3585041edfd888c",
+      "dist/index.js": "63cd897f7d075b66a95452e258b5303f046a7991e69b0e0ecfe24ebc43d1e8bd",
+      "package.json": "5b6dbec79c2d579bf9d30d0f6bcc7a43e2cd8f7b0f98255c0369b8384e587302",
+      "tokens.css": "f69ed7b79ee3b099ef7dd138664c75f6c7c3a29dc92808db281a5d9beab05b87"
+    },
+    "icons": {
+      "README.md": "38d0db81dfca86497aa8f6ac70e9874f33caf641ca2e7ed2e99b0707ff41f5b1",
+      "dist/index.d.ts": "ad10a1edabf307d607205e86d189006f2217265ee0bb6fc813a5eff7a04e742c",
+      "dist/index.js": "4c02281a699e14580b82cc261b6f3927061078279f58cb66db01e130f5cfc8da",
+      "dist/paths.d.ts": "22bf50372d5a944c975905ad408cd19b9a84e74f576b79b8681a741ba28481e9",
+      "dist/paths.js": "bdbd254c8595e7e3236ab8c36b9cce7c8221e1cf9bfefac562ec61d65fa25576",
+      "package.json": "24c673d713c02ce9d5c26b42339405a73bad121bcf90f391bec684aad11d5a40"
+    },
+    "ui": {
+      "README.md": "298bb0cae401292abfaa93168c38f69cd3e17d25812818fed19bef45f8afd735",
+      "dist/index.d.ts": "f88bdce4c4ef0e12d2f440e320d4535c7dc0e4aa1578c98cbe06b60a8c8be724",
+      "dist/index.js": "efda1749a5f883b51ebb54a8a7e87b12a3f9e0526ea17c0cc4646b5f6a51f66b",
+      "package.json": "04ba29a5891ce7811ad6dce3fe11137aae5d8fcf1318c7076aeb01165a2eda88",
+      "ui.css": "585aedd1bd8308c839245c50eff0cf664c52a5e62c3cc4756cacb03ce1d83fcb"
+    },
+    "hooks": {
+      "README.md": "2621186e1954ca7971d66efb7df657b27689bd284723f0ed6bea25bcc449ad50",
+      "dist/index.d.ts": "b100bc2b35752d0680d8121e59dccff4c1edf17f38b8a82c4ff79a5d276747b1",
+      "dist/index.js": "8931e8b225140cfea988698277500b5cd6f9faa315c0ed074f7e884e2d44ba28",
+      "package.json": "fe28cce9b5455155b90baebac375942c6acacf6fe272b74edad11e05b416bf59"
+    },
+    "utils": {
+      "README.md": "94e31c5dc9b03b1b395cc2296059aa1e0e1603c280fd0619893c76a827238fdf",
+      "dist/index.d.ts": "14e94264cd83c3cec6bc0eb8b71c15f2a1180f59b871f96cc095ae73f598cdfb",
+      "dist/index.js": "b2b7b3459226509022f713363df45e8255b41b0bee855737b1bb1b972b50941a",
+      "package.json": "5d87f839cd763a4f3cea27a4abc357cc8076b464f696a242a17ad478bb7e8f23"
+    },
+    "config": {
+      "README.md": "9482c2025f38c0506f68887e9c9ccac28fcd955c3255a5f4d19d114104bf22dc",
+      "dist/index.d.ts": "962f67040f58e3b8d1d75bc441469201030b5642bb2c3af7836fe13b65b81444",
+      "dist/index.js": "5431c88166caa0b7ad480fc0ab300f0385a3f716d7c8592b09bc171e564c8a9c",
+      "package.json": "e18f26d63ab5b8e7358ab4f9c712af4a6cbf42fd9fe6499b953f91baf7a106e6"
+    }
+  }
+}

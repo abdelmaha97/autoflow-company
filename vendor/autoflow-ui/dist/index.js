@@ -6,7 +6,7 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 // Pill, Pager, Field, Table). Styling: ../ui.css (.af-* classes, tokens based).
 // Import once in the app:  import "@autoflow/ui/ui.css";
 import { useEffect, useId } from "react";
-import { Icon } from "@autoflow/icons";
+import { Icon, iconPaths } from "@autoflow/icons";
 import { cx } from "@autoflow/utils";
 export function Button({ variant = "primary", size = "md", href, icon, loading, className, children, disabled, ...rest }) {
     const cls = cx("af-btn", `af-btn-${variant}`, size === "sm" && "af-btn-sm", className);
@@ -117,17 +117,75 @@ export function PageHead({ title, sub, children, welcome }) {
 export function Sidebar({ items, label, children }) {
     return (_jsxs("nav", { className: "af-sidebar", "aria-label": label, children: [items?.map((item, i) => (_jsxs("a", { href: item.href, "aria-current": item.current ? "page" : undefined, children: [item.icon && _jsx(Icon, { name: item.icon, size: 19 }), item.label] }, i))), children] }));
 }
-export function Header({ brand, sub, logo, actions, children }) {
-    return (_jsxs("header", { className: "af-header", children: [_jsxs("div", { className: "af-header-brand", children: [logo, (brand || sub) && _jsxs("span", { className: "af-brand-txt", children: [brand, sub && _jsx("small", { children: sub })] })] }), children, actions && _jsx("div", { className: "af-actions af-header-actions", children: actions })] }));
+/** USA dashboard topbar (.topbar): brand link (mark + name + tenant sub), middle
+ *  slot (search), actions (clock/showroom/AI/theme/bell/lang/who/logout).
+ *  Header sub-component class names (hdr-*, lang-pill, theme-btn) are USA's, kept
+ *  in ui.css so system header pieces drop into the slots unchanged. */
+export function Header({ brand, sub, logo, brandHref, who, actions, children, className }) {
+    const brandInner = (_jsxs(_Fragment, { children: [logo, (brand || sub) && _jsxs("span", { className: "af-brand-txt", children: [brand, sub && _jsx("small", { children: sub })] })] }));
+    return (_jsxs("header", { className: cx("af-header", className), children: [brandHref
+                ? _jsx("a", { href: brandHref, className: "af-header-brand", style: { textDecoration: "none" }, children: brandInner })
+                : _jsx("div", { className: "af-header-brand", children: brandInner }), children, (actions || who) && (_jsxs("div", { className: "af-top-actions", children: [actions, who && _jsx("span", { className: "af-who", children: who })] }))] }));
 }
-export function Footer({ children }) {
-    return _jsx("footer", { className: "af-footer", children: children });
+export function SiteHeader({ logo, logoHref = "/", logoLabel, links, navLabel, actions, cta }) {
+    return (_jsx("header", { className: "af-site-top", children: _jsxs("div", { className: "af-lp-wrap af-site-top-in", children: [_jsx("a", { href: logoHref, className: "af-site-logo", style: { textDecoration: "none" }, "aria-label": logoLabel, children: logo }), links && links.length > 0 && (_jsx("nav", { className: "af-site-links", "aria-label": navLabel, children: links.map((l) => _jsx("a", { href: l.href, children: l.label }, l.href)) })), (actions || cta) && (_jsxs("div", { className: "af-site-top-actions", children: [actions, cta && _jsx("a", { href: cta.href, className: "af-lp-btn af-lp-btn-primary", children: cta.label })] }))] }) }));
+}
+/** USA public/showroom header (.site-top): navy patterned bar, brand mark/name/sub, actions. */
+export function PublicHeader({ logo, name, sub, homeHref = "/", actions }) {
+    return (_jsx("header", { className: "af-public-top", children: _jsxs("div", { className: "af-lp-wrap", children: [_jsxs("a", { href: homeHref, className: "af-public-brand", style: { color: "inherit", textDecoration: "none" }, children: [logo, (name || sub) && _jsxs("span", { children: [name, sub && _jsx("small", { children: sub })] })] }), actions && _jsx("div", { className: "af-public-top-actions", children: actions })] }) }));
+}
+export function Footer({ children, className }) {
+    return _jsx("footer", { className: cx("af-footer", className), children: children });
+}
+/** USA SiteFooter, literally: without `full` the single centered bottom bar
+ *  (variant "dash" = dashboard .dash-foot surface, "site" = navy .site-foot);
+ *  with `full` the deep 3-column footer (brand/about, quick links + sign-in,
+ *  AI note) over the same bottom bar. Content is props; defaults are USA's. */
+export function SiteFooter({ variant = "site", full, brandLine, bottom = true, devUrl = "https://autoflow-company-production.up.railway.app", devLabel = "AutoFlow", developedByLabel = "تم التطوير بواسطة" }) {
+    const line = brandLine ?? "AutoFlow USA — أوتوفلو للسيارات الأمريكية | 2027";
+    const bottomInner = (_jsxs(_Fragment, { children: [line, " \u00B7 ", developedByLabel, " ", _jsx("a", { href: devUrl, target: "_blank", rel: "noopener noreferrer", children: devLabel })] }));
+    if (!full) {
+        return (_jsx("footer", { className: variant === "dash" ? "af-footer af-foot" : "af-site-foot af-foot", children: _jsx("div", { className: "af-foot-in", children: _jsx("span", { children: bottomInner }) }) }));
+    }
+    return (_jsxs("footer", { className: "af-foot-full pattern-bg", children: [_jsxs("div", { className: "af-foot-grid", children: [_jsxs("div", { className: "af-foot-col", children: [_jsxs("p", { className: "af-foot-brand", children: [_jsx("span", { className: "af-foot-icon", "aria-hidden": "true", children: _jsx(Icon, { name: full.icon, size: 20 }) }), full.appName] }), _jsx("p", { className: "af-foot-about", children: full.about })] }), _jsxs("nav", { "aria-label": full.quickLinks, className: "af-foot-col", children: [_jsx("p", { className: "af-foot-title", children: full.quickLinks }), _jsxs("ul", { className: "af-foot-links", children: [full.links.map((link) => _jsx("li", { children: _jsx("a", { href: link.href, children: link.label }) }, link.href)), _jsx("li", { children: _jsx("a", { href: full.signInHref ?? "/login", children: full.signIn }) })] })] }), _jsxs("div", { className: "af-foot-col", children: [_jsx("p", { className: "af-foot-title", children: full.aiNoteTitle }), _jsxs("p", { className: "af-foot-note", children: [_jsx(Icon, { name: full.aiNoteIcon ?? "sparkle", size: 16 }), full.aiNote] })] })] }), bottom && _jsx("div", { className: "af-foot-bottom", children: _jsx("span", { children: bottomInner }) })] }));
 }
 /** USA dashboard shell: top bar + nav (horizontal on phone, sidebar >=960px) + content + footer. */
 export function DashboardShell({ header, nav, footer, children }) {
     return (_jsxs("div", { className: "af-shell", children: [header, nav, _jsxs("div", { className: "af-shell-body", children: [_jsx("main", { className: "af-main", children: children }), footer] })] }));
 }
-/* ---------- Login ---------- */
-export function LoginCard({ title, subtitle, logo, error, children, footer }) {
-    return (_jsx("main", { className: "af-login-wrap", children: _jsxs("div", { className: "af-login-box", children: [_jsxs("section", { className: "af-card af-login-card", children: [_jsxs("div", { className: "af-login-head", children: [logo, title && _jsx("h1", { children: title }), subtitle && _jsx("p", { className: "af-muted", children: subtitle })] }), error && _jsx(Alert, { tone: "bad", children: error }), children] }), footer && _jsx("div", { className: "af-login-foot", children: footer })] }) }));
+function heroRibbon(offset, phase, count) {
+    const out = [];
+    for (let i = 0; i < count; i++) {
+        const t = i / (count - 1);
+        const y = 30 + t * 460;
+        const x = 260 + offset + 150 * Math.sin(t * Math.PI * 2.1 + phase);
+        const dx = 150 * Math.PI * 2.1 * Math.cos(t * Math.PI * 2.1 + phase);
+        const a = (Math.atan2(460, dx) * 180) / Math.PI + 90;
+        out.push({ x, y, a, o: 0.45 + 0.55 * Math.sin(Math.PI * t), w: 52 + 12 * Math.sin(i * 0.9) });
+    }
+    return out;
+}
+const heroBack = heroRibbon(58, 0.55, 30);
+const heroFront = heroRibbon(0, 0, 34);
+const heroRound = (n) => Math.round(n * 10) / 10;
+/** Decorative hero artwork: two capsule ribbons on an S-curve (currentColor,
+ *  follows light/dark) with the product icon in a central disc. USA default
+ *  icon is "car"; pass `icon` to swap only the central glyph. */
+export function HeroArt({ className, icon = "car" }) {
+    const r = heroRound;
+    return (_jsxs("svg", { viewBox: "0 0 520 520", className: className, "aria-hidden": "true", focusable: "false", children: [_jsx("defs", { children: _jsxs("radialGradient", { id: "hero-glow", cx: "50%", cy: "50%", r: "50%", children: [_jsx("stop", { offset: "0%", stopColor: "currentColor", stopOpacity: "0.18" }), _jsx("stop", { offset: "100%", stopColor: "currentColor", stopOpacity: "0" })] }) }), _jsx("circle", { cx: "260", cy: "260", r: "250", fill: "url(#hero-glow)" }), _jsx("circle", { cx: "260", cy: "260", r: "200", fill: "none", stroke: "currentColor", strokeOpacity: "0.12", strokeDasharray: "4 10" }), _jsx("circle", { cx: "260", cy: "260", r: "140", fill: "none", stroke: "currentColor", strokeOpacity: "0.1" }), _jsx("g", { opacity: "0.45", children: heroBack.map((c, i) => (_jsx("rect", { x: r(c.x - c.w / 2), y: r(c.y - 12), width: r(c.w), height: "24", rx: "12", fill: "currentColor", fillOpacity: r(c.o * 0.6), transform: `rotate(${r(c.a)} ${r(c.x)} ${r(c.y)})` }, `b${i}`))) }), _jsx("g", { children: heroFront.map((c, i) => (_jsxs("g", { transform: `rotate(${r(c.a)} ${r(c.x)} ${r(c.y)})`, children: [_jsx("rect", { x: r(c.x - c.w / 2), y: r(c.y - 14), width: r(c.w), height: "28", rx: "14", fill: "currentColor", fillOpacity: r(c.o) }), _jsx("rect", { x: r(c.x - c.w / 2 + 8), y: r(c.y - 4), width: r(c.w - 16), height: "8", rx: "4", fill: "var(--color-surface)", fillOpacity: "0.35" })] }, `f${i}`))) }), _jsx("circle", { cx: "260", cy: "260", r: "64", fill: "var(--color-surface)", fillOpacity: "0.92" }), _jsx("circle", { cx: "260", cy: "260", r: "64", fill: "none", stroke: "currentColor", strokeOpacity: "0.25", strokeWidth: "2" }), _jsx("g", { transform: "translate(212 212) scale(4)", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round", children: _jsx("path", { d: iconPaths[icon] }) })] }));
+}
+/** USA LandingHero literally (aurora + pattern fade, gradient title, ink/soft
+ *  CTAs, check points, floating art + stat card + glass chip). */
+export function LandingHero({ locale, t, artIcon = "car", chipIcon = "globe", ctaIcon = "logout" }) {
+    return (_jsxs("section", { className: "bg-hero pattern-bg pattern-fade af-hero", children: [_jsxs("div", { className: "aurora", "aria-hidden": "true", children: [_jsx("span", {}), _jsx("span", {}), _jsx("span", {})] }), _jsxs("div", { className: "af-hero-in", children: [_jsxs("div", { className: "af-hero-copy", children: [_jsx("span", { className: "eyebrow animate-fade-up", children: t.eyebrow }), _jsx("h1", { className: "text-gradient animate-fade-up", style: { ["--i"]: 1 }, children: t.title }), _jsx("p", { className: "af-hero-sub animate-fade-up", style: { ["--i"]: 2 }, children: t.subtitle }), _jsxs("div", { className: "af-hero-cta animate-fade-up", style: { ["--i"]: 3 }, children: [_jsxs("a", { href: t.primaryHref, className: "btn-ink", children: [t.primaryCta, _jsx("span", { style: { display: "inline-flex", transform: locale === "ar" ? "scaleX(-1)" : undefined }, children: _jsx(Icon, { name: ctaIcon, size: 18 }) })] }), _jsx("a", { href: t.secondaryHref, className: "btn-soft", children: t.secondaryCta })] }), t.points && t.points.length > 0 && (_jsx("ul", { className: "af-hero-points animate-fade-up", style: { ["--i"]: 4 }, children: t.points.map((pt) => _jsxs("li", { children: [_jsx(Icon, { name: "check", size: 18 }), " ", pt] }, pt)) }))] }), _jsxs("div", { className: "af-hero-art", children: [_jsx(HeroArt, { className: "animate-float", icon: artIcon }), _jsxs("div", { className: "af-hero-stat animate-fade-up", style: { ["--i"]: 4 }, children: [_jsx("b", { children: t.statValue }), _jsx("span", { children: t.statLabel })] }), _jsx("div", { className: "af-hero-chip", children: _jsx("div", { className: "animate-fade-up", style: { ["--i"]: 5 }, children: _jsxs("div", { className: "glass animate-float-slow af-hero-chip-in", children: [_jsx("span", { className: "icon-badge", children: _jsx(Icon, { name: chipIcon, size: 16 }) }), _jsx("span", { children: t.chip })] }) }) })] })] })] }));
+}
+/* ---------- Login (USA app/login/page.tsx structure, literal) ---------- */
+/** Navy patterned wrap, 420px white card, centered brand head (logo slot,
+ *  title — `titleSrOnly` for USA's logo + sr-only "AutoFlow" pattern — and
+ *  .af-login-sub), optional language slot above the card, back link below. */
+export function LoginCard({ title, titleSrOnly, subtitle, logo, lang, actions, error, children, footer, backHref, backLabel }) {
+    return (_jsx("main", { className: "af-login-wrap", children: _jsxs("div", { className: "af-login-box", children: [(lang ?? actions) && _jsx("div", { className: "af-login-lang", children: lang ?? actions }), _jsxs("section", { className: "af-card af-login-card", children: [_jsxs("div", { className: "af-login-head", children: [logo, title && _jsx("h1", { className: titleSrOnly ? "af-ltr-title af-sr-only" : undefined, children: title }), subtitle && _jsx("p", { className: "af-login-sub", children: subtitle })] }), error && _jsx(Alert, { tone: "bad", children: error }), children] }), backHref
+                    ? _jsx("a", { href: backHref, className: "af-login-back", children: backLabel })
+                    : footer && _jsx("div", { className: "af-login-foot", children: footer })] }) }));
 }

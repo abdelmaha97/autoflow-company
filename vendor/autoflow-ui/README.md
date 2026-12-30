@@ -1,4 +1,4 @@
-# @autoflow/ui (0.1.0)
+# @autoflow/ui (0.2.0)
 
 Props-driven React components with **no business logic, no fetching, no router
 dependency** (plain `<a href>` or callbacks). Patterns follow AutoFlow USA and
@@ -15,7 +15,9 @@ import { Button, Card, StatCard, PageHead, DashboardShell, Sidebar, Header, Foot
 Components: `Button`, `Card`, `StatCard`, `Input`, `Select`, `SearchInput`,
 `Table`, `DataTable`, `Modal`/`Dialog`, `Alert`, `Toast`, `ToastStack`,
 `Badge`, `EmptyState`, `Loading`, `ErrorState`, `Pagination`, `Chips`, `PageHead`,
-`DashboardShell`, `Header`, `Sidebar`, `Footer`, `LoginCard`.
+`DashboardShell`, `Header`, `Sidebar`, `Footer`, `LoginCard`, and the USA site
+components copied literally: `LandingHero`, `HeroArt`, `SiteHeader`,
+`PublicHeader`, `SiteFooter` (content via props; USA defaults).
 Peer: `react ^18 || ^19`. Depends on `@autoflow/icons`, `@autoflow/utils`,
 `@autoflow/design-tokens` (exact-pinned, see root README version policy).
 Note: `ui.css` `@import`s the tokens CSS — bundlers (Next.js/webpack/Vite)

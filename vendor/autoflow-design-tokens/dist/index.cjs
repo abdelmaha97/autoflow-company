@@ -48,7 +48,19 @@ const heroui = {
     success: { DEFAULT: "#17663a", foreground: "#ffffff" },
     warning: { DEFAULT: "#8a5300", foreground: "#ffffff" },
 };
-const tokens = { colors, colorsDark, fontSans, radii, spacing, layout, shadows, breakpoints, heroui };
+/** USA site (Hero/Footer) palette — the --color-* tokens in tokens.css, literal. */
+const siteColors = {
+    deep: "#001748", onDeep: "#ffffff", ink: "#0a2a6b", tint: "#eef2fd",
+    primary100: "#eaf1ff", primary500: "#1d4ed8", primary600: "#2563eb",
+    secondary500: "#0e9f6e", accent: "#38B6FF", pattern: "#1d4ed8",
+    surface: "#ffffff", textMuted: "#5b6478", radiusLg: "18px",
+};
+const siteColorsDark = {
+    onDeep: "#eef2ff", ink: "#e8edfb", tint: "#16213f", primary100: "#1a2a55",
+    primary500: "#38B6FF", primary600: "#86a8ff", accent: "#fbbf24",
+    pattern: "#86a8ff", surface: "#111a33", textMuted: "#9aa6c3",
+};
+const tokens = { colors, colorsDark, siteColors, siteColorsDark, fontSans, radii, spacing, layout, shadows, breakpoints, heroui };
 
 
-module.exports = { colors, colorsDark, fontSans, radii, spacing, layout, shadows, breakpoints, heroui, tokens, default: tokens };
+module.exports = { colors, colorsDark, fontSans, radii, spacing, layout, shadows, breakpoints, heroui, siteColors, siteColorsDark, tokens, default: tokens };

@@ -92,3 +92,26 @@
 .af-ltr, [dir="rtl"] .af-num { direction: ltr; unicode-bidi: isolate; }
 .af-num { font-variant-numeric: tabular-nums; }
 .af-rtl { direction: rtl; unicode-bidi: isolate; }
+
+/* USA site (Hero/Footer) tokens — copied literally from USA globals.css :root +
+   html[data-theme="dark"] (values unchanged; html.dark added as the shared
+   library's class-theme alias). --radius-lg:18px is the USA site radius used by
+   .af-hero-stat; the dashboard scale stays --af-radius-lg:16px. */
+:root{
+  --color-deep:#001748;--color-on-deep:#ffffff;--color-ink:#0a2a6b;--color-tint:#eef2fd;
+  --color-primary-100:#eaf1ff;--color-primary-500:#1d4ed8;--color-primary-600:#2563eb;
+  --color-secondary-500:#0e9f6e;--color-accent:#38B6FF;--color-pattern:#1d4ed8;--pattern-opacity:0.07;
+  --color-surface:#ffffff;--color-text-muted:#5b6478;--radius-lg:18px;
+  --shadow-md:0 8px 24px -6px rgb(23 71 214 / 0.14),0 2px 6px rgb(16 24 40 / 0.05);
+  --shadow-lg:0 24px 48px -12px rgb(14 26 68 / 0.22);
+  --glow:color-mix(in oklab,var(--color-primary-500) 32%,transparent);
+  --glass-bg:color-mix(in oklab,var(--color-surface) 70%,transparent);
+  --glass-border:color-mix(in oklab,#ffffff 60%,transparent);
+  --aurora-opacity:0.2;--ease-out-soft:cubic-bezier(0.2,0.7,0.2,1);--ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+html[data-theme="dark"], html.dark{
+  --color-on-deep:#eef2ff;--color-ink:#e8edfb;--color-tint:#16213f;--color-primary-100:#1a2a55;
+  --color-primary-500:#38B6FF;--color-primary-600:#86a8ff;--color-accent:#fbbf24;
+  --color-pattern:#86a8ff;--pattern-opacity:0.06;--color-surface:#111a33;--color-text-muted:#9aa6c3;
+  --aurora-opacity:0.18;
+}

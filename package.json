@@ -11,12 +11,16 @@
     "@autoflow/design-tokens": "file:vendor/autoflow-design-tokens",
     "@autoflow/ui": "file:vendor/autoflow-ui",
     "@autoflow/icons": "file:vendor/autoflow-icons",
-    "@autoflow/utils": "file:vendor/autoflow-utils"
+    "@autoflow/utils": "file:vendor/autoflow-utils",
+    "@autoflow/hooks": "file:vendor/autoflow-hooks",
+    "@autoflow/config": "file:vendor/autoflow-config"
   },
   "overrides": {
     "@autoflow/design-tokens": "file:vendor/autoflow-design-tokens",
     "@autoflow/icons": "file:vendor/autoflow-icons",
     "@autoflow/utils": "file:vendor/autoflow-utils",
-    "@autoflow/ui": "file:vendor/autoflow-ui"
+    "@autoflow/ui": "file:vendor/autoflow-ui",
+    "@autoflow/hooks": "file:vendor/autoflow-hooks",
+    "@autoflow/config": "file:vendor/autoflow-config"
   }
 }

@@ -126,6 +126,34 @@ export declare const heroui: {
         readonly foreground: "#ffffff";
     };
 };
+/** USA site (Hero/Footer) palette — the --color-* tokens in tokens.css, literal. */
+export declare const siteColors: {
+    readonly deep: "#001748";
+    readonly onDeep: "#ffffff";
+    readonly ink: "#0a2a6b";
+    readonly tint: "#eef2fd";
+    readonly primary100: "#eaf1ff";
+    readonly primary500: "#1d4ed8";
+    readonly primary600: "#2563eb";
+    readonly secondary500: "#0e9f6e";
+    readonly accent: "#38B6FF";
+    readonly pattern: "#1d4ed8";
+    readonly surface: "#ffffff";
+    readonly textMuted: "#5b6478";
+    readonly radiusLg: "18px";
+};
+export declare const siteColorsDark: {
+    readonly onDeep: "#eef2ff";
+    readonly ink: "#e8edfb";
+    readonly tint: "#16213f";
+    readonly primary100: "#1a2a55";
+    readonly primary500: "#38B6FF";
+    readonly primary600: "#86a8ff";
+    readonly accent: "#fbbf24";
+    readonly pattern: "#86a8ff";
+    readonly surface: "#111a33";
+    readonly textMuted: "#9aa6c3";
+};
 export type ColorToken = keyof typeof colors;
 export type ThemeName = "light" | "dark";
 export declare const tokens: {
@@ -180,6 +208,33 @@ export declare const tokens: {
         readonly info: "#b3c8ff";
         readonly infoBg: "#15223f";
         readonly infoLine: "#2c4685";
+    };
+    readonly siteColors: {
+        readonly deep: "#001748";
+        readonly onDeep: "#ffffff";
+        readonly ink: "#0a2a6b";
+        readonly tint: "#eef2fd";
+        readonly primary100: "#eaf1ff";
+        readonly primary500: "#1d4ed8";
+        readonly primary600: "#2563eb";
+        readonly secondary500: "#0e9f6e";
+        readonly accent: "#38B6FF";
+        readonly pattern: "#1d4ed8";
+        readonly surface: "#ffffff";
+        readonly textMuted: "#5b6478";
+        readonly radiusLg: "18px";
+    };
+    readonly siteColorsDark: {
+        readonly onDeep: "#eef2ff";
+        readonly ink: "#e8edfb";
+        readonly tint: "#16213f";
+        readonly primary100: "#1a2a55";
+        readonly primary500: "#38B6FF";
+        readonly primary600: "#86a8ff";
+        readonly accent: "#fbbf24";
+        readonly pattern: "#86a8ff";
+        readonly surface: "#111a33";
+        readonly textMuted: "#9aa6c3";
     };
     readonly fontSans: "\"IBM Plex Sans Arabic\", \"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", \"Geeza Pro\", Arial, sans-serif";
     readonly radii: {
