@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/icons",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "private": true,
   "description": "AutoFlow inline SVG stroke icons (React), extracted from AutoFlow USA Icon.tsx.",
   "type": "module",
@@ -19,13 +19,8 @@
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "files": ["dist", "README.md"],
+  "sideEffects": ["**/*.css"],
   "engines": {
     "node": ">=18"
   },

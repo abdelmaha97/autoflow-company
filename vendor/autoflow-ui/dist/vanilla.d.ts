@@ -70,6 +70,9 @@ export declare function passwordInputHTML(p: {
     autoComplete?: string;
     placeholder?: string;
     locale?: Lang;
+    toggle?: boolean;
+    disabled?: boolean;
+    value?: string;
 }): string;
 export declare function tabsHTML(p: {
     label: string;
@@ -116,21 +119,57 @@ export declare function brandLogoHTML(p: {
     variant?: "full" | "mark";
     className?: string;
 }): string;
+/** Unified vanilla login form, same slots/labels as React LoginForm.
+ *  `locale` is REQUIRED (0.2.5): no silent Arabic default. Defaults keep the
+ *  email+password shape; `identifier`/`password` adapt Cont/Edu/Legal-style
+ *  logins, `*Html` fields are the explicit extra-content opt-in. */
 export declare function loginFormHTML(p: {
-    locale?: Lang;
+    locale: Lang;
     forgot?: boolean;
+    forgotHref?: string;
     emailId?: string;
     passwordId?: string;
+    identifier?: {
+        name?: string;
+        id?: string;
+        type?: "email" | "text" | "tel";
+        label?: string;
+        placeholder?: string;
+        autoComplete?: string;
+        required?: boolean;
+        value?: string;
+    };
+    password?: {
+        name?: string;
+        id?: string;
+        label?: string;
+        placeholder?: string;
+        autoComplete?: string;
+        required?: boolean;
+    };
+    showPasswordToggle?: boolean;
+    error?: string;
+    busy?: boolean;
+    disabled?: boolean;
+    beforeFieldsHtml?: string;
+    childrenHtml?: string;
+    footerHtml?: string;
+    hiddenHtml?: string;
 }): string;
+/** Vanilla footer bar, same contract as React SiteFooter: `brandName` and
+ *  `locale` required, current year appended centrally, `brandLine` is a
+ *  year-less text prefix (any fixed year in it is stripped). */
 export declare function siteFooterHTML(p: {
-    locale?: Lang;
+    locale: Lang;
     brandName: string;
+    brandLine?: string;
     variant?: "site" | "dash";
     devUrl?: string;
 }): string;
 export declare function loginBackHTML(p: {
-    locale?: Lang;
+    locale: Lang;
     href: string;
+    to?: "site" | "login";
 }): string;
 /** Inline stroke icon by central @autoflow/icons name (same svg shell as
  *  the React Icon component). Unknown names render an empty path. */

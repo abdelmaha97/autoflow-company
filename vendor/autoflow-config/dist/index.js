@@ -16,15 +16,51 @@ export const defaultLang = "ar";
 /** Every AutoFlow system starts Arabic + light. Dark/English only by explicit user choice. */
 export const defaultTheme = "light";
 export const THEME_KEY = "af-theme";
+export const LANG_KEY = "af-lang";
 /** Inline before first paint: stored explicit choice, else light (never OS). */
 export const THEME_BOOT_SCRIPT = `(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem("af-theme")}catch(e){}if(t!=="dark"&&t!=="light")t="light";d.setAttribute("data-theme",t);d.style.colorScheme=t}catch(e){}})();`;
+/** Inline before first paint for static/vanilla consumers: stored explicit
+ *  theme/language choice, else Arabic + light (never the OS preference).
+ *  Legacy storage keys are read once as a fallback so an existing explicit
+ *  choice survives the move to the central keys. */
+export const LOCALE_BOOT_SCRIPT = `(function(){try{var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem("af-theme")||localStorage.getItem("autoflow-theme")||localStorage.getItem("theme");l=localStorage.getItem("af-lang")||localStorage.getItem("autoflow-lang")||localStorage.getItem("lang")}catch(e){}if(t!=="dark"&&t!=="light")t="light";if(l!=="en"&&l!=="ar")l="ar";d.setAttribute("data-theme",t);d.style.colorScheme=t;d.setAttribute("lang",l);d.setAttribute("dir",l==="ar"?"rtl":"ltr")}catch(e){}})();`;
 /** Unified chrome labels — the ONLY wording for login/language/footer credit.
- *  Language pill always reads EN | عربي in both locales (never AR/English/العربية). */
+ *  Language pill always reads EN | عربي in both locales (never AR/English/العربية).
+ *  Login button/submit is دخول / "Log in" everywhere (never Sign in/Login/تسجيل الدخول). */
 export const langLabels = { ar: "عربي", en: "EN" };
 export const labels = {
-    ar: { login: "دخول", developedBy: "تم التطوير بواسطة", language: "اللغة" },
-    en: { login: "Log in", developedBy: "Developed by", language: "Language" },
+    ar: {
+        login: "دخول", loginTitle: "دخول", loginBusy: "جارٍ الدخول…",
+        developedBy: "تم التطوير بواسطة", language: "اللغة",
+        email: "البريد الإلكتروني", username: "اسم المستخدم",
+        identifier: "البريد الإلكتروني أو اسم المستخدم", password: "كلمة المرور",
+        emailPlaceholder: "name@example.com", passwordPlaceholder: "••••••••",
+        showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور",
+        forgotPassword: "نسيت كلمة المرور؟", rememberMe: "تذكّرني",
+        backToSite: "العودة إلى الموقع", backToLogin: "العودة إلى الدخول",
+        theme: "المظهر", notifications: "الإشعارات", logout: "خروج", menu: "القائمة",
+    },
+    en: {
+        login: "Log in", loginTitle: "Log in", loginBusy: "Logging in…",
+        developedBy: "Developed by", language: "Language",
+        email: "Email", username: "Username",
+        identifier: "Email or username", password: "Password",
+        emailPlaceholder: "name@example.com", passwordPlaceholder: "••••••••",
+        showPassword: "Show password", hidePassword: "Hide password",
+        forgotPassword: "Forgot password?", rememberMe: "Remember me",
+        backToSite: "Back to the website", backToLogin: "Back to log in",
+        theme: "Theme", notifications: "Notifications", logout: "Logout", menu: "Menu",
+    },
 };
+/** Strip any fixed calendar year (and dangling separators) from a footer
+ *  brand string, so a hard-coded year can never ship: the year is always
+ *  appended centrally by footerLine/SiteFooter from the current date. */
+export const stripFixedYear = (value) => value.replace(/\b(?:19|20)\d{2}\b/g, " ").replace(/\s*[|·•—–-]\s*$/u, "")
+    .replace(/^\s*[|·•—–-]\s*/u, "").replace(/\s{2,}/g, " ").trim();
+/** Footer brand line with the CURRENT year — consumers pass only the product
+ *  name, never a hard-coded year (a stale 2027 shipped in several footers;
+ *  any year embedded in the name is stripped, see stripFixedYear). */
+export const footerLine = (brandName, year = new Date().getFullYear()) => `${stripFixedYear(brandName)} | ${year}`;
 export const dirOf = (lang) => (lang === "ar" ? "rtl" : "ltr");
 export const isLang = (v) => v === "ar" || v === "en";
 /** Breakpoints (px, min-width) matching USA globals.css media queries. */
@@ -42,8 +78,8 @@ export const phone = { countryCode: "+968", nationalLength: 8 };
  */
 export const versionPinPolicy = {
     strategy: "exact-pin-while-0x",
-    currentVersion: "0.2.3",
-    allowedRange: "0.2.3",
+    currentVersion: "0.2.5",
+    allowedRange: "0.2.5",
     upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.",
     breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.",
 };

@@ -3,7 +3,7 @@
 // and ui.css as the React components; no React import. All interpolated text
 // is HTML-escaped — callers pass data, never markup, unless they opt into
 // the explicit `html` fields. Interactive mounts return a destroy() handle.
-import { footerLine, labels, langLabels } from "@autoflow/config";
+import { footerLine, labels, langLabels, stripFixedYear } from "@autoflow/config";
 import { iconPaths } from "@autoflow/icons/paths";
 export function escapeHtml(value) {
     return String(value ?? "")
@@ -72,7 +72,9 @@ export function switchHTML(p) {
 }
 export function passwordInputHTML(p) {
     const L = labels[p.locale ?? "ar"];
-    return `<div class="af-field"><label class="af-label" for="${escapeHtml(p.id)}">${escapeHtml(p.label)}${p.required ? " *" : ""}</label><div class="af-password"><input id="${escapeHtml(p.id)}" name="${escapeHtml(p.name ?? "password")}" type="password" dir="ltr" autocomplete="${escapeHtml(p.autoComplete ?? "current-password")}" placeholder="${escapeHtml(p.placeholder ?? L.passwordPlaceholder)}" class="af-input"${p.required ? " required" : ""}><button type="button" class="af-password-toggle" data-af-password-toggle="${escapeHtml(p.id)}" aria-pressed="false" aria-label="${escapeHtml(p.showLabel ?? L.showPassword)}" data-show-label="${escapeHtml(p.showLabel ?? L.showPassword)}" data-hide-label="${escapeHtml(p.hideLabel ?? L.hidePassword)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></button></div></div>`;
+    const toggle = p.toggle ?? true;
+    const btn = toggle ? `<button type="button" class="af-password-toggle" data-af-password-toggle="${escapeHtml(p.id)}" aria-pressed="false" aria-label="${escapeHtml(p.showLabel ?? L.showPassword)}" data-show-label="${escapeHtml(p.showLabel ?? L.showPassword)}" data-hide-label="${escapeHtml(p.hideLabel ?? L.hidePassword)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></button>` : "";
+    return `<div class="af-field"><label class="af-label" for="${escapeHtml(p.id)}">${escapeHtml(p.label)}${p.required ? " *" : ""}</label><div class="af-password${toggle ? "" : " af-password-no-toggle"}"><input id="${escapeHtml(p.id)}" name="${escapeHtml(p.name ?? "password")}" type="password" dir="ltr" autocomplete="${escapeHtml(p.autoComplete ?? "current-password")}" placeholder="${escapeHtml(p.placeholder ?? L.passwordPlaceholder)}" class="af-input"${p.required ? " required" : ""}${p.disabled ? " disabled" : ""}${p.value ? ` value="${escapeHtml(p.value)}"` : ""}>${btn}</div></div>`;
 }
 export function tabsHTML(p) {
     const active = p.active ?? p.items.find((i) => !i.disabled)?.key;
@@ -106,22 +108,41 @@ export function brandLogoHTML(p) {
     const cls = `af-logo af-logo-${p.variant ?? "full"}${p.className ? " " + escapeHtml(p.className) : ""}`;
     return `<img class="${cls} af-v-lt" src="${escapeHtml(p.lightSrc)}" alt="${escapeHtml(p.alt ?? "AutoFlow")}" height="${h}"><img class="${cls} af-v-dk" src="${escapeHtml(p.darkSrc)}" alt="${escapeHtml(p.alt ?? "AutoFlow")}" height="${h}">`;
 }
+/** Unified vanilla login form, same slots/labels as React LoginForm.
+ *  `locale` is REQUIRED (0.2.5): no silent Arabic default. Defaults keep the
+ *  email+password shape; `identifier`/`password` adapt Cont/Edu/Legal-style
+ *  logins, `*Html` fields are the explicit extra-content opt-in. */
 export function loginFormHTML(p) {
-    const locale = p.locale ?? "ar";
-    const L = labels[locale];
-    const emailId = p.emailId ?? "email";
-    const passwordId = p.passwordId ?? "password";
-    return `<form class="af-login-form" data-af-login-form><div class="af-field"><label class="af-label" for="${escapeHtml(emailId)}">${escapeHtml(L.email)}</label><input id="${escapeHtml(emailId)}" name="email" type="email" dir="ltr" autocomplete="username" required placeholder="${escapeHtml(L.emailPlaceholder)}" class="af-input"></div>${passwordInputHTML({ label: L.password, id: passwordId, locale, required: true })}<p class="af-alert af-alert-bad" role="alert" data-af-login-error hidden></p><button type="submit" class="af-btn af-btn-primary af-login-submit">${escapeHtml(L.login)}</button>${p.forgot ? `<div class="af-login-row"><button type="button" class="af-login-forgot" data-af-forgot>${escapeHtml(L.forgotPassword)}</button></div>` : ""}</form>`;
+    if (p.locale !== "ar" && p.locale !== "en")
+        throw new Error("@autoflow/ui/vanilla loginFormHTML: locale is required (no default language).");
+    const L = labels[p.locale];
+    const idf = p.identifier ?? {};
+    const pw = p.password ?? {};
+    const idType = idf.type ?? "email";
+    const emailId = idf.id ?? p.emailId ?? "email";
+    const passwordId = pw.id ?? p.passwordId ?? "password";
+    const dis = p.disabled ? " disabled" : "";
+    const forgot = p.forgotHref
+        ? `<div class="af-login-row"><a href="${escapeHtml(p.forgotHref)}" class="af-login-forgot">${escapeHtml(L.forgotPassword)}</a></div>`
+        : p.forgot ? `<div class="af-login-row"><button type="button" class="af-login-forgot" data-af-forgot>${escapeHtml(L.forgotPassword)}</button></div>` : "";
+    return `<form class="af-login-form" data-af-login-form>${p.hiddenHtml ?? ""}${p.beforeFieldsHtml ?? ""}<div class="af-field"><label class="af-label" for="${escapeHtml(emailId)}">${escapeHtml(idf.label ?? (idType === "email" ? L.email : L.identifier))}</label><input id="${escapeHtml(emailId)}" name="${escapeHtml(idf.name ?? "email")}" type="${idType}" dir="ltr" autocomplete="${escapeHtml(idf.autoComplete ?? "username")}"${idf.required ?? true ? " required" : ""}${idf.placeholder ?? (idType === "email" ? L.emailPlaceholder : undefined) ? ` placeholder="${escapeHtml(idf.placeholder ?? L.emailPlaceholder)}"` : ""}${idf.value ? ` value="${escapeHtml(idf.value)}"` : ""}${dis} class="af-input"></div>${passwordInputHTML({ label: pw.label ?? L.password, id: passwordId, name: pw.name, locale: p.locale, required: pw.required ?? true, autoComplete: pw.autoComplete, placeholder: pw.placeholder, toggle: p.showPasswordToggle ?? true, disabled: p.disabled })}${p.childrenHtml ?? ""}<p class="af-alert af-alert-bad" role="alert" data-af-login-error${p.error ? "" : " hidden"}>${escapeHtml(p.error ?? "")}</p><button type="submit" class="af-btn af-btn-primary af-login-submit"${p.busy || p.disabled ? " disabled" : ""}>${escapeHtml(p.busy ? L.loginBusy : L.login)}</button>${forgot}${p.footerHtml ?? ""}</form>`;
 }
+/** Vanilla footer bar, same contract as React SiteFooter: `brandName` and
+ *  `locale` required, current year appended centrally, `brandLine` is a
+ *  year-less text prefix (any fixed year in it is stripped). */
 export function siteFooterHTML(p) {
-    const locale = p.locale ?? "ar";
-    const L = labels[locale];
-    const inner = `${escapeHtml(footerLine(p.brandName))} · ${escapeHtml(L.developedBy)} <a href="${escapeHtml(p.devUrl ?? "https://autoflow-company-production.up.railway.app")}" target="_blank" rel="noopener noreferrer">AutoFlow</a>`;
+    if (!p.brandName || (p.locale !== "ar" && p.locale !== "en"))
+        throw new Error("@autoflow/ui/vanilla siteFooterHTML: brandName and locale are required (no default identity/language).");
+    const L = labels[p.locale];
+    const line = p.brandLine ? footerLine(stripFixedYear(p.brandLine)) : footerLine(p.brandName);
+    const inner = `${escapeHtml(line)} · ${escapeHtml(L.developedBy)} <a href="${escapeHtml(p.devUrl ?? "https://autoflow-company-production.up.railway.app")}" target="_blank" rel="noopener noreferrer">AutoFlow</a>`;
     return `<footer class="${p.variant === "dash" ? "af-footer af-foot" : "af-site-foot af-foot"}"><div class="af-foot-in"><span>${inner}</span></div></footer>`;
 }
 export function loginBackHTML(p) {
-    const locale = p.locale ?? "ar";
-    return `<a href="${escapeHtml(p.href)}" class="af-login-back"><span aria-hidden="true">${locale === "ar" ? "→" : "←"}</span> ${escapeHtml(labels[locale].backToSite)}</a>`;
+    if (p.locale !== "ar" && p.locale !== "en")
+        throw new Error("@autoflow/ui/vanilla loginBackHTML: locale is required (no default language).");
+    const label = p.to === "login" ? labels[p.locale].backToLogin : labels[p.locale].backToSite;
+    return `<a href="${escapeHtml(p.href)}" class="af-login-back"><span aria-hidden="true">${p.locale === "ar" ? "→" : "←"}</span> ${escapeHtml(label)}</a>`;
 }
 /* ---------- Vanilla dashboard header/sidebar (2026-12-30 closure) ----------
    Generic chrome markup for framework-free consumers, moved from Car
@@ -140,14 +161,14 @@ export function iconSVGHTML(name, size = 20) {
  *  #afLogout, and [data-af-lang] buttons inside the pill. */
 export function headerToolsHTML(p = {}) {
     const locale = p.locale ?? "ar";
-    const ar = locale === "ar";
+    const L = labels[locale];
     const bell = p.bell ?? p.app ?? false;
     const logout = p.logout ?? p.app ?? false;
     return `<div class="af-top-actions">` +
-        (bell ? `<span class="hdr-bell bell-wrap"><button class="hdr-icon-btn" id="afBell" aria-label="${escapeHtml(p.notificationsLabel ?? (ar ? "الإشعارات" : "Notifications"))}">${iconSVGHTML("bell")}<span class="hdr-badge" id="afBellDot" hidden></span></button><div class="bell-panel" id="afBellPanel" hidden></div></span>` : "") +
-        `<button class="hdr-icon-btn theme-btn" id="afTheme" aria-label="${escapeHtml(p.themeLabel ?? "Theme")}"><span class="th-moon">${iconSVGHTML("moon")}</span><span class="th-sun">${iconSVGHTML("sun")}</span></button>` +
+        (bell ? `<span class="hdr-bell bell-wrap"><button class="hdr-icon-btn" id="afBell" aria-label="${escapeHtml(p.notificationsLabel ?? L.notifications)}">${iconSVGHTML("bell")}<span class="hdr-badge" id="afBellDot" hidden></span></button><div class="bell-panel" id="afBellPanel" hidden></div></span>` : "") +
+        `<button class="hdr-icon-btn theme-btn" id="afTheme" aria-label="${escapeHtml(p.themeLabel ?? L.theme)}"><span class="th-moon">${iconSVGHTML("moon")}</span><span class="th-sun">${iconSVGHTML("sun")}</span></button>` +
         langPillHTML({ lang: locale }) +
-        (logout ? `<button class="hdr-icon-btn hdr-logout" id="afLogout" aria-label="${escapeHtml(p.logoutLabel ?? (ar ? "خروج" : "Logout"))}" title="${escapeHtml(p.logoutLabel ?? (ar ? "خروج" : "Logout"))}">${iconSVGHTML("logout")}</button>` : "") +
+        (logout ? `<button class="hdr-icon-btn hdr-logout" id="afLogout" aria-label="${escapeHtml(p.logoutLabel ?? L.logout)}" title="${escapeHtml(p.logoutLabel ?? L.logout)}">${iconSVGHTML("logout")}</button>` : "") +
         `</div>`;
 }
 /** Grouped sidebar nav inner markup for <nav class="af-sidebar">.

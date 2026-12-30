@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/design-tokens",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "private": true,
   "description": "AutoFlow design tokens: CSS variables (light/dark, RTL/LTR) + TS tokens, extracted from AutoFlow USA.",
   "type": "module",
@@ -16,14 +16,8 @@
     "./tokens.css": "./tokens.css",
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist",
-    "tokens.css",
-    "README.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "files": ["dist", "tokens.css", "README.md"],
+  "sideEffects": ["**/*.css"],
   "engines": {
     "node": ">=18"
   }

@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/config",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "private": true,
   "description": "AutoFlow shared config values: brand, locales, breakpoints, version pin policy.",
   "type": "module",
@@ -14,13 +14,8 @@
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "files": ["dist", "README.md"],
+  "sideEffects": ["**/*.css"],
   "engines": {
     "node": ">=18"
   }

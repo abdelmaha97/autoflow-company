@@ -21,7 +21,7 @@
 
   function storedLang() {
     try {
-      var l = localStorage.getItem("autoflow-lang");
+      var l = localStorage.getItem("af-lang") || localStorage.getItem("autoflow-lang");
       return l === "en" ? "en" : "ar";
     } catch (e) {
       return "ar";
@@ -41,15 +41,22 @@
     document.querySelectorAll("[data-ar-ph]").forEach(function (el) {
       el.setAttribute("placeholder", lang === "ar" ? el.getAttribute("data-ar-ph") : el.getAttribute("data-en-ph"));
     });
-    document.querySelectorAll(".lang-pill [data-lang]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    document.querySelectorAll(".lang-pill [data-af-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-af-lang") === lang ? "true" : "false");
     });
+    var menuBtnEl = document.getElementById("menuBtn");
+    if (menuBtnEl) menuBtnEl.setAttribute("aria-label", lang === "ar" ? "القائمة" : "Menu");
+    var pill = document.querySelector(".lang-pill");
+    if (pill) pill.setAttribute("aria-label", lang === "ar" ? "اللغة" : "Language");
+    var closeBtn = document.getElementById("drawerClose");
+    if (closeBtn) closeBtn.setAttribute("aria-label", lang === "ar" ? "إغلاق القائمة" : "Close menu");
+    syncThemeLabel();
     var title = document.querySelector("title");
     if (title && title.getAttribute("data-ar")) {
       title.textContent = lang === "ar" ? title.getAttribute("data-ar") : title.getAttribute("data-en");
     }
     if (save) {
-      try { localStorage.setItem("autoflow-lang", lang); } catch (e) { /* ignore */ }
+      try { localStorage.setItem("af-lang", lang); } catch (e) { /* ignore */ }
     }
     refreshWhatsAppLinks();
   }
@@ -129,17 +136,49 @@
     if (done) done.classList.add("show");
   }
 
+  function syncThemeLabel() {
+    var themeBtn = document.getElementById("themeBtn");
+    if (!themeBtn) return;
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var label = lang === "ar" ? (dark ? "الوضع النهاري" : "الوضع الليلي")
+                              : (dark ? "Light mode" : "Dark mode");
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.setAttribute("title", label);
+  }
+
   function init() {
     applyLang(lang, false);
-    document.querySelectorAll(".lang-pill [data-lang]").forEach(function (b) {
-      b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang"), true); });
+    document.querySelectorAll(".lang-pill [data-af-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { applyLang(b.getAttribute("data-af-lang"), true); });
     });
     var themeBtn = document.getElementById("themeBtn");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
         var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("autoflow-theme", next); } catch (e) { /* ignore */ }
+        try { localStorage.setItem("af-theme", next); } catch (e) { /* ignore */ }
+        syncThemeLabel();
+      });
+    }
+    var menuBtn = document.getElementById("menuBtn");
+    var drawer = document.getElementById("landingDrawer");
+    var drawerClose = document.getElementById("drawerClose");
+    if (menuBtn && drawer) {
+      var setDrawer = function (open) {
+        drawer.hidden = !open;
+        document.body.classList.toggle("no-scroll", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && drawerClose) drawerClose.focus();
+      };
+      menuBtn.addEventListener("click", function () { setDrawer(drawer.hidden); });
+      if (drawerClose) drawerClose.addEventListener("click", function () {
+        setDrawer(false); menuBtn.focus();
+      });
+      drawer.addEventListener("click", function (e) {
+        if (e.target === drawer || e.target.closest("a")) setDrawer(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !drawer.hidden) { setDrawer(false); menuBtn.focus(); }
       });
     }
     document.querySelectorAll("[data-year]").forEach(function (el) {

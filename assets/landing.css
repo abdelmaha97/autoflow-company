@@ -1,8 +1,12 @@
 /* AutoFlow system landing pages — company content only.
    Header/hero/footer/buttons/form fields and every unified property come
-   from central @autoflow/* 0.2.3 (assets/shared/tokens.css + ui.css, synced
-   from vendor/): .af-site-top, .af-hero, .af-site-foot, .af-lp-btn,
+   from central @autoflow/* 0.2.5 (assets/shared/tokens.css + ui.css, served
+   from vendor/ by server.js): .af-site-top, .af-hero, .af-site-foot, .af-lp-btn,
    .af-field/.af-label/.af-input. No local copies, aliases or overrides. */
+/* Page base in @layer base: central @layer components always wins, so
+   these globals can never override a central component (e.g. logo
+   full/mark display switching in ui.css). */
+@layer base{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -11,8 +15,16 @@ body{
   line-height:1.75; -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-a{color:var(--af-brand)}
+body.no-scroll{overflow:hidden}
 img,svg{max-width:100%}
+section{padding-block:3rem}
+}
+
+/* Nav links inside the central drawer (shell is @autoflow/ui
+   .af-drawer-backdrop/.af-drawer — no local panel). */
+.menu-nav{display:flex; flex-direction:column; gap:2px}
+.menu-nav a{padding:12px 14px; border-radius:14px; font-weight:700; color:var(--af-ink); text-decoration:none}
+.menu-nav a:hover,.menu-nav a[aria-current="page"]{background:var(--af-brand-soft); color:var(--af-brand)}
 
 /* Landing hero copy (shell/buttons are central .af-hero/.af-lp-btn) */
 .hook{font-size:clamp(1.05rem,2.4vw,1.3rem); margin:0; max-width:62ch}
@@ -20,7 +32,6 @@ img,svg{max-width:100%}
 .demo-note{margin:0; font-size:.88rem; color:var(--af-muted)}
 
 /* Sections */
-section{padding-block:3rem}
 .section-head{max-width:70ch; margin-bottom:1.8rem}
 .section-head h2{font-size:clamp(1.45rem,3.4vw,2.1rem); margin:0 0 .5rem; line-height:1.4}
 .section-head p{color:var(--af-muted); margin:0}

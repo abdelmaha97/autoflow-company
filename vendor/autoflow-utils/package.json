@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/utils",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "private": true,
   "description": "AutoFlow pure helpers: OMR/baisa money, ar/en dates, Oman phone normalization, cx, clamp.",
   "type": "module",
@@ -14,17 +14,12 @@
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist",
-    "README.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "files": ["dist", "README.md"],
+  "sideEffects": ["**/*.css"],
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "@autoflow/config": "0.2.3"
+    "@autoflow/config": "0.2.5"
   }
 }

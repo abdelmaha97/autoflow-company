@@ -1,4 +1,4 @@
-# @autoflow/design-tokens (0.2.3)
+# @autoflow/design-tokens (0.2.5)
 
 Canonical AutoFlow design tokens, extracted from AutoFlow USA
 (`us-cars-oman/repo/web/app/globals.css`): navy `#0a2a6b`, brand `#1d4ed8`,

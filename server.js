@@ -14,6 +14,45 @@ const CONTENT_TYPES = {
   ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+};
+
+// Central @autoflow/* 0.2.5 CSS + self-hosted IBM Plex, served straight from
+// the vendored packages / node_modules — there are NO local copies under
+// assets/ (the old assets/shared/* generated copies were deleted; update
+// vendor/ via the central sync-vendor and these routes follow).
+const SHARED_CSS = (() => {
+  const routes = {};
+  try {
+    routes["/assets/shared/tokens.css"] = fs.readFileSync(
+      path.join(ROOT, "vendor", "autoflow-design-tokens", "tokens.css"), "utf8");
+    // ui.css @imports the tokens for bundler consumers; here tokens.css is a
+    // separate <link> loaded before ui.css, and the browser cannot resolve
+    // the package specifier — strip that one line from the central source.
+    routes["/assets/shared/ui.css"] = fs.readFileSync(
+      path.join(ROOT, "vendor", "autoflow-ui", "ui.css"), "utf8")
+      .replace(/^@import "@autoflow\/design-tokens\/tokens\.css";\n/m, "");
+    // IBM Plex Sans Arabic + IBM Plex Sans 400/500/600/700 (@fontsource,
+    // same packages/weights the Next systems import) — no Google Fonts.
+    const fontCss = [];
+    for (const w of [400, 500, 600, 700]) {
+      fontCss.push(fs.readFileSync(path.join(ROOT, "node_modules", "@fontsource",
+        "ibm-plex-sans-arabic", `arabic-${w}.css`), "utf8")
+        .replaceAll("./files/", "/assets/fonts/ibm-plex-sans-arabic/"));
+      fontCss.push(fs.readFileSync(path.join(ROOT, "node_modules", "@fontsource",
+        "ibm-plex-sans", `${w}.css`), "utf8")
+        .replaceAll("./files/", "/assets/fonts/ibm-plex-sans/"));
+    }
+    routes["/assets/shared/fonts.css"] = fontCss.join("\n");
+  } catch (e) {
+    // Missing vendor/node_modules: routes 404, pages still serve.
+  }
+  return routes;
+})();
+const FONT_DIRS = {
+  "ibm-plex-sans": path.join(ROOT, "node_modules", "@fontsource", "ibm-plex-sans", "files"),
+  "ibm-plex-sans-arabic": path.join(ROOT, "node_modules", "@fontsource", "ibm-plex-sans-arabic", "files"),
 };
 
 // Central BrandLogo artwork: binary .webp files cannot travel through the
@@ -80,6 +119,17 @@ http
 
     if (pathname === "/" || pathname === "/index.html") {
       send(res, 200, "text/html; charset=utf-8", INDEX, req.method);
+      return;
+    }
+
+    if (SHARED_CSS[pathname]) {
+      send(res, 200, "text/css; charset=utf-8", SHARED_CSS[pathname], req.method);
+      return;
+    }
+
+    const fontMatch = pathname.match(/^\/assets\/fonts\/(ibm-plex-sans(?:-arabic)?)\/([\w.-]+\.woff2?)$/);
+    if (fontMatch && FONT_DIRS[fontMatch[1]]) {
+      serveFile(res, path.join(FONT_DIRS[fontMatch[1]], fontMatch[2]), req.method);
       return;
     }
 

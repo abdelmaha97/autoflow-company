@@ -1,4 +1,4 @@
-# @autoflow/utils (0.2.3)
+# @autoflow/utils (0.2.5)
 
 Pure, framework-free helpers (safe on server and client).
 

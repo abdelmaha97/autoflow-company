@@ -23,10 +23,17 @@ export type Theme = "light" | "dark";
 /** Every AutoFlow system starts Arabic + light. Dark/English only by explicit user choice. */
 export declare const defaultTheme: Theme;
 export declare const THEME_KEY = "af-theme";
+export declare const LANG_KEY = "af-lang";
 /** Inline before first paint: stored explicit choice, else light (never OS). */
 export declare const THEME_BOOT_SCRIPT = "(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem(\"af-theme\")}catch(e){}if(t!==\"dark\"&&t!==\"light\")t=\"light\";d.setAttribute(\"data-theme\",t);d.style.colorScheme=t}catch(e){}})();";
+/** Inline before first paint for static/vanilla consumers: stored explicit
+ *  theme/language choice, else Arabic + light (never the OS preference).
+ *  Legacy storage keys are read once as a fallback so an existing explicit
+ *  choice survives the move to the central keys. */
+export declare const LOCALE_BOOT_SCRIPT = "(function(){try{var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem(\"af-theme\")||localStorage.getItem(\"autoflow-theme\")||localStorage.getItem(\"theme\");l=localStorage.getItem(\"af-lang\")||localStorage.getItem(\"autoflow-lang\")||localStorage.getItem(\"lang\")}catch(e){}if(t!==\"dark\"&&t!==\"light\")t=\"light\";if(l!==\"en\"&&l!==\"ar\")l=\"ar\";d.setAttribute(\"data-theme\",t);d.style.colorScheme=t;d.setAttribute(\"lang\",l);d.setAttribute(\"dir\",l===\"ar\"?\"rtl\":\"ltr\")}catch(e){}})();";
 /** Unified chrome labels — the ONLY wording for login/language/footer credit.
- *  Language pill always reads EN | عربي in both locales (never AR/English/العربية). */
+ *  Language pill always reads EN | عربي in both locales (never AR/English/العربية).
+ *  Login button/submit is دخول / "Log in" everywhere (never Sign in/Login/تسجيل الدخول). */
 export declare const langLabels: {
     readonly ar: "عربي";
     readonly en: "EN";
@@ -34,15 +41,59 @@ export declare const langLabels: {
 export declare const labels: {
     readonly ar: {
         readonly login: "دخول";
+        readonly loginTitle: "دخول";
+        readonly loginBusy: "جارٍ الدخول…";
         readonly developedBy: "تم التطوير بواسطة";
         readonly language: "اللغة";
+        readonly email: "البريد الإلكتروني";
+        readonly username: "اسم المستخدم";
+        readonly identifier: "البريد الإلكتروني أو اسم المستخدم";
+        readonly password: "كلمة المرور";
+        readonly emailPlaceholder: "name@example.com";
+        readonly passwordPlaceholder: "••••••••";
+        readonly showPassword: "إظهار كلمة المرور";
+        readonly hidePassword: "إخفاء كلمة المرور";
+        readonly forgotPassword: "نسيت كلمة المرور؟";
+        readonly rememberMe: "تذكّرني";
+        readonly backToSite: "العودة إلى الموقع";
+        readonly backToLogin: "العودة إلى الدخول";
+        readonly theme: "المظهر";
+        readonly notifications: "الإشعارات";
+        readonly logout: "خروج";
+        readonly menu: "القائمة";
     };
     readonly en: {
         readonly login: "Log in";
+        readonly loginTitle: "Log in";
+        readonly loginBusy: "Logging in…";
         readonly developedBy: "Developed by";
         readonly language: "Language";
+        readonly email: "Email";
+        readonly username: "Username";
+        readonly identifier: "Email or username";
+        readonly password: "Password";
+        readonly emailPlaceholder: "name@example.com";
+        readonly passwordPlaceholder: "••••••••";
+        readonly showPassword: "Show password";
+        readonly hidePassword: "Hide password";
+        readonly forgotPassword: "Forgot password?";
+        readonly rememberMe: "Remember me";
+        readonly backToSite: "Back to the website";
+        readonly backToLogin: "Back to log in";
+        readonly theme: "Theme";
+        readonly notifications: "Notifications";
+        readonly logout: "Logout";
+        readonly menu: "Menu";
     };
 };
+/** Strip any fixed calendar year (and dangling separators) from a footer
+ *  brand string, so a hard-coded year can never ship: the year is always
+ *  appended centrally by footerLine/SiteFooter from the current date. */
+export declare const stripFixedYear: (value: string) => string;
+/** Footer brand line with the CURRENT year — consumers pass only the product
+ *  name, never a hard-coded year (a stale 2027 shipped in several footers;
+ *  any year embedded in the name is stripped, see stripFixedYear). */
+export declare const footerLine: (brandName: string, year?: number) => string;
 export declare const dirOf: (lang: Lang) => "rtl" | "ltr";
 export declare const isLang: (v: unknown) => v is Lang;
 /** Breakpoints (px, min-width) matching USA globals.css media queries. */
@@ -75,8 +126,8 @@ export declare const phone: {
  */
 export declare const versionPinPolicy: {
     readonly strategy: "exact-pin-while-0x";
-    readonly currentVersion: "0.2.3";
-    readonly allowedRange: "0.2.3";
+    readonly currentVersion: "0.2.5";
+    readonly allowedRange: "0.2.5";
     readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
     readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
 };
@@ -102,13 +153,49 @@ export declare const config: {
     readonly labels: {
         readonly ar: {
             readonly login: "دخول";
+            readonly loginTitle: "دخول";
+            readonly loginBusy: "جارٍ الدخول…";
             readonly developedBy: "تم التطوير بواسطة";
             readonly language: "اللغة";
+            readonly email: "البريد الإلكتروني";
+            readonly username: "اسم المستخدم";
+            readonly identifier: "البريد الإلكتروني أو اسم المستخدم";
+            readonly password: "كلمة المرور";
+            readonly emailPlaceholder: "name@example.com";
+            readonly passwordPlaceholder: "••••••••";
+            readonly showPassword: "إظهار كلمة المرور";
+            readonly hidePassword: "إخفاء كلمة المرور";
+            readonly forgotPassword: "نسيت كلمة المرور؟";
+            readonly rememberMe: "تذكّرني";
+            readonly backToSite: "العودة إلى الموقع";
+            readonly backToLogin: "العودة إلى الدخول";
+            readonly theme: "المظهر";
+            readonly notifications: "الإشعارات";
+            readonly logout: "خروج";
+            readonly menu: "القائمة";
         };
         readonly en: {
             readonly login: "Log in";
+            readonly loginTitle: "Log in";
+            readonly loginBusy: "Logging in…";
             readonly developedBy: "Developed by";
             readonly language: "Language";
+            readonly email: "Email";
+            readonly username: "Username";
+            readonly identifier: "Email or username";
+            readonly password: "Password";
+            readonly emailPlaceholder: "name@example.com";
+            readonly passwordPlaceholder: "••••••••";
+            readonly showPassword: "Show password";
+            readonly hidePassword: "Hide password";
+            readonly forgotPassword: "Forgot password?";
+            readonly rememberMe: "Remember me";
+            readonly backToSite: "Back to the website";
+            readonly backToLogin: "Back to log in";
+            readonly theme: "Theme";
+            readonly notifications: "Notifications";
+            readonly logout: "Logout";
+            readonly menu: "Menu";
         };
     };
     readonly breakpoints: {
@@ -131,8 +218,8 @@ export declare const config: {
     };
     readonly versionPinPolicy: {
         readonly strategy: "exact-pin-while-0x";
-        readonly currentVersion: "0.2.3";
-        readonly allowedRange: "0.2.3";
+        readonly currentVersion: "0.2.5";
+        readonly allowedRange: "0.2.5";
         readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
         readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
     };

@@ -189,19 +189,31 @@ def icon(name, size=24):
             f'stroke-linejoin="round" aria-hidden="true"><path d="{ICON_PATHS[name]}"/></svg>')
 
 # Central BrandLogo artwork + LangPill/ThemeButton markup (static rendering
-# of @autoflow/ui components; assets synced by scripts/sync-shared.mjs).
-LOGO = ('<img class="af-logo af-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" '
+# of @autoflow/ui components; CSS/logos served by server.js from vendor/).
+# Central SiteHeader logo pair: full >=400px, mark below (ui.css
+# .af-site-logo-full/.af-site-logo-mark), each in light/dark artwork.
+LOGO = ('<img class="af-logo af-logo-full af-site-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" '
         'alt="AutoFlow Digital Solutions" width="464" height="140" />'
-        '<img class="af-logo af-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" '
-        'alt="AutoFlow Digital Solutions" width="464" height="140" />')
-LANG_PILL = ('<span class="lang-pill" role="group" aria-label="Language">'
+        '<img class="af-logo af-logo-full af-site-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" '
+        'alt="AutoFlow Digital Solutions" width="464" height="140" />'
+        '<img class="af-logo af-logo-mark af-site-logo-mark af-v-lt" src="/assets/shared/logo-mark-on-light.webp" '
+        'alt="" width="140" height="140" />'
+        '<img class="af-logo af-logo-mark af-site-logo-mark af-v-dk" src="/assets/shared/logo-mark-on-dark.webp" '
+        'alt="" width="140" height="140" />')
+# Exact @autoflow/ui/vanilla langPillHTML markup (data-af-lang wiring).
+LANG_PILL = ('<span class="lang-pill" role="group" aria-label="اللغة">'
              f'<span class="lang-globe" aria-hidden="true">{icon("globe", 16)}</span>'
-             '<button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>'
-             '<button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button></span>')
+             '<button type="button" data-af-lang="en" lang="en" aria-pressed="false">EN</button>'
+             '<button type="button" data-af-lang="ar" lang="ar" aria-pressed="true">عربي</button></span>')
 THEME_BTN = ('<button type="button" class="hdr-icon-btn theme-btn" id="themeBtn" '
              'aria-label="الوضع الليلي" title="الوضع الليلي">'
              f'<span class="th-moon">{icon("moon", 18)}</span>'
              f'<span class="th-sun">{icon("sun", 18)}</span></button>')
+# Central .af-menu-btn rendered in the header actions: the 7-link header
+# hides inline links below 1100px in favour of it (ui.css 0.2.5).
+MENU_BTN = ('<button type="button" class="af-menu-btn" id="menuBtn" aria-label="القائمة" '
+            'aria-expanded="false" aria-controls="landingDrawer">'
+            f'{icon("menu", 20)}<span data-ar="القائمة" data-en="Menu">القائمة</span></button>')
 
 # Shared UI strings: (arabic, english)
 UI = {
@@ -302,23 +314,12 @@ def render(system):
     <meta property="og:locale" content="ar_OM" />
     <meta property="og:locale:alternate" content="en_US" />
     <title data-ar="{esc(title_ar)}" data-en="{esc(title_en)}">{esc(title_ar)}</title>
-    <script>
-      /* Apply saved theme/language before first paint (shared with homepage);
-         default Arabic + light, never OS. */
-      try {{
-        var t = localStorage.getItem("autoflow-theme");
-        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
-        if (localStorage.getItem("autoflow-lang") === "en") {{
-          document.documentElement.setAttribute("lang", "en");
-          document.documentElement.setAttribute("dir", "ltr");
-        }}
-      }} catch (e) {{}}
+    <script>/* @autoflow/config LOCALE_BOOT_SCRIPT (exact): default Arabic + light, never OS */
+      (function(){{try{{var d=document.documentElement,t=null,l=null;try{{t=localStorage.getItem("af-theme")||localStorage.getItem("autoflow-theme")||localStorage.getItem("theme");l=localStorage.getItem("af-lang")||localStorage.getItem("autoflow-lang")||localStorage.getItem("lang")}}catch(e){{}}if(t!=="dark"&&t!=="light")t="light";if(l!=="en"&&l!=="ar")l="ar";d.setAttribute("data-theme",t);d.style.colorScheme=t;d.setAttribute("lang",l);d.setAttribute("dir",l==="ar"?"rtl":"ltr")}}catch(e){{}}}})();
     </script>
     <link rel="icon" type="image/webp" href="/assets/shared/logo-mark-on-light.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.2.3 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <link rel="stylesheet" href="/assets/shared/fonts.css" />
+    <!-- Central @autoflow/* 0.2.5 CSS served by server.js from vendor/ (no local copies) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <link rel="stylesheet" href="/assets/landing.css" />
@@ -331,9 +332,22 @@ def render(system):
           <a href="/" {t("home")}/a>
 {nav}
         </nav>
-        <div class="af-site-top-actions">{LANG_PILL}{THEME_BTN}</div>
+        <div class="af-site-top-actions">{LANG_PILL}{THEME_BTN}{MENU_BTN}</div>
       </div>
     </header>
+    <!-- Central @autoflow/ui drawer (af-drawer-backdrop/af-drawer-end/
+         af-modal-head/af-drawer-body); only the nav links are content. -->
+    <div class="af-drawer-backdrop" id="landingDrawer" hidden>
+      <aside class="af-drawer af-drawer-end" role="dialog" aria-modal="true" aria-label="القائمة">
+        <div class="af-modal-head"><h2 class="af-modal-title">{esc(system['name'])}</h2><button type="button" class="af-icon-btn" id="drawerClose" aria-label="إغلاق القائمة">{icon("x", 18)}</button></div>
+        <div class="af-drawer-body">
+          <nav class="menu-nav" aria-label="AutoFlow systems">
+            <a href="/" {t("home")}/a>
+{nav}
+          </nav>
+        </div>
+      </aside>
+    </div>
 
     <main>
       <div class="af-hero bg-hero pattern-bg">
@@ -445,7 +459,7 @@ def render(system):
         </div>
         <p {t("footer_tag")}/p>
       </div>
-      <div class="af-foot-bottom"><span>AutoFlow Digital Solutions | <span data-year>2027</span> · <span {t("developed_by")}/span> <a href="/">AutoFlow</a></span></div>
+      <div class="af-foot-bottom"><span>AutoFlow Digital Solutions | <span data-year></span> · <span {t("developed_by")}/span> <a href="/">AutoFlow</a></span></div>
     </footer>
 
     <script src="/assets/measurement.js" defer></script>

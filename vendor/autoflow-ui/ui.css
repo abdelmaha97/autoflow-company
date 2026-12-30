@@ -188,7 +188,7 @@
 .af-login-back { display: block; text-align: center; margin-top: 14px; color: rgba(255,255,255,.85); font-size: .9rem; }
 .af-login-foot { text-align: center; margin-top: 14px; font-size: .9rem; color: rgba(255,255,255,.85); }
 .af-login-foot a { color: inherit; }
-.af-login-lang { display: flex; justify-content: center; margin-bottom: 12px; }
+.af-login-lang { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .af-login-head .af-login-logo-img, .af-login-head .login-logo-img { width: min(100%, 280px); aspect-ratio: 1360 / 410; }
 .af-login-logo .af-logo-mark { width: 38px; height: 38px; }
 .af-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -198,15 +198,15 @@
 .af-lp-wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; width: 100%; }
 .af-lp-narrow { max-width: 820px; }
 .af-site-top { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.96); color: var(--af-ink); border-bottom: 1px solid var(--af-line); box-shadow: 0 2px 12px rgba(10,42,107,.05); }
-.af-site-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-.af-site-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; color: var(--af-navy); min-width: 0; }
+.af-site-top-in { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.af-site-logo { display: inline-flex; flex: none; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 800; color: var(--af-navy); min-width: 0; white-space: nowrap; }
 .af-site-logo .ltr b { color: var(--af-brand); }
-.af-site-links { display: none; gap: 4px; }
-.af-site-links a { color: var(--af-ink); padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: .93rem; }
+.af-site-links { display: none; gap: 4px; flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; }
+.af-site-links a { color: var(--af-ink); padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: .93rem; white-space: nowrap; flex: none; }
 .af-site-links a:hover { background: var(--af-brand-soft); color: var(--af-brand); text-decoration: none; }
 .af-lp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--af-tap);
-  padding: 10px 22px; border-radius: 999px; font-weight: 700; border: 1.5px solid transparent; text-align: center;
+  padding: 10px 22px; border-radius: 999px; font-weight: 700; border: 1.5px solid transparent; text-align: center; white-space: nowrap; flex: none;
 }
 .af-lp-btn:hover { text-decoration: none; filter: brightness(1.06); }
 .af-lp-btn-primary { background: var(--af-brand); color: #fff; box-shadow: 0 6px 18px rgba(29,78,216,.28); }
@@ -221,11 +221,26 @@
 @media (max-width: 399px) { .af-site-logo .af-site-logo-full, .af-site-logo .lp-logo-full { display: none; } .af-site-logo .af-site-logo-mark, .af-site-logo .lp-logo-mark { display: block; } }
 @media (max-width: 380px) { .af-site-top .af-lp-btn { padding: 6px 12px; } }
 @media (min-width: 960px) { .af-site-links { display: flex; } }
-html[data-theme="dark"] .af-site-top { background: rgba(18,27,47,.95); box-shadow: 0 2px 12px rgba(0,0,0,.3); }
-html[data-theme="dark"] .af-lp-btn-light { background: #fff; color: #0a2a6b; }
+/* Heavy site header (5+ links): compact links/actions in the medium range so
+   logo + links + lang/theme/CTA stay on ONE line; below 1100px the links
+   yield to the menu button (consumer renders .af-menu-btn in actions).
+   4-link headers (USA) never match and keep the original layout. */
+@media (min-width: 960px) and (max-width: 1279px) {
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) { gap: 8px; }
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) .af-site-links { gap: 2px; }
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) .af-site-links a { padding: 8px; font-size: .88rem; }
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) .af-site-top-actions { gap: 6px; }
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) .af-site-top .af-lp-btn { padding: 6px 14px; }
+}
+@media (min-width: 960px) and (max-width: 1099px) {
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) .af-site-links { display: none; }
+  .af-site-top-in:has(.af-site-links > a:nth-child(5)) .af-menu-btn { display: inline-flex; }
+}
+html[data-theme="dark"] .af-site-top, html.dark .af-site-top { background: rgba(18,27,47,.95); box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+html[data-theme="dark"] .af-lp-btn-light, html.dark .af-lp-btn-light { background: #fff; color: #0a2a6b; }
 /* ===== USA public/showroom header (.site-top navy) — literal. ===== */
 .af-public-top { background: var(--af-pattern-light) 0 0 / 72px 72px, var(--af-navy-grad); color: #fff; }
-.af-public-top .af-lp-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.af-public-top .af-lp-wrap { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
 .af-public-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; min-width: 0; overflow-wrap: anywhere; }
 .af-public-brand small { display: block; font-weight: 500; opacity: .85; font-size: .8rem; }
 .af-public-brand .af-brand-mark { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); }
@@ -241,13 +256,13 @@ html[data-theme="dark"] .af-lp-btn-light { background: #fff; color: #0a2a6b; }
 }
 .af-header .hdr-icon-btn { color: var(--af-navy); }
 .theme-btn .th-sun { display: none; }
-html[data-theme="dark"] .theme-btn .th-sun { display: inline; }
-html[data-theme="dark"] .theme-btn .th-moon { display: none; }
+html[data-theme="dark"] .theme-btn .th-sun, html.dark .theme-btn .th-sun { display: inline; }
+html[data-theme="dark"] .theme-btn .th-moon, html.dark .theme-btn .th-moon { display: none; }
 .theme-btn > span { line-height: 0; }
 
 /* Language: globe + EN | عربي segmented pill */
 .af-header form.lang-pill, .lang-pill {
-  display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--af-line); border-radius: 999px; background: var(--af-card);
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--af-brand-line); border-radius: 999px; background: var(--af-card); flex: none; white-space: nowrap;
 }
 .lang-globe { display: grid; place-items: center; color: var(--af-brand); padding: 0 4px 0 6px; line-height: 0; }
 .lang-pill button, .lang-pill a {
@@ -334,7 +349,7 @@ html[data-theme="dark"] .theme-btn .th-moon { display: none; }
 .k-handoff .hdr-kind { color: var(--warn) !important; }
 .hdr-ago { font-size: .72rem; color: var(--af-muted); white-space: nowrap; flex: none; padding-inline-end: 12px; }
 
-.af-site-top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.af-site-top-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; flex: none; }
 .af-site-top .hdr-icon-btn, .af-public-top .hdr-icon-btn { border: 1px solid var(--af-line); background: var(--af-card); color: var(--af-navy); cursor: pointer; }
 .hdr-icon-btn.on-navy { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.35) !important; color: #fff !important; }
 
@@ -418,7 +433,7 @@ html[data-theme="dark"] .theme-btn .th-moon { display: none; }
 .eyebrow::before{content:"";width:1.5rem;height:3px;border-radius:999px;background:currentColor}
 .btn-ink,.btn-soft{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1.4rem;border-radius:999px;font-weight:600;position:relative;overflow:hidden;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;text-decoration:none}
 .btn-ink{background:var(--color-ink);color:var(--color-surface)}
-html[data-theme="dark"] .btn-ink{color:#0b1226}
+html[data-theme="dark"] .btn-ink,html.dark .btn-ink{color:#0b1226}
 .btn-ink::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:40%;z-index:-1;background:linear-gradient(90deg,transparent,color-mix(in oklab,#ffffff 28%,transparent),transparent);transform:translateX(-120%) skewX(-20deg)}
 .btn-ink:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px var(--glow),var(--shadow-md);text-decoration:none}
 .btn-ink:hover::after{animation:af-shine .9s var(--ease-out-soft)}
@@ -494,17 +509,22 @@ html[data-theme="dark"] .btn-ink{color:#0b1226}
 img.af-logo-full { object-fit: contain; aspect-ratio: 1360 / 410; }
 img.af-logo-mark { object-fit: contain; aspect-ratio: 1; }
 /* Theme-aware logo. BrandLogo renders the white artwork (.af-v-dk) and the navy
-   transparent artwork (.af-v-lt); only one is displayed. html[data-theme] is set before first paint (lib/theme.ts);
-   without it (no JS) light artwork shows (default light). Print is always light. Only hides (never forces display), so
+   transparent artwork (.af-v-lt); only one is displayed. Theme is set before first paint as
+   html[data-theme] and/or the html.dark class (next-themes); without either (no JS) light
+   artwork shows (default light). Print is always light. Only hides (never forces display), so
    layout rules that hide a logo (e.g. .lp-logo-mark on wide screens) keep working. */
-html[data-theme="light"] img.af-v-dk { display: none !important; }
-@media screen { html[data-theme="dark"] img.af-v-lt { display: none !important; } }
-html:not([data-theme]) img.af-v-dk { display: none !important; }
+/* Both theme mechanisms (data-theme attribute AND next-themes html.dark/
+   html.light class) select exactly one artwork; a dark signal from either
+   wins over a light signal from the other, so the pair can never both hide
+   (the old html:not([data-theme]) rule hid the dark logo for class-theme
+   consumers, leaving no logo at all in dark mode). */
+html[data-theme="light"]:not(.dark) img.af-v-dk { display: none !important; }
+html.light:not([data-theme="dark"]) img.af-v-dk { display: none !important; }
+html:not([data-theme]):not(.dark) img.af-v-dk { display: none !important; }
+@media screen {
+  html[data-theme="dark"] img.af-v-lt, html.dark img.af-v-lt { display: none !important; }
+}
 @media print { img.af-v-dk { display: none !important; } }
-/* Class-theme alias (next-themes html.dark, e.g. Legal): same logo/btn rules as data-theme. */
-html.dark img.af-v-lt { display: none !important; }
-html.light img.af-v-dk { display: none !important; }
-html.dark .btn-ink { color: #0b1226; }
 
 /* Contrast: dark hero stat keeps white text on navy, not sky. */
 html[data-theme="dark"] .af-hero-stat, html.dark .af-hero-stat{background:linear-gradient(to bottom right,#0a2a6b,#123a8f)}
@@ -561,6 +581,7 @@ html[data-theme="dark"] .af-lp-btn-outline, html.dark .af-lp-btn-outline{backgro
 .af-check-hint{display:block}
 .af-password{position:relative}
 .af-password .af-input{padding-inline-end:46px}
+.af-password-no-toggle .af-input{padding-inline-end:12px}
 .af-password-toggle{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;
   width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--af-muted);cursor:pointer}
 .af-password-toggle:hover{background:var(--af-bg);color:var(--af-ink)}
@@ -591,6 +612,7 @@ html[data-theme="dark"] .af-lp-btn-outline, html.dark .af-lp-btn-outline{backgro
 .af-menu-btn{display:none;align-items:center;justify-content:center;gap:8px;min-height:40px;padding-inline:14px;
   border:1px solid var(--af-deep);border-radius:999px;background:var(--af-deep);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .af-menu-btn:hover{background:var(--af-brand);border-color:var(--af-brand)}
+.af-menu-btn svg,.af-menu-btn .af-ico{width:20px;height:20px;flex:none}
 @media (max-width:959px){.af-menu-btn{display:inline-flex}}
 @media (max-width:640px){.af-menu-btn span{display:none}.af-menu-btn{padding-inline:12px}}
 html[data-theme="dark"] .af-menu-btn,html.dark .af-menu-btn{background:var(--af-card);border-color:var(--af-line);color:var(--af-ink)}
