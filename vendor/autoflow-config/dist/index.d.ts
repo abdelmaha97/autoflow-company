@@ -25,6 +25,24 @@ export declare const defaultTheme: Theme;
 export declare const THEME_KEY = "af-theme";
 /** Inline before first paint: stored explicit choice, else light (never OS). */
 export declare const THEME_BOOT_SCRIPT = "(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem(\"af-theme\")}catch(e){}if(t!==\"dark\"&&t!==\"light\")t=\"light\";d.setAttribute(\"data-theme\",t);d.style.colorScheme=t}catch(e){}})();";
+/** Unified chrome labels — the ONLY wording for login/language/footer credit.
+ *  Language pill always reads EN | عربي in both locales (never AR/English/العربية). */
+export declare const langLabels: {
+    readonly ar: "عربي";
+    readonly en: "EN";
+};
+export declare const labels: {
+    readonly ar: {
+        readonly login: "دخول";
+        readonly developedBy: "تم التطوير بواسطة";
+        readonly language: "اللغة";
+    };
+    readonly en: {
+        readonly login: "Log in";
+        readonly developedBy: "Developed by";
+        readonly language: "Language";
+    };
+};
 export declare const dirOf: (lang: Lang) => "rtl" | "ltr";
 export declare const isLang: (v: unknown) => v is Lang;
 /** Breakpoints (px, min-width) matching USA globals.css media queries. */
@@ -57,8 +75,8 @@ export declare const phone: {
  */
 export declare const versionPinPolicy: {
     readonly strategy: "exact-pin-while-0x";
-    readonly currentVersion: "0.2.1";
-    readonly allowedRange: "0.2.1";
+    readonly currentVersion: "0.2.2";
+    readonly allowedRange: "0.2.2";
     readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
     readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
 };
@@ -77,6 +95,22 @@ export declare const config: {
     readonly locales: LocaleInfo[];
     readonly defaultLang: "ar";
     readonly defaultTheme: "light";
+    readonly langLabels: {
+        readonly ar: "عربي";
+        readonly en: "EN";
+    };
+    readonly labels: {
+        readonly ar: {
+            readonly login: "دخول";
+            readonly developedBy: "تم التطوير بواسطة";
+            readonly language: "اللغة";
+        };
+        readonly en: {
+            readonly login: "Log in";
+            readonly developedBy: "Developed by";
+            readonly language: "Language";
+        };
+    };
     readonly breakpoints: {
         readonly xs: 520;
         readonly sm: 600;
@@ -97,8 +131,8 @@ export declare const config: {
     };
     readonly versionPinPolicy: {
         readonly strategy: "exact-pin-while-0x";
-        readonly currentVersion: "0.2.1";
-        readonly allowedRange: "0.2.1";
+        readonly currentVersion: "0.2.2";
+        readonly allowedRange: "0.2.2";
         readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
         readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
     };

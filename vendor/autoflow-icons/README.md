@@ -1,11 +1,11 @@
-# @autoflow/icons (0.1.0)
+# @autoflow/icons (0.2.2)
 
 Inline SVG stroke icons (24x24, `currentColor`), extracted verbatim from
 AutoFlow USA `components/Icon.tsx` (32 icons) plus the AutoFlow Rent additions
 key/wrench/wallet/receipt/building/money, the AutoFlow Showroom additions
 kanban/store/tag, and the AutoFlow Edu additions from Lucide (ISC License,
 Copyright (c) Lucide Icons and Contributors): graduation-cap, mail, map-pin,
-chevron-down, menu, user, wifi, wifi-off, arrow-left (50 total). No icon
+chevron-down, menu, user, wifi, wifi-off, arrow-left, scale, tick (52 total). No icon
 font, no external assets.
 
 ```tsx

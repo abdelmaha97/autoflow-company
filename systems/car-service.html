@@ -27,10 +27,11 @@
         }
       } catch (e) {}
     </script>
+    <link rel="icon" type="image/webp" href="/assets/shared/logo-mark-on-light.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.2.1 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <!-- Central @autoflow/* 0.2.2 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <link rel="stylesheet" href="/assets/landing.css" />
@@ -38,10 +39,7 @@
   <body>
     <header class="af-site-top">
       <div class="af-lp-wrap af-site-top-in">
-        <a class="af-site-logo" href="/">
-          <span class="af-brand-mark" aria-hidden="true">A</span>
-          <span class="af-brand-txt"><span>AutoFlow</span><small data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</small></span>
-        </a>
+        <a class="af-site-logo" href="/" aria-label="AutoFlow Digital Solutions"><img class="af-logo af-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" alt="AutoFlow Digital Solutions" width="464" height="140" /><img class="af-logo af-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" alt="AutoFlow Digital Solutions" width="464" height="140" /></a>
         <nav class="af-site-links" aria-label="AutoFlow systems">
           <a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
           <a href="/systems/usa">USA</a>
@@ -51,13 +49,13 @@
           <a href="/systems/legal">Legal</a>
           <a href="/systems/cont">Cont</a>
         </nav>
-        <div class="af-site-top-actions"><button class="af-btn af-btn-ghost af-btn-sm" id="langBtn" type="button">English</button></div>
+        <div class="af-site-top-actions"><span class="lang-pill" role="group" aria-label="Language"><span class="lang-globe" aria-hidden="true"><svg class="af-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button></span><button type="button" class="hdr-icon-btn theme-btn" id="themeBtn" aria-label="الوضع الليلي" title="الوضع الليلي"><span class="th-moon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-sun"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span></button></div>
       </div>
     </header>
 
     <main>
       <div class="af-hero bg-hero pattern-bg">
-        <div class="af-hero-in"><div class="af-hero-copy">
+        <div class="af-hero-in af-hero-in-single"><div class="af-hero-copy">
           <span class="eyebrow">AutoFlow Car Service</span>
           <h1 data-ar="الحجوزات والاستقبال والفواتير ومتابعة الصيانة كلٌّ في دفتر؟" data-en="Bookings, reception, invoices and maintenance follow-up each in a different notebook?">الحجوزات والاستقبال والفواتير ومتابعة الصيانة كلٌّ في دفتر؟</h1>
           <p class="hook" data-ar="نظام واحد للمغسلة أو الورشة أو الاثنين معًا: حجز واستقبال وفواتير ومتابعة صيانة، بفروع متعددة وبيانات موحّدة." data-en="One system for a wash, a workshop, or both together: bookings, reception, invoices and maintenance follow-up, multi-branch with unified data.">نظام واحد للمغسلة أو الورشة أو الاثنين معًا: حجز واستقبال وفواتير ومتابعة صيانة، بفروع متعددة وبيانات موحّدة.</p>
@@ -78,22 +76,22 @@
           </div>
           <div class="benefits">
           <article class="benefit">
-            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="icon-badge"><svg class="af-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4M9 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg></div>
             <h3 data-ar="ثلاثة أوضاع تشغيل" data-en="Three operating modes">ثلاثة أوضاع تشغيل</h3>
             <p data-ar="مغسلة فقط، ورشة فقط، أو القسمان معًا — ببيانات عميل وسيارة وزيارة موحّدة." data-en="Wash only, workshop only, or both departments — with unified customer, vehicle and visit data.">مغسلة فقط، ورشة فقط، أو القسمان معًا — ببيانات عميل وسيارة وزيارة موحّدة.</p>
           </article>
           <article class="benefit">
-            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="icon-badge"><svg class="af-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 2v4M8 2v4M3 10h18"/></svg></div>
             <h3 data-ar="حجز واستقبال" data-en="Booking &amp; reception">حجز واستقبال</h3>
             <p data-ar="حجوزات منظمة واستقبال سريع يعرف تاريخ السيارة وزياراتها السابقة." data-en="Organized bookings and fast reception that knows the car&#x27;s history and previous visits.">حجوزات منظمة واستقبال سريع يعرف تاريخ السيارة وزياراتها السابقة.</p>
           </article>
           <article class="benefit">
-            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="icon-badge"><svg class="af-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2v20l2.5-1.5L10 22l2-1.5 2 1.5 2.5-1.5L19 22V2l-2.5 1.5L14 2l-2 1.5L10 2 7.5 3.5zM9 8h6M9 12h6M9 16h4"/></svg></div>
             <h3 data-ar="فواتير ومتابعة صيانة" data-en="Invoices &amp; maintenance follow-up">فواتير ومتابعة صيانة</h3>
             <p data-ar="فواتير واضحة وتذكير بمواعيد الصيانة الدورية بدل نسيانها." data-en="Clear invoices and periodic-maintenance reminders instead of forgetting them.">فواتير واضحة وتذكير بمواعيد الصيانة الدورية بدل نسيانها.</p>
           </article>
           <article class="benefit">
-            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="icon-badge"><svg class="af-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg></div>
             <h3 data-ar="فروع متعددة" data-en="Multi-branch">فروع متعددة</h3>
             <p data-ar="كل فرع يعمل باستقلال، والإدارة ترى الصورة كاملة من مكان واحد." data-en="Each branch operates independently while management sees the full picture in one place.">كل فرع يعمل باستقلال، والإدارة ترى الصورة كاملة من مكان واحد.</p>
           </article>
@@ -203,6 +201,7 @@
         </div>
         <p data-ar="أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify." data-en="AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify.">أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.</p>
       </div>
+      <div class="af-foot-bottom"><span>AutoFlow Digital Solutions | <span data-year>2027</span> · <span data-ar="تم التطوير بواسطة" data-en="Developed by">تم التطوير بواسطة</span> <a href="/">AutoFlow</a></span></div>
     </footer>
 
     <script src="/assets/measurement.js" defer></script>

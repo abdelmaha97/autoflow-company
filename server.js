@@ -10,10 +10,40 @@ const CONTENT_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
 };
+
+// Central BrandLogo artwork: binary .webp files cannot travel through the
+// UTF-8-only GitHub snapshot push, so @autoflow/ui embeds them as base64
+// data URIs (vendor/autoflow-ui/dist/brand-logo-data.js). Decode those exact
+// bytes and serve them at the /assets/shared/logo-*.webp URLs the pages use.
+const LOGO_ROUTES = (() => {
+  const routes = {};
+  try {
+    const src = fs.readFileSync(
+      path.join(ROOT, "vendor", "autoflow-ui", "dist", "brand-logo-data.js"),
+      "utf8"
+    );
+    const grab = (re) => {
+      const m = src.match(re);
+      return m ? Buffer.from(m[1], "base64") : null;
+    };
+    const fullDark = grab(/LOGO_FULL_SM = "data:image\/webp;base64,([^"]+)"/);
+    const markDark = grab(/LOGO_MARK = "data:image\/webp;base64,([^"]+)"/);
+    const fullLight = grab(/fullSm: "data:image\/webp;base64,([^"]+)"/);
+    const markLight = grab(/\bmark: "data:image\/webp;base64,([^"]+)"/);
+    if (fullDark) routes["/assets/shared/logo-full-on-dark.webp"] = fullDark;
+    if (fullLight) routes["/assets/shared/logo-full-on-light.webp"] = fullLight;
+    if (markDark) routes["/assets/shared/logo-mark-on-dark.webp"] = markDark;
+    if (markLight) routes["/assets/shared/logo-mark-on-light.webp"] = markLight;
+  } catch (e) {
+    // Fall through to static files if the vendored data is unavailable.
+  }
+  return routes;
+})();
 
 // Only these directories are web-served; everything else 404s.
 const STATIC_DIRS = ["assets", "systems"];
@@ -50,6 +80,11 @@ http
 
     if (pathname === "/" || pathname === "/index.html") {
       send(res, 200, "text/html; charset=utf-8", INDEX, req.method);
+      return;
+    }
+
+    if (LOGO_ROUTES[pathname]) {
+      send(res, 200, "image/webp", LOGO_ROUTES[pathname], req.method);
       return;
     }
 

@@ -1,5 +1,6 @@
 import { type ButtonHTMLAttributes, type FormEvent, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { type IconName } from "@autoflow/icons";
+import { type Lang } from "@autoflow/config";
 export type Tone = "ok" | "warn" | "bad" | "info" | "muted" | "brand";
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: "primary" | "ghost" | "danger" | "link";
@@ -23,6 +24,11 @@ export declare function StatCard({ label, value, sub, icon, href, tone }: {
     icon?: IconName;
     href?: string;
     tone?: Tone;
+}): import("react").JSX.Element;
+/** Stats strip: 4 KPI cards in a row (2 on phone/tablet). Children are StatCards. */
+export declare function StatsStrip({ children, className }: {
+    children?: ReactNode;
+    className?: string;
 }): import("react").JSX.Element;
 interface FieldShell {
     label?: ReactNode;
@@ -214,8 +220,9 @@ export declare function Footer({ children, className }: {
  *  (variant "dash" = dashboard .dash-foot surface, "site" = navy .site-foot);
  *  with `full` the deep 3-column footer (brand/about, quick links + sign-in,
  *  AI note) over the same bottom bar. Content is props; defaults are USA's. */
-export declare function SiteFooter({ variant, full, brandLine, bottom, devUrl, devLabel, developedByLabel }: {
+export declare function SiteFooter({ variant, locale, full, brandLine, bottom, devUrl, devLabel, developedByLabel }: {
     variant?: "site" | "dash";
+    locale?: Lang;
     brandLine?: ReactNode;
     devUrl?: string;
     devLabel?: ReactNode;
@@ -228,7 +235,7 @@ export declare function SiteFooter({ variant, full, brandLine, bottom, devUrl, d
         icon: IconName;
         quickLinks: string;
         links: SiteNavLink[];
-        signIn: ReactNode;
+        signIn?: ReactNode;
         signInHref?: string;
         aiNoteTitle: ReactNode;
         aiNote: ReactNode;
@@ -305,7 +312,8 @@ export declare function BrandLogo({ variant, height, large, alt, className, prio
 /** USA LangToggle markup literally: globe + EN | عربي segmented pill.
  *  Logic stays per system: pass `hrefs` (crawlable links), `formAction`
  *  (POST form, buttons name="lang"), or `onSelect` (client switch).
- *  English mode shows "AR" (no Arabic script), as USA. */
+ *  Labels are unified (@autoflow/config langLabels): EN | عربي in BOTH
+ *  locales — never AR / English / العربية. */
 export declare function LangPill({ lang, label, className, hrefs, formAction, nextPath, onSelect, pending, titles, onSubmit }: {
     lang: "ar" | "en";
     label: string;

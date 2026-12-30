@@ -109,5 +109,24 @@ for (const page of [...pages, "tools/build-landings.py"])
       if (OLD_TOKENS.has(tok)) fail(`${page}: pre-unification class token "${tok}"`);
 ok("no local @autoflow/* copies, aliases or overrides; central classes only");
 
+// 8. Unified chrome (0.2.2): central logo assets only (no embedded logo
+//    copies), LangPill EN | عربي on every page (never English/العربية/AR
+//    toggle labels), theme button, dynamic footer year + developed-by.
+for (const page of pages) {
+  const html = read(page);
+  if (!html.includes('class="lang-pill"') || !html.includes('data-lang="ar"') || !html.includes(">عربي</button>"))
+    fail(`${page}: central LangPill (EN | عربي) missing`);
+  if (/id="langBtn"|>English<\/button>|>العربية<\/button>/.test(html))
+    fail(`${page}: old single-button language toggle remains`);
+  if (!html.includes("theme-btn")) fail(`${page}: central theme button missing`);
+  if (!html.includes("data-year")) fail(`${page}: dynamic footer year missing`);
+  if (/class="af-logo[^"]*" src="data:/.test(html)) fail(`${page}: embedded local logo copy remains`);
+  if (!html.includes("/assets/shared/logo-full-on-light.webp") ||
+      !html.includes("/assets/shared/logo-full-on-dark.webp"))
+    fail(`${page}: central light/dark logo assets missing`);
+  if (html.includes("af-brand-mark")) fail(`${page}: local text brand-mark logo remains`);
+}
+ok("unified chrome: central logo assets, EN | عربي pill, theme button, dynamic year");
+
 if (failures) { console.error(`check-site: ${failures} failure(s)`); process.exit(1); }
 console.log("check-site: all checks passed");

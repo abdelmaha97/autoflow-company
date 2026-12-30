@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/config",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "AutoFlow shared config values: brand, locales, breakpoints, version pin policy.",
   "type": "module",

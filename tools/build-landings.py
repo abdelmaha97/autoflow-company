@@ -10,6 +10,7 @@ no prices, no WhatsApp-AI-live claims, no Mohamed face/persona,
 Arabic first with full English, IBM Plex, blue/white.
 """
 import html
+import re
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +19,7 @@ OUT = os.path.join(ROOT, "systems")
 SYSTEMS = [
     {
         "slug": "usa",
+        "icons": ['calc', 'ship', 'store', 'users'],
         "name": "AutoFlow USA",
         "demo": "https://autoflow-web-production-772c86d8.up.railway.app",
         "sector_ar": "معارض استيراد السيارات الأمريكية",
@@ -43,6 +45,7 @@ SYSTEMS = [
     },
     {
         "slug": "showroom",
+        "icons": ['car', 'store', 'receipt', 'users'],
         "name": "AutoFlow Showroom",
         "demo": "https://autoflow-showroom-production.up.railway.app",
         "sector_ar": "معارض السيارات العامة",
@@ -68,6 +71,7 @@ SYSTEMS = [
     },
     {
         "slug": "edu",
+        "icons": ['graduation-cap', 'wallet', 'calendar', 'shield'],
         "name": "AutoFlow Edu",
         "demo": "https://autoflow-edu-production.up.railway.app",
         "sector_ar": "المدارس والمعاهد ومراكز التدريب",
@@ -93,6 +97,7 @@ SYSTEMS = [
     },
     {
         "slug": "car-service",
+        "icons": ['sliders', 'calendar', 'receipt', 'building'],
         "name": "AutoFlow Car Service",
         "demo": "https://autoflow-car-service-production-d555f29c.up.railway.app",
         "sector_ar": "مغاسل السيارات والورش",
@@ -118,6 +123,7 @@ SYSTEMS = [
     },
     {
         "slug": "legal",
+        "icons": ['doc', 'calendar', 'list', 'shield'],
         "name": "AutoFlow Legal",
         "demo": "https://autoflow-legal-production.up.railway.app",
         "sector_ar": "مكاتب المحاماة",
@@ -143,6 +149,7 @@ SYSTEMS = [
     },
     {
         "slug": "cont",
+        "icons": ['chart', 'wrench', 'key', 'clock'],
         "name": "AutoFlow Cont",
         "demo": "https://autoflow-cont-production.up.railway.app",
         "sector_ar": "المقاولات والمعدات والشاحنات",
@@ -168,9 +175,33 @@ SYSTEMS = [
     },
 ]
 
-ICON = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-        'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<path d="M20 6 9 17l-5-5"/></svg>')
+# Icons come from central @autoflow/icons (vendored paths) — no local copies.
+def _central_icon_paths():
+    src = open(os.path.join(ROOT, "vendor", "autoflow-icons", "dist", "paths.js"),
+               encoding="utf-8").read()
+    return dict(re.findall(r'^\s*"?([a-z-]+)"?: "([^"]+)",', src, re.M))
+
+ICON_PATHS = _central_icon_paths()
+
+def icon(name, size=24):
+    return (f'<svg class="af-ico" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true"><path d="{ICON_PATHS[name]}"/></svg>')
+
+# Central BrandLogo artwork + LangPill/ThemeButton markup (static rendering
+# of @autoflow/ui components; assets synced by scripts/sync-shared.mjs).
+LOGO = ('<img class="af-logo af-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" '
+        'alt="AutoFlow Digital Solutions" width="464" height="140" />'
+        '<img class="af-logo af-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" '
+        'alt="AutoFlow Digital Solutions" width="464" height="140" />')
+LANG_PILL = ('<span class="lang-pill" role="group" aria-label="Language">'
+             f'<span class="lang-globe" aria-hidden="true">{icon("globe", 16)}</span>'
+             '<button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>'
+             '<button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button></span>')
+THEME_BTN = ('<button type="button" class="hdr-icon-btn theme-btn" id="themeBtn" '
+             'aria-label="الوضع الليلي" title="الوضع الليلي">'
+             f'<span class="th-moon">{icon("moon", 18)}</span>'
+             f'<span class="th-sun">{icon("sun", 18)}</span></button>')
 
 # Shared UI strings: (arabic, english)
 UI = {
@@ -216,6 +247,7 @@ UI = {
     "footer_tag": ("أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.",
                    "AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify."),
     "oman": ("سلطنة عُمان", "Sultanate of Oman"),
+    "developed_by": ("تم التطوير بواسطة", "Developed by"),
 }
 
 
@@ -238,11 +270,11 @@ def render(system):
     )
     benefits = "\n".join(
         f"""          <article class="benefit">
-            <div class="icon">{ICON}</div>
+            <div class="icon-badge">{icon(system["icons"][i])}</div>
             <h3 data-ar="{esc(b[0])}" data-en="{esc(b[1])}">{esc(b[0])}</h3>
             <p data-ar="{esc(b[2])}" data-en="{esc(b[3])}">{esc(b[2])}</p>
           </article>"""
-        for b in system["benefits"]
+        for i, b in enumerate(system["benefits"])
     )
     others = "\n".join(
         f"""          <a class="other" href="/systems/{s['slug']}">
@@ -282,10 +314,11 @@ def render(system):
         }}
       }} catch (e) {{}}
     </script>
+    <link rel="icon" type="image/webp" href="/assets/shared/logo-mark-on-light.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.2.1 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <!-- Central @autoflow/* 0.2.2 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <link rel="stylesheet" href="/assets/landing.css" />
@@ -293,21 +326,18 @@ def render(system):
   <body>
     <header class="af-site-top">
       <div class="af-lp-wrap af-site-top-in">
-        <a class="af-site-logo" href="/">
-          <span class="af-brand-mark" aria-hidden="true">A</span>
-          <span class="af-brand-txt"><span>AutoFlow</span><small data-ar="للحلول الرقمية" data-en="Digital Solutions">للحلول الرقمية</small></span>
-        </a>
+        <a class="af-site-logo" href="/" aria-label="AutoFlow Digital Solutions">{LOGO}</a>
         <nav class="af-site-links" aria-label="AutoFlow systems">
           <a href="/" {t("home")}/a>
 {nav}
         </nav>
-        <div class="af-site-top-actions"><button class="af-btn af-btn-ghost af-btn-sm" id="langBtn" type="button">English</button></div>
+        <div class="af-site-top-actions">{LANG_PILL}{THEME_BTN}</div>
       </div>
     </header>
 
     <main>
       <div class="af-hero bg-hero pattern-bg">
-        <div class="af-hero-in"><div class="af-hero-copy">
+        <div class="af-hero-in af-hero-in-single"><div class="af-hero-copy">
           <span class="eyebrow">{esc(system['name'])}</span>
           <h1 data-ar="{esc(system['hook_ar'])}" data-en="{esc(system['hook_en'])}">{esc(system['hook_ar'])}</h1>
           <p class="hook" data-ar="{esc(system['desc_ar'])}" data-en="{esc(system['desc_en'])}">{esc(system['desc_ar'])}</p>
@@ -415,6 +445,7 @@ def render(system):
         </div>
         <p {t("footer_tag")}/p>
       </div>
+      <div class="af-foot-bottom"><span>AutoFlow Digital Solutions | <span data-year>2027</span> · <span {t("developed_by")}/span> <a href="/">AutoFlow</a></span></div>
     </footer>
 
     <script src="/assets/measurement.js" defer></script>
