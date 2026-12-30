@@ -3,6 +3,8 @@
 // and ui.css as the React components; no React import. All interpolated text
 // is HTML-escaped — callers pass data, never markup, unless they opt into
 // the explicit `html` fields. Interactive mounts return a destroy() handle.
+import { footerLine, labels, langLabels } from "@autoflow/config";
+import { iconPaths } from "@autoflow/icons/paths";
 export function escapeHtml(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -69,7 +71,8 @@ export function switchHTML(p) {
     return `<label class="af-switch-row${p.disabled ? " af-switch-disabled" : ""}"><button type="button" role="switch" aria-checked="${p.checked}"${p.id ? ` id="${escapeHtml(p.id)}"` : ""}${p.disabled ? " disabled" : ""} class="af-switch${p.checked ? " af-switch-on" : ""}"><span class="af-switch-thumb" aria-hidden="true"></span></button>${p.label ? `<span>${escapeHtml(p.label)}</span>` : ""}</label>`;
 }
 export function passwordInputHTML(p) {
-    return `<div class="af-field"><label class="af-label" for="${escapeHtml(p.id)}">${escapeHtml(p.label)}${p.required ? " *" : ""}</label><div class="af-password"><input id="${escapeHtml(p.id)}" name="${escapeHtml(p.name ?? "password")}" type="password" dir="ltr" autocomplete="${escapeHtml(p.autoComplete ?? "current-password")}" class="af-input"${p.required ? " required" : ""}><button type="button" class="af-password-toggle" data-af-password-toggle="${escapeHtml(p.id)}" aria-pressed="false" aria-label="${escapeHtml(p.showLabel ?? "Show password")}" data-show-label="${escapeHtml(p.showLabel ?? "Show password")}" data-hide-label="${escapeHtml(p.hideLabel ?? "Hide password")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></button></div></div>`;
+    const L = labels[p.locale ?? "ar"];
+    return `<div class="af-field"><label class="af-label" for="${escapeHtml(p.id)}">${escapeHtml(p.label)}${p.required ? " *" : ""}</label><div class="af-password"><input id="${escapeHtml(p.id)}" name="${escapeHtml(p.name ?? "password")}" type="password" dir="ltr" autocomplete="${escapeHtml(p.autoComplete ?? "current-password")}" placeholder="${escapeHtml(p.placeholder ?? L.passwordPlaceholder)}" class="af-input"${p.required ? " required" : ""}><button type="button" class="af-password-toggle" data-af-password-toggle="${escapeHtml(p.id)}" aria-pressed="false" aria-label="${escapeHtml(p.showLabel ?? L.showPassword)}" data-show-label="${escapeHtml(p.showLabel ?? L.showPassword)}" data-hide-label="${escapeHtml(p.hideLabel ?? L.hidePassword)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></button></div></div>`;
 }
 export function tabsHTML(p) {
     const active = p.active ?? p.items.find((i) => !i.disabled)?.key;
@@ -88,6 +91,70 @@ export function modalHTML(p) {
 }
 export function drawerHTML(p) {
     return `<div class="af-drawer-backdrop" data-af-overlay><div class="af-drawer${p.side === "end" ? " af-drawer-end" : ""}" role="dialog" aria-modal="true" aria-label="${escapeHtml(p.title ?? p.closeLabel ?? "Close")}"><div class="af-modal-head">${p.title ? `<h2 class="af-modal-title">${escapeHtml(p.title)}</h2>` : ""}<button type="button" class="af-icon-btn" data-af-close aria-label="${escapeHtml(p.closeLabel ?? "Close")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="af-drawer-body">${p.bodyHtml}</div></div></div>`;
+}
+/* ---------- Unified chrome (static/vanilla consumers) ----------
+   Same markup/labels as the React components: EN | عربي pill, light/dark
+   logo pair, unified login form, translated footer with current year.
+   Static systems render these (or copy the exact classes) — no local
+   wording, no hard-coded year, no single-variant logo. */
+export function langPillHTML(p) {
+    const L = labels[p.lang];
+    return `<span class="lang-pill" role="group" aria-label="${escapeHtml(p.label ?? L.language)}"><span class="lang-globe" aria-hidden="true"><svg class="af-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><button type="button" data-af-lang="en" lang="en" aria-pressed="${p.lang === "en"}">${langLabels.en}</button><button type="button" data-af-lang="ar" lang="ar" aria-pressed="${p.lang === "ar"}">${langLabels.ar}</button></span>`;
+}
+export function brandLogoHTML(p) {
+    const h = p.height ?? 40;
+    const cls = `af-logo af-logo-${p.variant ?? "full"}${p.className ? " " + escapeHtml(p.className) : ""}`;
+    return `<img class="${cls} af-v-lt" src="${escapeHtml(p.lightSrc)}" alt="${escapeHtml(p.alt ?? "AutoFlow")}" height="${h}"><img class="${cls} af-v-dk" src="${escapeHtml(p.darkSrc)}" alt="${escapeHtml(p.alt ?? "AutoFlow")}" height="${h}">`;
+}
+export function loginFormHTML(p) {
+    const locale = p.locale ?? "ar";
+    const L = labels[locale];
+    const emailId = p.emailId ?? "email";
+    const passwordId = p.passwordId ?? "password";
+    return `<form class="af-login-form" data-af-login-form><div class="af-field"><label class="af-label" for="${escapeHtml(emailId)}">${escapeHtml(L.email)}</label><input id="${escapeHtml(emailId)}" name="email" type="email" dir="ltr" autocomplete="username" required placeholder="${escapeHtml(L.emailPlaceholder)}" class="af-input"></div>${passwordInputHTML({ label: L.password, id: passwordId, locale, required: true })}<p class="af-alert af-alert-bad" role="alert" data-af-login-error hidden></p><button type="submit" class="af-btn af-btn-primary af-login-submit">${escapeHtml(L.login)}</button>${p.forgot ? `<div class="af-login-row"><button type="button" class="af-login-forgot" data-af-forgot>${escapeHtml(L.forgotPassword)}</button></div>` : ""}</form>`;
+}
+export function siteFooterHTML(p) {
+    const locale = p.locale ?? "ar";
+    const L = labels[locale];
+    const inner = `${escapeHtml(footerLine(p.brandName))} · ${escapeHtml(L.developedBy)} <a href="${escapeHtml(p.devUrl ?? "https://autoflow-company-production.up.railway.app")}" target="_blank" rel="noopener noreferrer">AutoFlow</a>`;
+    return `<footer class="${p.variant === "dash" ? "af-footer af-foot" : "af-site-foot af-foot"}"><div class="af-foot-in"><span>${inner}</span></div></footer>`;
+}
+export function loginBackHTML(p) {
+    const locale = p.locale ?? "ar";
+    return `<a href="${escapeHtml(p.href)}" class="af-login-back"><span aria-hidden="true">${locale === "ar" ? "→" : "←"}</span> ${escapeHtml(labels[locale].backToSite)}</a>`;
+}
+/* ---------- Vanilla dashboard header/sidebar (2026-12-30 closure) ----------
+   Generic chrome markup for framework-free consumers, moved from Car
+   Service Next public/shell.js (which keeps only its domain data: nav
+   groups, role/mode filtering, notifications API, click delegation).
+   Same classes/ids as the React Header/Sidebar + ui.css (.af-top-actions,
+   .hdr-icon-btn, .lang-pill, .af-sidebar links, .nav-group, .bell-*). */
+/** Inline stroke icon by central @autoflow/icons name (same svg shell as
+ *  the React Icon component). Unknown names render an empty path. */
+export function iconSVGHTML(name, size = 20) {
+    const d = iconPaths[name] ?? "";
+    return `<svg class="af-ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+/** Header tools cluster: [bell] theme toggle, EN | عربي pill, [logout].
+ *  Wiring is the consumer's: #afBell/#afBellPanel/#afBellDot, #afTheme,
+ *  #afLogout, and [data-af-lang] buttons inside the pill. */
+export function headerToolsHTML(p = {}) {
+    const locale = p.locale ?? "ar";
+    const ar = locale === "ar";
+    const bell = p.bell ?? p.app ?? false;
+    const logout = p.logout ?? p.app ?? false;
+    return `<div class="af-top-actions">` +
+        (bell ? `<span class="hdr-bell bell-wrap"><button class="hdr-icon-btn" id="afBell" aria-label="${escapeHtml(p.notificationsLabel ?? (ar ? "الإشعارات" : "Notifications"))}">${iconSVGHTML("bell")}<span class="hdr-badge" id="afBellDot" hidden></span></button><div class="bell-panel" id="afBellPanel" hidden></div></span>` : "") +
+        `<button class="hdr-icon-btn theme-btn" id="afTheme" aria-label="${escapeHtml(p.themeLabel ?? "Theme")}"><span class="th-moon">${iconSVGHTML("moon")}</span><span class="th-sun">${iconSVGHTML("sun")}</span></button>` +
+        langPillHTML({ lang: locale }) +
+        (logout ? `<button class="hdr-icon-btn hdr-logout" id="afLogout" aria-label="${escapeHtml(p.logoutLabel ?? (ar ? "خروج" : "Logout"))}" title="${escapeHtml(p.logoutLabel ?? (ar ? "خروج" : "Logout"))}">${iconSVGHTML("logout")}</button>` : "") +
+        `</div>`;
+}
+/** Grouped sidebar nav inner markup for <nav class="af-sidebar">.
+ *  `current` is the href of the active page (aria-current="page"). */
+export function sidebarNavHTML(p) {
+    return p.groups.filter((g) => g.links.length).map((g) => (g.label ? `<div class="nav-group">${escapeHtml(g.label)}</div>` : "") +
+        g.links.map((l) => `<a href="${escapeHtml(l.href)}"${p.current === l.href ? ` aria-current="page"` : ""}>${l.icon ? iconSVGHTML(l.icon) : ""}<span>${escapeHtml(l.label)}</span></a>`).join("")).join("");
 }
 function mountHTML(el, html) { el.innerHTML = html; }
 /** Wire a rendered password toggle inside `root`. */

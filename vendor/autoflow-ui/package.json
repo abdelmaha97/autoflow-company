@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/ui",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "description": "AutoFlow props-driven React UI components (.af-* CSS on design tokens). No business logic.",
   "type": "module",
@@ -19,6 +19,16 @@
       "types": "./dist/vanilla.d.ts",
       "import": "./dist/vanilla.js",
       "default": "./dist/vanilla.js"
+    },
+    "./brand-icon-data": {
+      "types": "./dist/brand-icon-data.d.ts",
+      "import": "./dist/brand-icon-data.js",
+      "default": "./dist/brand-icon-data.js"
+    },
+    "./brand-logo-data": {
+      "types": "./dist/brand-logo-data.d.ts",
+      "import": "./dist/brand-logo-data.js",
+      "default": "./dist/brand-logo-data.js"
     }
   },
   "files": [
@@ -34,10 +44,10 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@autoflow/design-tokens": "0.2.3",
-    "@autoflow/icons": "0.2.3",
-    "@autoflow/utils": "0.2.3",
-    "@autoflow/config": "0.2.3"
+    "@autoflow/design-tokens": "0.2.4",
+    "@autoflow/icons": "0.2.4",
+    "@autoflow/utils": "0.2.4",
+    "@autoflow/config": "0.2.4"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

@@ -1,3 +1,4 @@
+import { type Lang } from "@autoflow/config";
 export type VanillaTone = "ok" | "warn" | "bad" | "info" | "muted" | "brand";
 export declare function escapeHtml(value: unknown): string;
 /** Page-number window: first, last, current ±1, null = ellipsis gap.
@@ -67,6 +68,8 @@ export declare function passwordInputHTML(p: {
     hideLabel?: string;
     required?: boolean;
     autoComplete?: string;
+    placeholder?: string;
+    locale?: Lang;
 }): string;
 export declare function tabsHTML(p: {
     label: string;
@@ -100,6 +103,66 @@ export declare function drawerHTML(p: {
     bodyHtml: string;
     closeLabel?: string;
     side?: "start" | "end";
+}): string;
+export declare function langPillHTML(p: {
+    lang: Lang;
+    label?: string;
+}): string;
+export declare function brandLogoHTML(p: {
+    lightSrc: string;
+    darkSrc: string;
+    alt?: string;
+    height?: number;
+    variant?: "full" | "mark";
+    className?: string;
+}): string;
+export declare function loginFormHTML(p: {
+    locale?: Lang;
+    forgot?: boolean;
+    emailId?: string;
+    passwordId?: string;
+}): string;
+export declare function siteFooterHTML(p: {
+    locale?: Lang;
+    brandName: string;
+    variant?: "site" | "dash";
+    devUrl?: string;
+}): string;
+export declare function loginBackHTML(p: {
+    locale?: Lang;
+    href: string;
+}): string;
+/** Inline stroke icon by central @autoflow/icons name (same svg shell as
+ *  the React Icon component). Unknown names render an empty path. */
+export declare function iconSVGHTML(name: string, size?: number): string;
+export interface HeaderToolsOptions {
+    locale?: Lang;
+    /** App (signed-in) pages get the notifications bell + logout button. */
+    app?: boolean;
+    bell?: boolean;
+    logout?: boolean;
+    notificationsLabel?: string;
+    logoutLabel?: string;
+    themeLabel?: string;
+}
+/** Header tools cluster: [bell] theme toggle, EN | عربي pill, [logout].
+ *  Wiring is the consumer's: #afBell/#afBellPanel/#afBellDot, #afTheme,
+ *  #afLogout, and [data-af-lang] buttons inside the pill. */
+export declare function headerToolsHTML(p?: HeaderToolsOptions): string;
+export interface SidebarNavLink {
+    href: string;
+    label: string;
+    icon?: string;
+}
+export interface SidebarNavGroup {
+    label?: string;
+    links: SidebarNavLink[];
+}
+/** Grouped sidebar nav inner markup for <nav class="af-sidebar">.
+ *  `current` is the href of the active page (aria-current="page"). */
+export declare function sidebarNavHTML(p: {
+    groups: SidebarNavGroup[];
+    current?: string;
 }): string;
 export interface MountHandle {
     destroy: () => void;

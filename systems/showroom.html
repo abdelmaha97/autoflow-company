@@ -15,23 +15,12 @@
     <meta property="og:locale" content="ar_OM" />
     <meta property="og:locale:alternate" content="en_US" />
     <title data-ar="AutoFlow Showroom | معارض السيارات العامة — AutoFlow" data-en="AutoFlow Showroom | Car showrooms — AutoFlow">AutoFlow Showroom | معارض السيارات العامة — AutoFlow</title>
-    <script>
-      /* Apply saved theme/language before first paint (shared with homepage);
-         default Arabic + light, never OS. */
-      try {
-        var t = localStorage.getItem("autoflow-theme");
-        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
-        if (localStorage.getItem("autoflow-lang") === "en") {
-          document.documentElement.setAttribute("lang", "en");
-          document.documentElement.setAttribute("dir", "ltr");
-        }
-      } catch (e) {}
+    <script>/* @autoflow/config LOCALE_BOOT_SCRIPT (exact): default Arabic + light, never OS */
+      (function(){try{var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem("af-theme")||localStorage.getItem("autoflow-theme")||localStorage.getItem("theme");l=localStorage.getItem("af-lang")||localStorage.getItem("autoflow-lang")||localStorage.getItem("lang")}catch(e){}if(t!=="dark"&&t!=="light")t="light";if(l!=="en"&&l!=="ar")l="ar";d.setAttribute("data-theme",t);d.style.colorScheme=t;d.setAttribute("lang",l);d.setAttribute("dir",l==="ar"?"rtl":"ltr")}catch(e){}})();
     </script>
     <link rel="icon" type="image/webp" href="/assets/shared/logo-mark-on-light.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.2.3 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <link rel="stylesheet" href="/assets/shared/fonts.css" />
+    <!-- Central @autoflow/* 0.2.4 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <link rel="stylesheet" href="/assets/landing.css" />
@@ -118,7 +107,7 @@
             <h2 data-ar="سجّل اهتمامك بالنظام" data-en="Register your interest">سجّل اهتمامك بالنظام</h2>
             <p class="desc" data-ar="نموذج قصير. لا يُرسل أي شيء تلقائيًا ولا يُحفظ في الموقع: عند الضغط على الإرسال سيفتح واتساب (أو بريدك) برسالة جاهزة، وأنت من يرسلها بنفسك." data-en="A short form. Nothing is sent automatically and nothing is stored on this site: pressing send opens WhatsApp (or your email) with a ready message, and you send it yourself.">نموذج قصير. لا يُرسل أي شيء تلقائيًا ولا يُحفظ في الموقع: عند الضغط على الإرسال سيفتح واتساب (أو بريدك) برسالة جاهزة، وأنت من يرسلها بنفسك.</p>
             <form id="leadForm" novalidate>
-              <div class="form-grid">
+              <div class="form-grid cols-2">
                 <div class="af-field">
                   <label class="af-label" for="leadName" data-ar="الاسم" data-en="Name">الاسم</label>
                   <input class="af-input" id="leadName" name="name" type="text" autocomplete="name" required
@@ -201,7 +190,7 @@
         </div>
         <p data-ar="أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify." data-en="AutoFlow Digital Solutions — Omani sector systems, Arabic first. Automate. Connect. Simplify.">أوتوفلو للحلول الرقمية — أنظمة قطاعية عُمانية بالعربية أولاً. Automate. Connect. Simplify.</p>
       </div>
-      <div class="af-foot-bottom"><span>AutoFlow Digital Solutions | <span data-year>2027</span> · <span data-ar="تم التطوير بواسطة" data-en="Developed by">تم التطوير بواسطة</span> <a href="/">AutoFlow</a></span></div>
+      <div class="af-foot-bottom"><span>AutoFlow Digital Solutions | <span data-year>2026</span> · <span data-ar="تم التطوير بواسطة" data-en="Developed by">تم التطوير بواسطة</span> <a href="/">AutoFlow</a></span></div>
     </footer>
 
     <script src="/assets/measurement.js" defer></script>

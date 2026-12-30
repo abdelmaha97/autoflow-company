@@ -1,50 +1,52 @@
 {
-  "version": "0.2.3",
+  "version": "0.2.4",
   "packages": {
     "design-tokens": {
-      "README.md": "84468395313940502c315bf0c201da3ab602e93be599c051040e8e4e2418290f",
-      "dist/index.cjs": "94b498dbd1944aaabcfadcc0eb1d5adf2ae54c16e1470a7de629264e449126dd",
-      "dist/index.d.ts": "d7cdc5da9fba5764f685be3dd50c265b74c870a687f434a321bf881b1b62bf09",
-      "dist/index.js": "5d595c23d68f56765c37447009fcf431296ff52d463aec55ee8038b82f45ab7c",
-      "package.json": "6e0993dcefd84790076936ed1aa36370c7f2be75dc94c70fd5b6e40bc10ec03f",
-      "tokens.css": "1ec7d4959512f8a070e2ce6aaf46dfd72cf9c69cda42561b38c10b8644b2ac75"
+      "README.md": "53e241f4ec3d27d34b7e8be349d43dc5bc1515cf5ca0fc761ec25bab1d3bf12d",
+      "dist/index.cjs": "e99717d796f20eccc963d2ac27ace33ac71964e22064d1953fcf1dc04652e9f3",
+      "dist/index.d.ts": "613d6ab1d331848657c98223564f8d84300a7129464cd23d2a83ef98ca09a19f",
+      "dist/index.js": "221e328bb6ad028d657ac156fe3a85d331e35c585e111d5ef633af3c3f6b838a",
+      "package.json": "351f5fc561ccca27ae002956ae0c2a09c5985b5210fdb99990c562f206a3ff64",
+      "tokens.css": "3be04babf93009a84ef7afe475472593acbe66f65806aab6611de8d2ed972fee"
     },
     "icons": {
-      "README.md": "b387bbf4349d84ecaafb8fabffeefaeb7661d51a845b87ab6a5499cb3b33a495",
-      "dist/index.d.ts": "ad10a1edabf307d607205e86d189006f2217265ee0bb6fc813a5eff7a04e742c",
-      "dist/index.js": "4c02281a699e14580b82cc261b6f3927061078279f58cb66db01e130f5cfc8da",
-      "dist/paths.d.ts": "75adda1d56e03e196ddd911aec6ad7ab2cab4668e46159ce8ef560b354fb471e",
-      "dist/paths.js": "0f7f7711e96cc533d853b772ef4e1c6405c312e5e4bf47f419f3ee2a592192a9",
-      "package.json": "deb05421d9365b0d430c83ab92139c64fa5e34884b970d3de51e214ee02d666d"
+      "README.md": "a19f32d1600560d65759fb4377a49371250c04663cbb0adfc9c2d3fbde9e17b6",
+      "dist/index.d.ts": "5b362994437475e873a41cb43182add8727a11334d1f95451b2d69673c615e25",
+      "dist/index.js": "dea45d6548cdc43bfa4ee1e18e21efef7a8cad4d69822f3fc102c661d8c3c347",
+      "dist/paths.d.ts": "163c0b625e2553877a6f4573f40197e3c07fa47268dda02341601abebdc62f0b",
+      "dist/paths.js": "0355a8493ad9dd9f121687049ce0d6b5162ac4452d06dbc447564fadc711cadb",
+      "package.json": "9a2a29b643b96029bb8d493304bacf50d1f21e3af7430bebbd3e9cfba3d101e1"
     },
     "ui": {
-      "README.md": "ca62bae0e8fd04d188f3661f9dbb5312a57806decfe32e0b1f90e0f9fef5fb7f",
+      "README.md": "6c887b935c0b9eed2120f2eeb7f18b650f200b726a5eab3c3c33be4372b1ee4d",
       "assets/logo-full-lg-on-dark.webp": "ea3c1647cb402db8a6a53a0207bbaeffdffb2273655e58c24dc235faf4f35660",
       "assets/logo-full-lg-on-light.webp": "af72bdee16bc33303e3c5c7f09b3712c3fe63c752b383ee1f48469f63c693ba9",
       "assets/logo-full-on-dark.webp": "aed227fb7b0f2fa8c11e32f693dc08f3f3ddbf3a6b92c6fa33952ab69caa2596",
       "assets/logo-full-on-light.webp": "aa0c1913c57b8ce0e96f995c090d3492bf41cd61fcbecb2398f170575e472738",
       "assets/logo-mark-on-dark.webp": "d1c4bdea28708a0c91949ceda2947b9c8f018b4fffb15ea1ec74a116207ca937",
       "assets/logo-mark-on-light.webp": "ade54b1c94f709ebf1ed8a73022beb74ed9da36d5e41c497a447229baab6184f",
+      "dist/brand-icon-data.d.ts": "f6776d43feb158719892a3d3077d542e775b7b7273b83b9ed763164b4a8e58d2",
+      "dist/brand-icon-data.js": "e66ce89b34a1f20fe11b9f03d80dbc1eb7a7dc696a10a316d82432f81eb3e238",
       "dist/brand-logo-data.d.ts": "89f2185aac4276175806245cd99db915473712aae2a0a90bddc0307b336305a1",
       "dist/brand-logo-data.js": "f9d369557b38acc98104527623318922b332f92016ecaa47aefdd8bf3bdd211b",
-      "dist/index.d.ts": "1886cb17a97ca1360c4166238577683b6766c4a989bacfd9f300e8c045d5b054",
-      "dist/index.js": "e1d639e782df6c8d99a555f1ea8e1c072ead3d6e01d2ce84b06da70e9129b864",
-      "dist/vanilla.d.ts": "6ca902fd0062cfe107e39e6269fe2d27a51abd6f136e71f2db4a3f2ecf576cf9",
-      "dist/vanilla.js": "4867f8784c32f9002393a1fab20bc311788821182a428b0202a968aacd54a3e8",
-      "package.json": "33d659223666aa6bd8ae1ce409c1414aae5b5f7ab1e654c9aa98fc71e6354192",
-      "ui.css": "5def153b1e3e182e8967b7e984859e308dcbe6563a70ae82fec1376a7bb61f09"
+      "dist/index.d.ts": "d5689db4e615bc4ca98603aa4cd2f67748ee06145f4cb60cc7c2e77e339dc75c",
+      "dist/index.js": "1b91ff879bf6804885fbf8bce72657b73b8df584be3dc78ad12e4ea784dbd5fb",
+      "dist/vanilla.d.ts": "c96e54f9b7dfe69c2faca915e62bb0bee8c9f445905fb018b0bf407afcfdeb41",
+      "dist/vanilla.js": "bf4ecc8c2c9462c8d6929c686b00f78c5b29e9ede3b51bb8044cada294a53264",
+      "package.json": "c4149ef6af0ad24ce194c51eea636eaeb9486b542cbced378fc3f3ca50b8bdf1",
+      "ui.css": "872acb240d612933093aceba8f34e9f803bfec70116bc32f38a51f975b20fce5"
     },
     "utils": {
       "README.md": "ac737f3017289d76f7bfd7a84f375d4d917dfd1480de3b3ff92c9e586c66bdc6",
       "dist/index.d.ts": "9cd35df9f888688df6ad4a73831a15d11ca0a5403252b3f860b85b49f27facdc",
       "dist/index.js": "b2b7b3459226509022f713363df45e8255b41b0bee855737b1bb1b972b50941a",
-      "package.json": "c7bac73df8d18dbad851d2f4047c10a8fcb88f1ef5b63b8ed04fe52ec1e95c66"
+      "package.json": "80e1e94af7ec939ddf14b8d4c21f8190d9c9b37c86713e7f47bc94f2e7fbc6ae"
     },
     "config": {
       "README.md": "bd4b8a1904806fec1b1854034720ffe5ed529ae8e117d28493fb94f5b6ea7bec",
-      "dist/index.d.ts": "e41845f22c476fff6d979f5dad2a7f1d3580dd5c437db0e04ee9e1abba1fea7c",
-      "dist/index.js": "cbf1cd6461bce69f0e65d7aa5612fb22aaae67ad60dbaf18907afaa26aa2b7b9",
-      "package.json": "9306808ee353df32fcf5eef8f1f6f859ed249a33d41b8fda81d023fed8374948"
+      "dist/index.d.ts": "1cb9ea512220b33b328fde5b75c510fd44214c12924e24166fe5104e05022f01",
+      "dist/index.js": "807ea1981b6ef36fa01c49ae44b2a52fd70d28c7dd8f4654e7aafe5cf7e6524b",
+      "package.json": "b817a01b1ed913bb5cdba188c7fbf2352c68f17f286f6a0d7f99ab2f88c09298"
     }
   }
 }

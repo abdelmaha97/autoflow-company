@@ -45,7 +45,7 @@ section{padding-block:3rem}
 .lead{background:var(--af-card); border:1px solid var(--af-line); border-radius:var(--af-radius-lg); box-shadow:var(--af-shadow); padding:clamp(1.3rem,4vw,2.4rem)}
 .lead h2{margin:0 0 .4rem; font-size:clamp(1.4rem,3.2vw,2rem)}
 .lead .desc{color:var(--af-muted); margin:0 0 1.5rem; max-width:66ch}
-.form-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:1rem}
+/* .form-grid is central @autoflow/ui ui.css (cols-2 in markup). */
 .consent{display:flex; gap:.65rem; align-items:flex-start; margin-top:1.2rem; font-size:.95rem}
 .consent input{inline-size:22px; block-size:22px; margin-top:.25rem; flex:none; accent-color:var(--af-brand)}
 .form-actions{display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.4rem}
