@@ -8,7 +8,7 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 import { useEffect, useId } from "react";
 import { Icon, iconPaths } from "@autoflow/icons";
 import { cx } from "@autoflow/utils";
-import { LOGO_FULL_LG, LOGO_FULL_SM, LOGO_MARK, LOGO_RATIO } from "./brand-logo-data.js";
+import { LOGO_FULL_LG, LOGO_FULL_SM, LOGO_LIGHT_DATA, LOGO_MARK, LOGO_RATIO } from "./brand-logo-data.js";
 export function Button({ variant = "primary", size = "md", href, icon, loading, className, children, disabled, ...rest }) {
     const cls = cx("af-btn", `af-btn-${variant}`, size === "sm" && "af-btn-sm", className);
     const body = (_jsxs(_Fragment, { children: [loading ? _jsx("span", { className: "af-spinner", "aria-hidden": "true" }) : icon ? _jsx(Icon, { name: icon, size: 18 }) : null, children] }));
@@ -192,8 +192,8 @@ export function LoginCard({ title, titleSrOnly, subtitle, logo, lang, actions, e
 }
 /* ---------- Brand logo / language pill / theme button (USA literal) ---------- */
 /** AutoFlow platform logo (wordmark incl. «للحلول الرقمية» / square mark).
- *  Dark artwork embedded (brand-logo-data.ts, USA literal); light artwork is
- *  served by each app at /brand/logo-*-light.webp (USA route). Both imgs are
+ *  Dark + light artwork embedded centrally (brand-logo-data.ts, USA literal);
+ *  no per-app /brand route needed. Both imgs are
  *  rendered; ui.css html[data-theme] rules show one. surface="navy" always
  *  renders the white artwork. This is the ONLY BrandLogo — systems import it
  *  from @autoflow/ui, no local copies. */
@@ -206,7 +206,7 @@ export function BrandLogo({ variant = "full", height = 40, large = false, alt = 
     if (surface === "navy") {
         return _jsx("img", { src: src, alt: alt, width: width, height: height, className: cls, loading: loading, decoding: "async", "data-af-logo": variant });
     }
-    const lightSrc = isMark ? "/brand/logo-mark-light.webp" : large ? "/brand/logo-full-lg-light.webp" : "/brand/logo-full-sm-light.webp";
+    const lightSrc = isMark ? LOGO_LIGHT_DATA.mark : large ? LOGO_LIGHT_DATA.fullLg : LOGO_LIGHT_DATA.fullSm;
     return (_jsxs(_Fragment, { children: [_jsx("img", { src: src, alt: alt, width: width, height: height, className: `${cls} af-v-dk`, loading: loading, decoding: "async", "data-af-logo": variant, "data-af-theme": "dark" }), _jsx("img", { src: lightSrc, alt: alt, width: width, height: height, className: `${cls} af-v-lt`, loading: loading, decoding: "async", "data-af-logo": variant, "data-af-theme": "light" })] }));
 }
 /** USA LangToggle markup literally: globe + EN | عربي segmented pill.

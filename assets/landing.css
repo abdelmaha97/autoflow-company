@@ -1,6 +1,6 @@
 /* AutoFlow system landing pages — company content only.
    Header/hero/footer/buttons/form fields and every unified property come
-   from central @autoflow/* 0.2.0 (assets/shared/tokens.css + ui.css, synced
+   from central @autoflow/* 0.2.1 (assets/shared/tokens.css + ui.css, synced
    from vendor/): .af-site-top, .af-hero, .af-site-foot, .af-lp-btn,
    .af-field/.af-label/.af-input. No local copies, aliases or overrides. */
 *{box-sizing:border-box}

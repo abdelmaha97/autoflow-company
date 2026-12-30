@@ -1,6 +1,6 @@
 export type Theme = "light" | "dark";
 export type ThemePreference = Theme | "system";
-/** Theme state synced to <html data-theme> + localStorage ("system" = follow OS). */
+/** Theme state synced to <html data-theme> + localStorage. Default light; OS never decides. */
 export declare function useTheme(initial?: ThemePreference): {
     theme: Theme;
     preference: ThemePreference;

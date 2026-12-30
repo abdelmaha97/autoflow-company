@@ -288,8 +288,8 @@ export declare function LoginCard({ title, titleSrOnly, subtitle, logo, lang, ac
     backLabel?: ReactNode;
 }): import("react").JSX.Element;
 /** AutoFlow platform logo (wordmark incl. «للحلول الرقمية» / square mark).
- *  Dark artwork embedded (brand-logo-data.ts, USA literal); light artwork is
- *  served by each app at /brand/logo-*-light.webp (USA route). Both imgs are
+ *  Dark + light artwork embedded centrally (brand-logo-data.ts, USA literal);
+ *  no per-app /brand route needed. Both imgs are
  *  rendered; ui.css html[data-theme] rules show one. surface="navy" always
  *  renders the white artwork. This is the ONLY BrandLogo — systems import it
  *  from @autoflow/ui, no local copies. */

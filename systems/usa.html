@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -16,8 +16,11 @@
     <meta property="og:locale:alternate" content="en_US" />
     <title data-ar="AutoFlow USA | معارض استيراد السيارات الأمريكية — AutoFlow" data-en="AutoFlow USA | US-import car showrooms — AutoFlow">AutoFlow USA | معارض استيراد السيارات الأمريكية — AutoFlow</title>
     <script>
-      /* Apply saved language before first paint (shared with homepage) */
+      /* Apply saved theme/language before first paint (shared with homepage);
+         default Arabic + light, never OS. */
       try {
+        var t = localStorage.getItem("autoflow-theme");
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
         if (localStorage.getItem("autoflow-lang") === "en") {
           document.documentElement.setAttribute("lang", "en");
           document.documentElement.setAttribute("dir", "ltr");
@@ -27,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.2.0 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
+    <!-- Central @autoflow/* 0.2.1 CSS (scripts/sync-shared.mjs; do not hand-edit) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <link rel="stylesheet" href="/assets/landing.css" />

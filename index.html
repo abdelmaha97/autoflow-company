@@ -56,9 +56,7 @@
       (function () {
         try {
           var t = localStorage.getItem("autoflow-theme");
-          if (t !== "dark" && t !== "light") {
-            t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          }
+          if (t !== "dark" && t !== "light") t = "light"; /* default light, never OS */
           document.documentElement.setAttribute("data-theme", t);
           var l = localStorage.getItem("autoflow-lang");
           if (l === "en") {
@@ -71,12 +69,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <!-- Central @autoflow/* 0.2.0 CSS (scripts/sync-shared.mjs from vendor/autoflow-*/ folders; do not hand-edit) -->
+    <!-- Central @autoflow/* 0.2.1 CSS (scripts/sync-shared.mjs from vendor/autoflow-*/ folders; do not hand-edit) -->
     <link rel="stylesheet" href="/assets/shared/tokens.css" />
     <link rel="stylesheet" href="/assets/shared/ui.css" />
     <style>
       /* Company content only — every unified property (tokens, header, hero,
-         footer, buttons, form fields) lives in central @autoflow/* 0.2.0
+         footer, buttons, form fields) lives in central @autoflow/* 0.2.1
          (assets/shared/tokens.css + ui.css, synced from vendor/). No local
          copies, aliases, adaptation layers or overrides on central classes. */
       *{box-sizing:border-box}
@@ -1233,7 +1231,7 @@
         };
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* ---------- Theme (saved choice wins, else system) ---------- */
+        /* ---------- Theme (saved choice wins, else light; never OS) ---------- */
         var themeBtn = document.getElementById("themeBtn");
         function applyTheme(t, save) {
           root.setAttribute("data-theme", t);
@@ -1245,11 +1243,6 @@
         themeBtn.addEventListener("click", function () {
           applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
         });
-        if (window.matchMedia) {
-          var mq = window.matchMedia("(prefers-color-scheme: dark)");
-          var onSystem = function (e) { if (!store.get("autoflow-theme")) applyTheme(e.matches ? "dark" : "light", false); };
-          if (mq.addEventListener) mq.addEventListener("change", onSystem);
-        }
 
         /* ---------- Products dropdown ---------- */
         var drop = document.getElementById("productsDrop");

@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "AutoFlow props-driven React UI components (.af-* CSS on design tokens). No business logic.",
   "type": "module",
@@ -27,9 +27,9 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@autoflow/design-tokens": "0.2.0",
-    "@autoflow/icons": "0.2.0",
-    "@autoflow/utils": "0.2.0"
+    "@autoflow/design-tokens": "0.2.1",
+    "@autoflow/icons": "0.2.1",
+    "@autoflow/utils": "0.2.1"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

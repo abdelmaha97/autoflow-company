@@ -19,6 +19,12 @@ export interface LocaleInfo {
 }
 export declare const locales: LocaleInfo[];
 export declare const defaultLang: Lang;
+export type Theme = "light" | "dark";
+/** Every AutoFlow system starts Arabic + light. Dark/English only by explicit user choice. */
+export declare const defaultTheme: Theme;
+export declare const THEME_KEY = "af-theme";
+/** Inline before first paint: stored explicit choice, else light (never OS). */
+export declare const THEME_BOOT_SCRIPT = "(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem(\"af-theme\")}catch(e){}if(t!==\"dark\"&&t!==\"light\")t=\"light\";d.setAttribute(\"data-theme\",t);d.style.colorScheme=t}catch(e){}})();";
 export declare const dirOf: (lang: Lang) => "rtl" | "ltr";
 export declare const isLang: (v: unknown) => v is Lang;
 /** Breakpoints (px, min-width) matching USA globals.css media queries. */
@@ -51,8 +57,8 @@ export declare const phone: {
  */
 export declare const versionPinPolicy: {
     readonly strategy: "exact-pin-while-0x";
-    readonly currentVersion: "0.2.0";
-    readonly allowedRange: "0.2.0";
+    readonly currentVersion: "0.2.1";
+    readonly allowedRange: "0.2.1";
     readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
     readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
 };
@@ -70,6 +76,7 @@ export declare const config: {
     };
     readonly locales: LocaleInfo[];
     readonly defaultLang: "ar";
+    readonly defaultTheme: "light";
     readonly breakpoints: {
         readonly xs: 520;
         readonly sm: 600;
@@ -90,8 +97,8 @@ export declare const config: {
     };
     readonly versionPinPolicy: {
         readonly strategy: "exact-pin-while-0x";
-        readonly currentVersion: "0.2.0";
-        readonly allowedRange: "0.2.0";
+        readonly currentVersion: "0.2.1";
+        readonly allowedRange: "0.2.1";
         readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
         readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
     };

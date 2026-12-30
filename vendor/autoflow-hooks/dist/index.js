@@ -3,22 +3,15 @@
 // Client-side only where they touch document/localStorage; all guards are SSR-safe.
 import { useCallback, useEffect, useMemo, useState } from "react";
 const THEME_KEY = "af-theme";
-/** Theme state synced to <html data-theme> + localStorage ("system" = follow OS). */
-export function useTheme(initial = "system") {
+/** Theme state synced to <html data-theme> + localStorage. Default light; OS never decides. */
+export function useTheme(initial = "light") {
     const [preference, setPreference] = useState(() => {
         if (typeof window === "undefined")
             return initial;
         const saved = window.localStorage.getItem(THEME_KEY);
-        return saved === "light" || saved === "dark" || saved === "system" ? saved : initial;
+        return saved === "light" || saved === "dark" ? saved : initial === "system" ? "light" : initial;
     });
-    const [systemDark, setSystemDark] = useState(false);
-    useEffect(() => {
-        const mq = window.matchMedia("(prefers-color-scheme: dark)");
-        const sync = () => setSystemDark(mq.matches);
-        sync();
-        mq.addEventListener("change", sync);
-        return () => mq.removeEventListener("change", sync);
-    }, []);
+    const systemDark = false;
     const theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
     useEffect(() => {
         document.documentElement.dataset.theme = theme;

@@ -2,8 +2,7 @@
    Extracted from AutoFlow USA globals.css (navy #0a2a6b, brand #1d4ed8, IBM Plex).
    Canonical names are --af-*; legacy USA names (--navy, --brand, ...) are kept as
    aliases so existing system CSS keeps working during migration.
-   Theming: light by default; dark via html[data-theme="dark"] or html.dark (next-themes class), or the OS
-   preference when no data-theme attribute is set. Print always stays light.
+   Theming: light by default; dark via html[data-theme="dark"] or html.dark (next-themes class), never the OS preference. Print always stays light.
    Direction: components must use CSS logical properties (margin-inline-start,
    inset-inline-end, text-align:start, ...) so the same CSS serves RTL (ar)
    and LTR (en) — flip only <html lang dir>. Fonts are NOT bundled here:
@@ -71,23 +70,7 @@
     color-scheme: dark;
   }
 }
-/* OS preference applies only until the user/app sets data-theme explicitly. */
-@media screen and (prefers-color-scheme: dark) {
-  html:not([data-theme]):not(.light):not(.dark) {
-    --af-bg: #0b1220; --af-card: #121b2f; --af-ink: #e5ebf7; --af-muted: #9aa8c3; --af-line: #23324f;
-    --af-navy: #a9c3ff; --af-navy-2: #1a3a80;
-    --af-brand: #4a7ff5; --af-brand-2: #6b97ff; --af-brand-soft: #182a50; --af-brand-line: #2c4685;
-    --af-mint: #0f2621;
-    --af-warn: #f2c46d; --af-warn-bg: #2a2111; --af-warn-line: #5b461c;
-    --af-bad: #ff9393; --af-bad-bg: #2d1518; --af-bad-line: #6b2b31;
-    --af-ok: #82d9a7; --af-ok-bg: #0f2a1d; --af-ok-line: #2a5b3f;
-    --af-info: #b3c8ff; --af-info-bg: #15223f; --af-info-line: #2c4685;
-    --af-shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.28);
-    --af-input-bg: #0e1628; --af-th-bg: #0f1830; --af-empty-bg: #0f1830;
-    --af-navy-grad: linear-gradient(135deg, #0a1f52 0%, #12317a 60%, #1a3f96 100%);
-    color-scheme: dark;
-  }
-}
+/* Default is light: OS preference never switches a fresh visit to dark. */
 /* Direction helpers (RTL/LTR): numbers, phones, emails and codes stay LTR-isolated. */
 .af-ltr, [dir="rtl"] .af-num { direction: ltr; unicode-bidi: isolate; }
 .af-num { font-variant-numeric: tabular-nums; }
