@@ -145,15 +145,22 @@ for (const page of pages) {
       !html.includes("/assets/shared/logo-full-on-dark.webp"))
     fail(`${page}: central light/dark logo assets missing`);
   if (html.includes("af-brand-mark")) fail(`${page}: local text brand-mark logo remains`);
-  // 0.2.5: central logo pair (full >=400px / mark below) + menu button in
-  // actions (5+-link headers hide inline links below 1100px for it), and
-  // no hard-coded footer year (data-year is filled with the current year).
-  for (const cls of ["af-site-logo-full", "af-site-logo-mark"])
-    if (!html.includes(cls)) fail(`${page}: central ${cls} logo missing`);
-  if (!html.includes("/assets/shared/logo-mark-on-light.webp") ||
-      !html.includes("/assets/shared/logo-mark-on-dark.webp"))
-    fail(`${page}: central mark logo assets missing`);
-  if (!html.includes('class="af-menu-btn"')) fail(`${page}: .af-menu-btn not rendered in header actions`);
+  // ONE logo img only (Mohamed 2026-12-30: the light+dark+mark img set
+  // rendered repeated and pushed the menu off the edge). Central BrandLogo
+  // classes/artwork on a single img; JS swaps src (light/dark, full/mark
+  // <400px) from its data-logo-* attrs. No af-v-lt/af-v-dk pair imgs.
+  // Menu button is the LAST header child (inline-end edge in RTL and LTR),
+  // outside the actions cluster. No hard-coded footer year.
+  const logoAnchor = html.match(/<a class="af-site-logo"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? "";
+  if ((logoAnchor.match(/<img/g) ?? []).length !== 1)
+    fail(`${page}: header logo is not exactly one img`);
+  if (/af-v-(lt|dk)/.test(html)) fail(`${page}: paired light/dark logo imgs remain`);
+  for (const attr of ["data-logo-light", "data-logo-dark", "data-logo-mark-light", "data-logo-mark-dark"])
+    if (!logoAnchor.includes(attr)) fail(`${page}: single logo missing ${attr} artwork`);
+  const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+  if (!(header.indexOf('class="af-menu-btn"') > header.indexOf("af-site-top-actions") &&
+        header.lastIndexOf("</button>") === header.indexOf("</button>", header.indexOf('class="af-menu-btn"'))))
+    fail(`${page}: .af-menu-btn is not the last header element (inline-end edge)`);
   if (/<span data-year>\d{4}<\/span>/.test(html)) fail(`${page}: hard-coded footer year remains`);
 }
 ok("unified chrome: central logo assets, EN | عربي pill, theme button, dynamic year");
@@ -203,6 +210,48 @@ for (const f of ["assets/home.css", "assets/landing.css"]) {
     if (!m[3].includes(".")) fail(`${f}: unlayered global selector "${m[2]}" overrides central @layer components`);
 }
 ok("literal central chrome: plain-link header, central drawer, exact boot, layered globals");
+
+// 10. Visual-defect regressions (2026-12-30): central .af-ico carries no
+//     size — the icon contract is width/height attributes (as the landing
+//     generator's icon() emits). Hand-written homepage SVGs without them
+//     rendered at the 300x150 default (huge hero checks / CTA arrow, CTA
+//     text wrapping at 500px). Every inline SVG except the locally-sized
+//     .flow-art backdrop must carry explicit width+height. Directional
+//     .flip arrows (drawn left = RTL forward) must flip in LTR via the
+//     local content rule. The hamburger is central .af-menu-btn: hidden by
+//     default, shown only <=959px (or 960-1099px heavy headers) — never
+//     beside the full nav on desktop; local CSS must not select it
+//     (section 7) and the central rules must stay as synced. Landing
+//     WhatsApp CTA is the outline variant (ghost white-on-tint read as a
+//     plain link), and no tanween in hero h1 (clipped at central 1.15
+//     line-height). Footer year is filled by JS on every page.
+for (const page of pages) {
+  const html = read(page);
+  for (const m of html.matchAll(/<svg([^>]*)>/g)) {
+    if (m[1].includes("flow-art")) continue;
+    if (!/(?<!-)\bwidth="\d+"/.test(m[1]) || !/(?<!-)\bheight="\d+"/.test(m[1]))
+      fail(`${page}: inline SVG without width/height (renders huge): <svg${m[1].slice(0, 80)}...>`);
+  }
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
+  if (/[ً-ٍ]/.test(h1)) fail(`${page}: tanween in hero h1 (clipped)`);
+  const js = page === "index.html" ? read("assets/home.js") : read("assets/landing.js");
+  if (!js.includes("[data-year]") || !js.includes("getFullYear"))
+    fail(`${page}: footer year not filled by JS`);
+  if (!js.includes("syncLogos") || !html.includes("One-logo artwork before first paint"))
+    fail(`${page}: single-logo artwork sync missing`);
+}
+if (!read("index.html").includes('class="af-ico flip" width="18"'))
+  fail("hero CTA arrow is not a sized central .af-ico");
+if (!/html\[dir="ltr"\] \.flip\{transform:scaleX\(-1\)\}/.test(read("assets/home.css")))
+  fail("local .flip LTR rule missing (arrows point left in English)");
+const ui = read("vendor/autoflow-ui/ui.css");
+if (!/\.af-menu-btn\{display:none/.test(ui) ||
+    !/@media \(max-width:959px\)\{\.af-menu-btn\{display:inline-flex\}\}/.test(ui))
+  fail("central .af-menu-btn desktop-hidden rules changed — re-audit hamburger");
+for (const page of [...PUBLIC.map((s) => `systems/${s}.html`), "systems/rent.html"])
+  if (!read(page).includes('class="af-lp-btn af-lp-btn-outline" href="https://wa.me/'))
+    fail(`${page}: WhatsApp CTA is not the central outline button`);
+ok("visual regressions: sized icons, LTR flip, desktop-hidden hamburger, outline CTA, no h1 tanween, JS footer year");
 
 if (failures) { console.error(`check-site: ${failures} failure(s)`); process.exit(1); }
 console.log("check-site: all checks passed");

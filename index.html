@@ -68,10 +68,7 @@
     <header id="siteHeader" class="af-site-top">
       <div class="af-lp-wrap af-site-top-in">
         <a class="af-site-logo" href="#top" aria-label="AutoFlow Digital Solutions">
-          <img class="af-logo af-logo-full af-site-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" alt="AutoFlow Digital Solutions — أوتوفلو للحلول الرقمية" width="464" height="140" />
-          <img class="af-logo af-logo-full af-site-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" alt="AutoFlow Digital Solutions — أوتوفلو للحلول الرقمية" width="464" height="140" />
-          <img class="af-logo af-logo-mark af-site-logo-mark af-v-lt" src="/assets/shared/logo-mark-on-light.webp" alt="" width="140" height="140" />
-          <img class="af-logo af-logo-mark af-site-logo-mark af-v-dk" src="/assets/shared/logo-mark-on-dark.webp" alt="" width="140" height="140" />
+          <img class="af-logo af-logo-full af-site-logo-full" src="/assets/shared/logo-full-on-light.webp" alt="AutoFlow Digital Solutions — أوتوفلو للحلول الرقمية" width="133" height="40" data-logo-light="/assets/shared/logo-full-on-light.webp" data-logo-dark="/assets/shared/logo-full-on-dark.webp" data-logo-mark-light="/assets/shared/logo-mark-on-light.webp" data-logo-mark-dark="/assets/shared/logo-mark-on-dark.webp" />
         </a>
         <nav class="af-site-links" aria-label="Main">
           <a href="#about" data-i18n="navAbout" data-nav="about">من نحن</a>
@@ -87,22 +84,20 @@
             <span class="th-moon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
             <span class="th-sun"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
           </button>
-          <button class="af-menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+        </div>
+        <button class="af-menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
             <svg class="af-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
             <span data-i18n="menuLabel">القائمة</span>
           </button>
-        </div>
       </div>
     </header>
+    <script>/* One-logo artwork before first paint (theme set by boot script). */(function(){var i=document.querySelector('.af-site-logo img[data-logo-light]');if(!i)return;var d=document.documentElement.getAttribute('data-theme')==='dark',m=window.innerWidth<400;i.src=m?(d?i.getAttribute('data-logo-mark-dark'):i.getAttribute('data-logo-mark-light')):(d?i.getAttribute('data-logo-dark'):i.getAttribute('data-logo-light'));if(m){i.className='af-logo af-logo-mark af-site-logo-mark';i.width=40;i.height=40}})();</script>
 
     <!-- Central @autoflow/ui drawer shell; only nav content is local. -->
     <div class="af-drawer-backdrop" id="drawer" hidden>
     <aside class="af-drawer af-drawer-end" role="dialog" aria-modal="true" aria-label="القائمة">
       <div class="af-modal-head">
-        <span>
-          <img class="af-logo af-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" alt="AutoFlow Digital Solutions" width="133" height="40" />
-          <img class="af-logo af-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" alt="AutoFlow Digital Solutions" width="133" height="40" />
-        </span>
+        <span><img class="af-logo af-logo-full" src="/assets/shared/logo-full-on-light.webp" alt="AutoFlow Digital Solutions" width="133" height="40" data-logo-light="/assets/shared/logo-full-on-light.webp" data-logo-dark="/assets/shared/logo-full-on-dark.webp" /></span>
         <button class="af-icon-btn" id="drawerClose" type="button" aria-label="إغلاق القائمة">
           <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -119,17 +114,17 @@
         <a href="#contact" data-nav="contact"><span class="nav-n">08</span><span data-i18n="navContact">تواصل معنا</span></a>
         <div class="drawer-products">
           <h4 data-i18n="drawerProducts">عائلة منتجات AutoFlow</h4>
-          <a href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener"><span>AutoFlow USA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener"><span>AutoFlow Showroom</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener"><span>AutoFlow Edu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener"><span>AutoFlow Car Service</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener"><span>AutoFlow Legal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener"><span>AutoFlow Cont</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener"><span>AutoFlow USA</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener"><span>AutoFlow Showroom</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener"><span>AutoFlow Edu</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener"><span>AutoFlow Car Service</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener"><span>AutoFlow Legal</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener"><span>AutoFlow Cont</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </nav>
       <div class="drawer-foot">
         <a class="af-lp-btn af-lp-btn-primary" href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span data-i18n="ctaWhatsApp">تحدث معنا واتساب</span>
         </a>
         <span class="phone">+968 9723 8047</span>
@@ -168,20 +163,20 @@
             <div class="af-hero-cta">
               <a class="btn-ink" href="#products">
                 <span data-i18n="ctaExplore">استكشف منتجاتنا</span>
-                <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+                <svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
               </a>
               <a class="btn-soft" href="#contact" data-i18n="ctaStart">ابدأ مشروعك</a>
             </div>
             <ul class="af-hero-points">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp1">ستة أنظمة متخصصة جاهزة</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp2">عربي وإنجليزي بالكامل</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp3">من الفكرة إلى الإطلاق والدعم</span></li>
+              <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp1">ستة أنظمة متخصصة جاهزة</span></li>
+              <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp2">عربي وإنجليزي بالكامل</span></li>
+              <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hp3">من الفكرة إلى الإطلاق والدعم</span></li>
             </ul>
           </div>
 
           <div class="console-wrap">
             <div class="console-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+              <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
               <span data-i18n="mockBadge">أتمتة ذكية 24/7</span>
             </div>
             <div class="console" id="heroConsole">
@@ -218,7 +213,7 @@
               </div>
             </div>
             <div class="console-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span><span data-i18n="chipTitle">WhatsApp Business</span><small data-i18n="chipDesc">تواصل ومتابعة منظمة دون رسالة ضائعة</small></span>
             </div>
           </div>
@@ -256,9 +251,9 @@
             <h2 data-i18n="aboutTitle">شركة برمجيات تبني أنظمة تعيش مع عملك وتكبر معه</h2>
             <p data-i18n="aboutDesc">AutoFlow Digital Solutions — أوتوفلو للحلول الرقمية، شركة من سلطنة عُمان تجمع بين تطوير البرمجيات والتصميم والأتمتة تحت سقف واحد. لا نبيعك قالبًا جاهزًا، بل نفهم طريقة عملك ونبني حولها نظامًا يختصر وقت فريقك ويقرّبك من عميلك.</p>
             <ul class="about-points">
-              <li><span class="pt-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="ap1t">منتجات جاهزة أو حلول مخصصة</b><span data-i18n="ap1d">ابدأ بأحد أنظمة العائلة الستة، أو نبني لك نظامك الخاص بنفس النواة.</span></div></li>
-              <li><span class="pt-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="ap2t">تصميم وهوية بقدر قوة البرمجة</b><span data-i18n="ap2d">واجهات جميلة وسهلة بالعربية والإنجليزية، وهوية بصرية متكاملة لعلامتك.</span></div></li>
-              <li><span class="pt-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="ap3t">شريك بعد الإطلاق، لا قبله فقط</b><span data-i18n="ap3d">تدريب لفريقك ومتابعة وتطوير مستمر كلما نما عملك واحتجت المزيد.</span></div></li>
+              <li><span class="pt-check"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="ap1t">منتجات جاهزة أو حلول مخصصة</b><span data-i18n="ap1d">ابدأ بأحد أنظمة العائلة الستة، أو نبني لك نظامك الخاص بنفس النواة.</span></div></li>
+              <li><span class="pt-check"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="ap2t">تصميم وهوية بقدر قوة البرمجة</b><span data-i18n="ap2d">واجهات جميلة وسهلة بالعربية والإنجليزية، وهوية بصرية متكاملة لعلامتك.</span></div></li>
+              <li><span class="pt-check"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b data-i18n="ap3t">شريك بعد الإطلاق، لا قبله فقط</b><span data-i18n="ap3d">تدريب لفريقك ومتابعة وتطوير مستمر كلما نما عملك واحتجت المزيد.</span></div></li>
             </ul>
           </div>
         </div>
@@ -298,64 +293,64 @@
           </div>
           <div class="services">
             <article class="service reveal"><span class="snum">01</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
               <h3 data-i18n="s1t">تطوير البرمجيات والأنظمة المخصصة</h3>
               <p data-i18n="s1d">أنظمة مصممة حول طريقة عملك أنت، لا حول قوالب جاهزة تفرض عليك طريقتها.</p>
-              <a class="slink" href="#contact" data-service-link="software"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="software"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">02</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19z"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.6 1.4A4 4 0 0 0 7 19z"/></svg></div>
               <h3 data-i18n="s2t">الأنظمة السحابية ومنصات SaaS</h3>
               <p data-i18n="s2d">منصات متعددة المستخدمين والفروع والمستأجرين، آمنة ومتاحة لفريقك من أي مكان.</p>
-              <a class="slink" href="#contact" data-service-link="saas"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="saas"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">03</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></div>
               <h3 data-i18n="s3t">الذكاء الاصطناعي والأتمتة</h3>
               <p data-i18n="s3d">مساعدون أذكياء يردون ويتابعون وينجزون المهام المتكررة، ويحوّلون لفريقك عند الحاجة.</p>
-              <a class="slink" href="#contact" data-service-link="ai"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="ai"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">04</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
               <h3 data-i18n="s4t">حلول WhatsApp Business</h3>
               <p data-i18n="s4d">قناة تواصل منظمة لعملك: إدارة محادثات ومتابعة عملاء دون رسالة ضائعة.</p>
-              <a class="slink" href="#contact" data-service-link="whatsapp"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="whatsapp"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">05</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
               <h3 data-i18n="s5t">تصميم وتطوير المواقع</h3>
               <p data-i18n="s5d">مواقع شركات سريعة ومتجاوبة بالعربية والإنجليزية، مصممة لتحوّل الزائر إلى عميل.</p>
-              <a class="slink" href="#contact" data-service-link="website"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="website"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">06</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
               <h3 data-i18n="s6t">تصميم المتاجر الإلكترونية</h3>
               <p data-i18n="s6d">متاجر ومعارض رقمية تعرض منتجاتك وتستقبل الطلبات والحجوزات على مدار الساعة.</p>
-              <a class="slink" href="#contact" data-service-link="store"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="store"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">07</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7a5 5 0 0 1 0-10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7a5 5 0 0 1 0-10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></div>
               <h3 data-i18n="s7t">التكاملات والربط بين الأنظمة</h3>
               <p data-i18n="s7d">نربط أنظمتك الحالية ببعضها: الدفع والمحاسبة وإدارة العملاء وواجهات API.</p>
-              <a class="slink" href="#contact" data-service-link="integration"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="integration"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">08</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
               <h3 data-i18n="s8t">تصميم UI/UX</h3>
               <p data-i18n="s8d">واجهات وتجربة استخدام جميلة وسهلة، بالعربية والإنجليزية، على كل الشاشات.</p>
-              <a class="slink" href="#contact" data-service-link="uiux"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="uiux"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">09</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
               <h3 data-i18n="s9t">بناء الهوية البصرية والشعارات</h3>
               <p data-i18n="s9d">شعار مميز وهوية متكاملة بألوان وخطوط ودليل استخدام يليق بطموح شركتك.</p>
-              <a class="slink" href="#contact" data-service-link="design"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="design"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
             <article class="service reveal"><span class="snum">10</span>
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></div>
+              <div class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></div>
               <h3 data-i18n="s10t">التصميم الإعلاني والمطبوعات</h3>
               <p data-i18n="s10d">منشورات وحملات وبروشورات وبطاقات أعمال ومواد تسويقية تلفت النظر وتبيع.</p>
-              <a class="slink" href="#contact" data-service-link="ads"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
+              <a class="slink" href="#contact" data-service-link="ads"><span data-i18n="serviceCta">اطلب الخدمة</span><svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a>
             </article>
           </div>
 
@@ -377,7 +372,7 @@
               </ol>
               <a class="af-lp-btn af-lp-btn-primary" href="#contact" data-service-link="design">
                 <span data-i18n="brandCta">اطلب هويتك البصرية</span>
-                <svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
+                <svg class="af-ico flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>
               </a>
             </div>
           </article>
@@ -400,7 +395,7 @@
                 <div class="pui">
                   <div class="pside"><i></i><i></i><i></i><i></i></div>
                   <div class="pmain">
-                    <div class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><span class="plines"><i></i><i></i></span></div>
+                    <div class="prow"><span class="pic"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><span class="plines"><i></i><i></i></span></div>
                     <div class="pbars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:95%"></i></div>
                   </div>
                 </div>
@@ -410,12 +405,12 @@
                 <p class="par" data-i18n="pUsaAr">معارض السيارات الأمريكية المستوردة</p>
                 <p class="pdesc" data-i18n="pUsaDesc">من المزاد الأمريكي حتى باب معرضك: تتبّع السيارات والشحن والتكاليف، وعروض أسعار جاهزة لعملائك ومعرض رقمي عام.</p>
                 <ul class="pfeats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF1">المزادات والشحن وتتبّع السيارات</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF2">حاسبة استيراد وعروض أسعار PDF</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF3">معرض رقمي عام ومتابعة عملاء</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF1">المزادات والشحن وتتبّع السيارات</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF2">حاسبة استيراد وعروض أسعار PDF</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pUsaF3">معرض رقمي عام ومتابعة عملاء</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-web-production-772c86d8.up.railway.app" data-event="demo_click" data-system="usa" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   <a class="af-btn af-btn-ghost af-btn-sm" href="/systems/usa" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
@@ -427,7 +422,7 @@
                 <div class="pui">
                   <div class="pside"><i></i><i></i><i></i><i></i></div>
                   <div class="pmain">
-                    <div class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.6.7 2.8 2.8 0 0 1-5.6 0A2.8 2.8 0 0 1 3 6.5z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="plines"><i></i><i></i></span></div>
+                    <div class="prow"><span class="pic"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a2.8 2.8 0 0 1-5.6.7 2.8 2.8 0 0 1-5.6 0A2.8 2.8 0 0 1 3 6.5z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="plines"><i></i><i></i></span></div>
                     <div class="pbars"><i style="height:60%"></i><i style="height:42%"></i><i style="height:78%"></i><i style="height:52%"></i><i style="height:90%"></i><i style="height:68%"></i></div>
                   </div>
                 </div>
@@ -437,12 +432,12 @@
                 <p class="par" data-i18n="pShowAr">إدارة ومبيعات معارض السيارات</p>
                 <p class="pdesc" data-i18n="pShowDesc">نظام إدارة ومبيعات لمعارض السيارات المحلية: مخزون وحجوزات وتقسيط ومتابعة عملاء، ومعرض عام يعرض سياراتك للزوار.</p>
                 <ul class="pfeats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF1">إدارة المخزون والسيارات المتوفرة</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF2">المبيعات والحجوزات والتقسيط</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF3">معرض رقمي ومتابعة العملاء</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF1">إدارة المخزون والسيارات المتوفرة</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF2">المبيعات والحجوزات والتقسيط</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pShowF3">معرض رقمي ومتابعة العملاء</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-showroom-production.up.railway.app" data-event="demo_click" data-system="showroom" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   <a class="af-btn af-btn-ghost af-btn-sm" href="/systems/showroom" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
@@ -454,7 +449,7 @@
                 <div class="pui">
                   <div class="pside"><i></i><i></i><i></i><i></i></div>
                   <div class="pmain">
-                    <div class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><span class="plines"><i></i><i></i></span></div>
+                    <div class="prow"><span class="pic"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><span class="plines"><i></i><i></i></span></div>
                     <div class="pbars"><i style="height:52%"></i><i style="height:84%"></i><i style="height:46%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:92%"></i></div>
                   </div>
                 </div>
@@ -464,12 +459,12 @@
                 <p class="par" data-i18n="pEduAr">المدارس والمؤسسات التعليمية</p>
                 <p class="pdesc" data-i18n="pEduDesc">نظام إدارة مدارس ومؤسسات تعليمية يجمع الطلاب والمعلمين والفصول والحضور والدرجات والرسوم في مكان واحد.</p>
                 <ul class="pfeats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF1">الطلاب والمعلمون والفصول</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF2">الحضور والدرجات والجداول</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF3">الرسوم والعمليات الإدارية</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF1">الطلاب والمعلمون والفصول</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF2">الحضور والدرجات والجداول</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pEduF3">الرسوم والعمليات الإدارية</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-edu-production.up.railway.app" data-event="demo_click" data-system="edu" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   <a class="af-btn af-btn-ghost af-btn-sm" href="/systems/edu" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
@@ -481,7 +476,7 @@
                 <div class="pui">
                   <div class="pside"><i></i><i></i><i></i><i></i></div>
                   <div class="pmain">
-                    <div class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><span class="plines"><i></i><i></i></span></div>
+                    <div class="prow"><span class="pic"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><span class="plines"><i></i><i></i></span></div>
                     <div class="pbars"><i style="height:70%"></i><i style="height:50%"></i><i style="height:92%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:56%"></i></div>
                   </div>
                 </div>
@@ -491,12 +486,12 @@
                 <p class="par" data-i18n="pCarAr">خدمات السيارات ومراكز الصيانة</p>
                 <p class="pdesc" data-i18n="pCarDesc">حل متكامل لمغاسل السيارات وورش الصيانة أو الشركة التي تجمعهما: حجوزات وأوامر عمل وفواتير ومخزون وقطع غيار.</p>
                 <ul class="pfeats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF1">الحجوزات وأوامر العمل</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF2">الفواتير والعملاء والمركبات</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF3">المخزون وقطع الغيار والفروع</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF1">الحجوزات وأوامر العمل</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF2">الفواتير والعملاء والمركبات</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pCarF3">المخزون وقطع الغيار والفروع</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-car-service-production-d555f29c.up.railway.app" data-event="demo_click" data-system="car-service" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   <a class="af-btn af-btn-ghost af-btn-sm" href="/systems/car-service" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
@@ -508,7 +503,7 @@
                 <div class="pui">
                   <div class="pside"><i></i><i></i><i></i><i></i></div>
                   <div class="pmain">
-                    <div class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><span class="plines"><i></i><i></i></span></div>
+                    <div class="prow"><span class="pic"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><span class="plines"><i></i><i></i></span></div>
                     <div class="pbars"><i style="height:48%"></i><i style="height:76%"></i><i style="height:58%"></i><i style="height:94%"></i><i style="height:66%"></i><i style="height:82%"></i></div>
                   </div>
                 </div>
@@ -518,12 +513,12 @@
                 <p class="par" data-i18n="pLegalAr">الحلول الرقمية للمكاتب القانونية</p>
                 <p class="pdesc" data-i18n="pLegalDesc">نظام للمكاتب القانونية ينظّم القضايا والجلسات والعملاء والمستندات والمهام والفواتير، فلا يضيع موعد ولا ملف.</p>
                 <ul class="pfeats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF1">القضايا والجلسات والمواعيد</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF2">العملاء والمستندات والمهام</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF3">الفواتير والمتابعة القانونية</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF1">القضايا والجلسات والمواعيد</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF2">العملاء والمستندات والمهام</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pLegalF3">الفواتير والمتابعة القانونية</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-legal-production.up.railway.app" data-event="demo_click" data-system="legal" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   <a class="af-btn af-btn-ghost af-btn-sm" href="/systems/legal" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
@@ -535,7 +530,7 @@
                 <div class="pui">
                   <div class="pside"><i></i><i></i><i></i><i></i></div>
                   <div class="pmain">
-                    <div class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 0 1 6-7.7V8h4v2.3A8 8 0 0 1 20 18"/><path d="M2.5 18h19v2.5h-19z"/></svg></span><span class="plines"><i></i><i></i></span></div>
+                    <div class="prow"><span class="pic"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 0 1 6-7.7V8h4v2.3A8 8 0 0 1 20 18"/><path d="M2.5 18h19v2.5h-19z"/></svg></span><span class="plines"><i></i><i></i></span></div>
                     <div class="pbars"><i style="height:82%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:96%"></i></div>
                   </div>
                 </div>
@@ -545,12 +540,12 @@
                 <p class="par" data-i18n="pContAr">المقاولات والمعدات</p>
                 <p class="pdesc" data-i18n="pContDesc">منصة ERP لشركات المقاولات وتأجير وتشغيل المعدات الثقيلة: مشاريع وعقود وتكاليف ومعدات ومخازن ومشتريات ومالية.</p>
                 <ul class="pfeats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF1">المشاريع والعقود والتكاليف</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF2">المعدات الثقيلة وتشغيلها</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF3">المخازن والمشتريات والمالية</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF1">المشاريع والعقود والتكاليف</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF2">المعدات الثقيلة وتشغيلها</span></li>
+                <li><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pContF3">المخازن والمشتريات والمالية</span></li>
                 </ul>
                 <div class="pfoot">
-                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a class="af-btn af-btn-primary af-btn-sm" href="https://autoflow-cont-production.up.railway.app" data-event="demo_click" data-system="cont" target="_blank" rel="noopener"><span data-i18n="visitSystem">زيارة النظام</span><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                   <a class="af-btn af-btn-ghost af-btn-sm" href="/systems/cont" data-i18n="requestDemo">تعرّف على النظام</a>
                 </div>
               </div>
@@ -577,14 +572,14 @@
             <p data-i18n="sectorsSub">لكل قطاع لغته وعملياته وتحدياته. منتجاتنا وخدماتنا مبنية حول هذه التفاصيل، لا فوقها.</p>
           </div>
           <div class="sectors">
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><div><b data-i18n="sec1t">معارض واستيراد السيارات</b><span data-i18n="sec1d">مزادات وشحن ومبيعات ومعارض رقمية ومتابعة عملاء.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><div><b data-i18n="sec2t">الصيانة وخدمات السيارات</b><span data-i18n="sec2d">مغاسل وورش ومراكز عناية بحجوزات وأوامر عمل وفواتير.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><div><b data-i18n="sec3t">التعليم والمدارس</b><span data-i18n="sec3d">طلاب ومعلمون وحضور ودرجات ورسوم في نظام واحد.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><div><b data-i18n="sec4t">المكاتب القانونية</b><span data-i18n="sec4d">قضايا وجلسات ومستندات ومهام لا يضيع منها شيء.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 0 1 6-7.7V8h4v2.3A8 8 0 0 1 20 18"/><path d="M2.5 18h19v2.5h-19z"/></svg></span><div><b data-i18n="sec5t">المقاولات والمعدات</b><span data-i18n="sec5d">مشاريع وعقود وتكاليف ومعدات ثقيلة ومخازن ومالية.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></svg></span><div><b data-i18n="sec6t">الخدمات والتجارة الإلكترونية</b><span data-i18n="sec6d">منشآت خدمية ومتاجر إلكترونية تستقبل الطلبات على مدار الساعة.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-5 6 5v13"/><path d="M10 21v-6h4v6"/></svg></span><div><b data-i18n="sec7t">الشركات الناشئة والصغيرة</b><span data-i18n="sec7d">هوية وموقع ونظام يبدأ صغيرًا ويكبر معك خطوة بخطوة.</span></div></article>
-            <article class="sector reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><div><b data-i18n="sec8t">الجهات الخدمية والمؤسسات</b><span data-i18n="sec8d">أنظمة داخلية وتكاملات وأتمتة تختصر الإجراءات اليدوية.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></span><div><b data-i18n="sec1t">معارض واستيراد السيارات</b><span data-i18n="sec1d">مزادات وشحن ومبيعات ومعارض رقمية ومتابعة عملاء.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></span><div><b data-i18n="sec2t">الصيانة وخدمات السيارات</b><span data-i18n="sec2d">مغاسل وورش ومراكز عناية بحجوزات وأوامر عمل وفواتير.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><div><b data-i18n="sec3t">التعليم والمدارس</b><span data-i18n="sec3d">طلاب ومعلمون وحضور ودرجات ورسوم في نظام واحد.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.6 3.6 0 0 0 5 0z"/><path d="m19 6-2.5 6a3.6 3.6 0 0 0 5 0z"/></svg></span><div><b data-i18n="sec4t">المكاتب القانونية</b><span data-i18n="sec4d">قضايا وجلسات ومستندات ومهام لا يضيع منها شيء.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 0 1 6-7.7V8h4v2.3A8 8 0 0 1 20 18"/><path d="M2.5 18h19v2.5h-19z"/></svg></span><div><b data-i18n="sec5t">المقاولات والمعدات</b><span data-i18n="sec5d">مشاريع وعقود وتكاليف ومعدات ثقيلة ومخازن ومالية.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></svg></span><div><b data-i18n="sec6t">الخدمات والتجارة الإلكترونية</b><span data-i18n="sec6d">منشآت خدمية ومتاجر إلكترونية تستقبل الطلبات على مدار الساعة.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-5 6 5v13"/><path d="M10 21v-6h4v6"/></svg></span><div><b data-i18n="sec7t">الشركات الناشئة والصغيرة</b><span data-i18n="sec7d">هوية وموقع ونظام يبدأ صغيرًا ويكبر معك خطوة بخطوة.</span></div></article>
+            <article class="sector reveal"><span class="icon"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><div><b data-i18n="sec8t">الجهات الخدمية والمؤسسات</b><span data-i18n="sec8d">أنظمة داخلية وتكاملات وأتمتة تختصر الإجراءات اليدوية.</span></div></article>
           </div>
         </div>
       </section>
@@ -609,10 +604,10 @@
                 <p class="vdesc" data-i18n="valueDesc">كل مهمة يدوية متكررة هي وقت مدفوع مرتين: مرة في تنفيذها، ومرة في تصحيح أخطائها. الأتمتة الصحيحة تعيد هذا الوقت لفريقك ليبيعه ويخدم عميلك بدل أن يطارده في الجداول والرسائل.</p>
               </div>
               <ul class="value-list">
-                <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-i18n="v1t">وقت أقل في المهام المتكررة</span></b><span data-i18n="v1d">الردود والمتابعات والعروض تُنجز آليًا، وفريقك يركّز على البيع والخدمة.</span></li>
-                <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="v2t">أخطاء أقل ومتابعة لا تضيع</span></b><span data-i18n="v2d">كل طلب وموعد ومحادثة مسجلة ومتابَعة، فلا عميل يُنسى ولا موعد يفوت.</span></li>
-                <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="v3t">قرارات مبنية على بيانات</span></b><span data-i18n="v3d">لوحات وتقارير لحظية ترى بها مبيعاتك وعملياتك بدل التخمين.</span></li>
-                <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span data-i18n="v4t">نمو دون تضخيم فريقك</span></b><span data-i18n="v4d">نفس الفريق يخدم عملاء أكثر، لأن النظام يحمل عنه العبء الروتيني.</span></li>
+                <li><b><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-i18n="v1t">وقت أقل في المهام المتكررة</span></b><span data-i18n="v1d">الردود والمتابعات والعروض تُنجز آليًا، وفريقك يركّز على البيع والخدمة.</span></li>
+                <li><b><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="v2t">أخطاء أقل ومتابعة لا تضيع</span></b><span data-i18n="v2d">كل طلب وموعد ومحادثة مسجلة ومتابَعة، فلا عميل يُنسى ولا موعد يفوت.</span></li>
+                <li><b><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="v3t">قرارات مبنية على بيانات</span></b><span data-i18n="v3d">لوحات وتقارير لحظية ترى بها مبيعاتك وعملياتك بدل التخمين.</span></li>
+                <li><b><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span data-i18n="v4t">نمو دون تضخيم فريقك</span></b><span data-i18n="v4d">نفس الفريق يخدم عملاء أكثر، لأن النظام يحمل عنه العبء الروتيني.</span></li>
               </ul>
             </div>
           </div>
@@ -645,7 +640,7 @@
             <div class="af-hero-cta">
               <a class="af-lp-btn af-lp-btn-light" href="#contact" data-i18n="ctaStart">ابدأ مشروعك</a>
               <a class="af-lp-btn af-lp-btn-ghost" href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                 <span data-i18n="ctaWhatsApp">تحدث معنا واتساب</span>
               </a>
             </div>
@@ -662,27 +657,27 @@
           </div>
           <div class="faq">
             <div class="faq-item reveal">
-              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q1">كيف أبدأ؟ وهل يمكنني رؤية عرض توضيحي قبل القرار؟</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q1">كيف أبدأ؟ وهل يمكنني رؤية عرض توضيحي قبل القرار؟</span><span class="chev"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
               <div class="faq-a"><p data-i18n="a1">بالتأكيد. اختر «طلب عرض توضيحي» من أي منتج أو املأ نموذج التواصل، وسنعرض عليك النظام فعليًا ونشرح كيف يُخصَّص على مقاس عملك قبل أي التزام.</p></div>
             </div>
             <div class="faq-item reveal">
-              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q2">كم تستغرق مدة تنفيذ مشروعي؟</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q2">كم تستغرق مدة تنفيذ مشروعي؟</span><span class="chev"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
               <div class="faq-a"><p data-i18n="a2">تعتمد على حجم المشروع، لكننا نعمل على مراحل: تبدأ بالنسخة الأساسية التي تحتاجها فعلًا في أقرب وقت — وأسرع إن انطلقت من أحد منتجات العائلة — ثم نضيف المزايا تباعًا مع عروض دورية.</p></div>
             </div>
             <div class="faq-item reveal">
-              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q3">هل يمكنكم تطوير نظام موجود لديّ بدل بنائه من الصفر؟</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q3">هل يمكنكم تطوير نظام موجود لديّ بدل بنائه من الصفر؟</span><span class="chev"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
               <div class="faq-a"><p data-i18n="a3">نعم، نبدأ بمراجعة نظامك الحالي ونطوّر ما يمكن تطويره ونربطه بأنظمة أخرى عبر التكاملات، ولا نعيد البناء إلا عند الضرورة وبعد توضيح الأسباب لك.</p></div>
             </div>
             <div class="faq-item reveal">
-              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q4">هل تعمل حلولكم بالعربية والإنجليزية؟</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q4">هل تعمل حلولكم بالعربية والإنجليزية؟</span><span class="chev"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
               <div class="faq-a"><p data-i18n="a4">بالكامل: واجهات ثنائية اللغة باتجاهين RTL وLTR، ووضعان نهاري وليلي، وتجربة متجاوبة مع الجوال والتابلت والحاسوب — تمامًا كما ترى في هذا الموقع.</p></div>
             </div>
             <div class="faq-item reveal">
-              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q5">هل تشمل خدمتكم التصميم والهوية البصرية؟</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q5">هل تشمل خدمتكم التصميم والهوية البصرية؟</span><span class="chev"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
               <div class="faq-a"><p data-i18n="a5">نعم، لدينا خدمة متكاملة لبناء الهوية البصرية والتصميم: الشعارات والهويات، المطبوعات والمواد التسويقية، واجهات المواقع والتطبيقات، والتصاميم الإعلانية.</p></div>
             </div>
             <div class="faq-item reveal">
-              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q6">ماذا بعد إطلاق المشروع؟</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+              <button class="faq-q" type="button" aria-expanded="false"><span data-i18n="q6">ماذا بعد إطلاق المشروع؟</span><span class="chev"><svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
               <div class="faq-a"><p data-i18n="a6">لا نختفي بعد الإطلاق: ندرب فريقك، ونتابع الأداء، ونطوّر المزايا خطوة بخطوة كلما نما عملك واحتجت المزيد.</p></div>
             </div>
           </div>
@@ -698,7 +693,7 @@
                 <h2 data-i18n="contactTitle">جاهز تطوّر عملك؟</h2>
                 <p class="desc" data-i18n="contactDesc">أخبرنا بما تحتاجه — نظام جديد، عرض توضيحي لأحد منتجاتنا، أتمتة لواتساب، أو هوية بصرية — وسنرد عليك بخطة واضحة وخطوات عملية.</p>
                 <a class="af-lp-btn af-lp-btn-light" href="https://wa.me/96897238047" data-event="whatsapp_click" data-system="home" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                   <span data-i18n="contactCta">ابدأ المحادثة على واتساب</span>
                 </a>
                 <a class="phone" href="tel:+96897238047">+968 9723 8047</a>
@@ -749,7 +744,7 @@
                   <textarea class="af-input af-textarea" id="fMsg" name="message" data-i18n-ph="formMsgPh" placeholder="احكِ لنا باختصار عن مشروعك أو احتياجك…"></textarea>
                 </div>
                 <button class="af-lp-btn af-lp-btn-primary" type="submit">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+                  <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
                   <span data-i18n="formSend">إرسال عبر واتساب</span>
                 </button>
                 <p class="form-note" data-i18n="formNote">سيفتح واتساب ورسالتك منظمة وجاهزة للإرسال إلى فريقنا.</p>
@@ -778,7 +773,7 @@
           </nav>
           <div class="af-foot-col">
             <h4 class="af-foot-title" data-i18n="footerAiTitle">الذكاء الاصطناعي بمسؤولية</h4>
-            <p class="af-foot-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-i18n="footerAiNote">حلول الذكاء الاصطناعي عندنا تُبنى بمراجعة بشرية: المخرجات مسودات تُراجَع وتُعتمَد من فريقكم قبل الاستخدام، ولا تُعتمد تلقائياً.</span></p>
+            <p class="af-foot-note"><svg class="af-ico ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-i18n="footerAiNote">حلول الذكاء الاصطناعي عندنا تُبنى بمراجعة بشرية: المخرجات مسودات تُراجَع وتُعتمَد من فريقكم قبل الاستخدام، ولا تُعتمد تلقائياً.</span></p>
             <h4 class="af-foot-title" data-i18n="footerServicesTitle">خدماتنا</h4>
             <a href="#services" data-i18n="s1t">تطوير البرمجيات والأنظمة المخصصة</a><a href="#services" data-i18n="s2t">الأنظمة السحابية ومنصات SaaS</a><a href="#services" data-i18n="s3t">الذكاء الاصطناعي والأتمتة</a><a href="#services" data-i18n="s4t">حلول WhatsApp Business</a><a href="#services" data-i18n="s5t">تصميم وتطوير المواقع</a><a href="#services" data-i18n="s6t">تصميم المتاجر الإلكترونية</a><a href="#design" data-i18n="s9t">بناء الهوية البصرية والشعارات</a>
           </div>
@@ -788,11 +783,11 @@
     </footer>
 
     <button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+      <svg class="af-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
     </button>
 
     <a class="wa-float" href="https://wa.me/96897238047?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20AutoFlow%20Digital%20Solutions%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener" aria-label="تواصل معنا واتساب — Chat with us on WhatsApp">
-      <span class="wa-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.2C7.5 10.3 11.3 6.5 16 6.5s8.5 3.8 8.5 8.5-3.8 9.8-8.5 9.8zm4.7-6.6c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1a13.6 13.6 0 0 1-6.7-5.8c-.3-.4.2-.4.7-1.4.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1a15.4 15.4 0 0 0 6.2 6.5c2.3 1.3 3.2 1.4 4.4 1.2.7-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span class="wa-dot" aria-hidden="true"></span></span>
+      <span class="wa-ico"><svg class="af-ico" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.2C7.5 10.3 11.3 6.5 16 6.5s8.5 3.8 8.5 8.5-3.8 9.8-8.5 9.8zm4.7-6.6c-.3-.1-1.5-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1a13.6 13.6 0 0 1-6.7-5.8c-.3-.4.2-.4.7-1.4.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1a15.4 15.4 0 0 0 6.2 6.5c2.3 1.3 3.2 1.4 4.4 1.2.7-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg><span class="wa-dot" aria-hidden="true"></span></span>
       <span class="wa-label"><span class="wa-ar">تواصل معنا واتساب</span><span class="wa-en" hidden>Chat on WhatsApp</span></span>
     </a>
     <script src="/assets/home.js"></script>

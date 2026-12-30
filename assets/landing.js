@@ -136,6 +136,28 @@
     if (done) done.classList.add("show");
   }
 
+
+  /* One logo img only: swap its artwork (light/dark, full/mark <400px)
+     instead of rendering light+dark+mark imgs and hiding extras in CSS —
+     that pair rendering is what showed a repeated logo and pushed the
+     menu button off the header edge. */
+  function syncLogos() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var mark = window.innerWidth < 400;
+    document.querySelectorAll("img[data-logo-light]").forEach(function (img) {
+      var useMark = mark && img.getAttribute("data-logo-mark-light");
+      img.src = useMark
+        ? img.getAttribute(dark ? "data-logo-mark-dark" : "data-logo-mark-light")
+        : img.getAttribute(dark ? "data-logo-dark" : "data-logo-light");
+      if (img.classList.contains("af-site-logo-full") || img.classList.contains("af-site-logo-mark")) {
+        img.className = useMark ? "af-logo af-logo-mark af-site-logo-mark"
+                                : "af-logo af-logo-full af-site-logo-full";
+        img.width = useMark ? 40 : 133;
+        img.height = 40;
+      }
+    });
+  }
+  window.addEventListener("resize", syncLogos);
   function syncThemeLabel() {
     var themeBtn = document.getElementById("themeBtn");
     if (!themeBtn) return;
@@ -158,8 +180,10 @@
         document.documentElement.setAttribute("data-theme", next);
         try { localStorage.setItem("af-theme", next); } catch (e) { /* ignore */ }
         syncThemeLabel();
+        syncLogos();
       });
     }
+    syncLogos();
     var menuBtn = document.getElementById("menuBtn");
     var drawer = document.getElementById("landingDrawer");
     var drawerClose = document.getElementById("drawerClose");

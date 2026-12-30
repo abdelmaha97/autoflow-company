@@ -102,7 +102,7 @@ SYSTEMS = [
         "demo": "https://autoflow-car-service-production-d555f29c.up.railway.app",
         "sector_ar": "مغاسل السيارات والورش",
         "sector_en": "Car washes & workshops",
-        "hook_ar": "الحجوزات والاستقبال والفواتير ومتابعة الصيانة كلٌّ في دفتر؟",
+        "hook_ar": "الحجوزات والاستقبال والفواتير ومتابعة الصيانة كلّ في دفتر؟",
         "hook_en": "Bookings, reception, invoices and maintenance follow-up each in a different notebook?",
         "desc_ar": "نظام واحد للمغسلة أو الورشة أو الاثنين معًا: حجز واستقبال وفواتير ومتابعة صيانة، بفروع متعددة وبيانات موحّدة.",
         "desc_en": "One system for a wash, a workshop, or both together: bookings, reception, invoices and maintenance follow-up, multi-branch with unified data.",
@@ -190,16 +190,16 @@ def icon(name, size=24):
 
 # Central BrandLogo artwork + LangPill/ThemeButton markup (static rendering
 # of @autoflow/ui components; CSS/logos served by server.js from vendor/).
-# Central SiteHeader logo pair: full >=400px, mark below (ui.css
-# .af-site-logo-full/.af-site-logo-mark), each in light/dark artwork.
-LOGO = ('<img class="af-logo af-logo-full af-site-logo-full af-v-lt" src="/assets/shared/logo-full-on-light.webp" '
-        'alt="AutoFlow Digital Solutions" width="464" height="140" />'
-        '<img class="af-logo af-logo-full af-site-logo-full af-v-dk" src="/assets/shared/logo-full-on-dark.webp" '
-        'alt="AutoFlow Digital Solutions" width="464" height="140" />'
-        '<img class="af-logo af-logo-mark af-site-logo-mark af-v-lt" src="/assets/shared/logo-mark-on-light.webp" '
-        'alt="" width="140" height="140" />'
-        '<img class="af-logo af-logo-mark af-site-logo-mark af-v-dk" src="/assets/shared/logo-mark-on-dark.webp" '
-        'alt="" width="140" height="140" />')
+# ONE logo img only (Mohamed 2026-12-30: repeated logo + menu pushed off
+# the edge). Central BrandLogo classes/artwork; landing.js swaps the single
+# img's src between light/dark and full/mark (<400px) artwork — no pair of
+# imgs relying on CSS show/hide, so the logo can never render twice.
+LOGO = ('<img class="af-logo af-logo-full af-site-logo-full" src="/assets/shared/logo-full-on-light.webp" '
+        'alt="AutoFlow Digital Solutions" width="133" height="40" '
+        'data-logo-light="/assets/shared/logo-full-on-light.webp" '
+        'data-logo-dark="/assets/shared/logo-full-on-dark.webp" '
+        'data-logo-mark-light="/assets/shared/logo-mark-on-light.webp" '
+        'data-logo-mark-dark="/assets/shared/logo-mark-on-dark.webp" />')
 # Exact @autoflow/ui/vanilla langPillHTML markup (data-af-lang wiring).
 LANG_PILL = ('<span class="lang-pill" role="group" aria-label="اللغة">'
              f'<span class="lang-globe" aria-hidden="true">{icon("globe", 16)}</span>'
@@ -209,7 +209,8 @@ THEME_BTN = ('<button type="button" class="hdr-icon-btn theme-btn" id="themeBtn"
              'aria-label="الوضع الليلي" title="الوضع الليلي">'
              f'<span class="th-moon">{icon("moon", 18)}</span>'
              f'<span class="th-sun">{icon("sun", 18)}</span></button>')
-# Central .af-menu-btn rendered in the header actions: the 7-link header
+# Central .af-menu-btn as the LAST header child (inline-end edge, RTL/LTR),
+# outside the actions cluster: the 7-link header
 # hides inline links below 1100px in favour of it (ui.css 0.2.5).
 MENU_BTN = ('<button type="button" class="af-menu-btn" id="menuBtn" aria-label="القائمة" '
             'aria-expanded="false" aria-controls="landingDrawer">'
@@ -332,9 +333,10 @@ def render(system):
           <a href="/" {t("home")}/a>
 {nav}
         </nav>
-        <div class="af-site-top-actions">{LANG_PILL}{THEME_BTN}{MENU_BTN}</div>
+        <div class="af-site-top-actions">{LANG_PILL}{THEME_BTN}</div>{MENU_BTN}
       </div>
     </header>
+    <script>/* One-logo artwork before first paint (theme set by boot script). */(function(){{var i=document.querySelector('.af-site-logo img[data-logo-light]');if(!i)return;var d=document.documentElement.getAttribute('data-theme')==='dark',m=window.innerWidth<400;i.src=m?(d?i.getAttribute('data-logo-mark-dark'):i.getAttribute('data-logo-mark-light')):(d?i.getAttribute('data-logo-dark'):i.getAttribute('data-logo-light'));if(m){{i.className='af-logo af-logo-mark af-site-logo-mark';i.width=40;i.height=40}}}})();</script>
     <!-- Central @autoflow/ui drawer (af-drawer-backdrop/af-drawer-end/
          af-modal-head/af-drawer-body); only the nav links are content. -->
     <div class="af-drawer-backdrop" id="landingDrawer" hidden>
@@ -358,7 +360,7 @@ def render(system):
           <p class="audience" data-ar="{esc(system['sector_ar'])} — سلطنة عُمان" data-en="{esc(system['sector_en'])} — Sultanate of Oman">{esc(system['sector_ar'])} — سلطنة عُمان</p>
           <div class="af-hero-cta">
             <a class="af-lp-btn af-lp-btn-primary" href="{system['demo']}" target="_blank" rel="noopener" data-event="demo_click" data-system="{slug}" {t("try_demo")}/a>
-            <a class="af-lp-btn af-lp-btn-ghost" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}" {t("whatsapp")}/a>
+            <a class="af-lp-btn af-lp-btn-outline" href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}" {t("whatsapp")}/a>
             <a class="af-lp-btn af-lp-btn-outline" href="#interest" {t("interest")}/a>
           </div>
           <p class="demo-note" {t("demo_note")}/p>

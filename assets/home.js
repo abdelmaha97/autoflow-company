@@ -7,12 +7,35 @@
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Theme (saved choice wins, else light; never OS) ---------- */
+
+  /* One logo img only: swap its artwork (light/dark, full/mark <400px)
+     instead of rendering light+dark+mark imgs and hiding extras in CSS —
+     that pair rendering is what showed a repeated logo and pushed the
+     menu button off the header edge. */
+  function syncLogos() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var mark = window.innerWidth < 400;
+    document.querySelectorAll("img[data-logo-light]").forEach(function (img) {
+      var useMark = mark && img.getAttribute("data-logo-mark-light");
+      img.src = useMark
+        ? img.getAttribute(dark ? "data-logo-mark-dark" : "data-logo-mark-light")
+        : img.getAttribute(dark ? "data-logo-dark" : "data-logo-light");
+      if (img.classList.contains("af-site-logo-full") || img.classList.contains("af-site-logo-mark")) {
+        img.className = useMark ? "af-logo af-logo-mark af-site-logo-mark"
+                                : "af-logo af-logo-full af-site-logo-full";
+        img.width = useMark ? 40 : 133;
+        img.height = 40;
+      }
+    });
+  }
+  window.addEventListener("resize", syncLogos);
   var themeBtn = document.getElementById("themeBtn");
   function applyTheme(t, save) {
     root.setAttribute("data-theme", t);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t === "dark" ? "#0b1220" : "#0a2a6b");
     if (save) store.set("af-theme", t);
+    syncLogos();
     syncLabels();
   }
   themeBtn.addEventListener("click", function () {
