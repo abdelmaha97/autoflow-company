@@ -1,6 +1,6 @@
 /* AutoFlow system landing pages — company content only.
    Header/hero/footer/buttons/form fields and every unified property come
-   from central @autoflow/* 0.2.2 (assets/shared/tokens.css + ui.css, synced
+   from central @autoflow/* 0.2.3 (assets/shared/tokens.css + ui.css, synced
    from vendor/): .af-site-top, .af-hero, .af-site-foot, .af-lp-btn,
    .af-field/.af-label/.af-input. No local copies, aliases or overrides. */
 *{box-sizing:border-box}
@@ -29,7 +29,6 @@ section{padding-block:3rem}
   background:var(--af-card); border:1px solid var(--af-line); border-radius:var(--af-radius-lg);
   padding:1.4rem; box-shadow:var(--af-shadow);
 }
-.benefit .icon-badge{margin-bottom:.9rem}
 .benefit h3{margin:0 0 .4rem; font-size:1.12rem}
 .benefit p{margin:0; color:var(--af-muted)}
 .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:1rem; counter-reset:step}

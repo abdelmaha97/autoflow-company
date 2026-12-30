@@ -1,4 +1,4 @@
-# @autoflow/ui (0.2.2)
+# @autoflow/ui (0.2.3)
 
 Props-driven React components with **no business logic, no fetching, no router
 dependency** (plain `<a href>` or callbacks). Patterns follow AutoFlow USA and
@@ -13,12 +13,20 @@ import { Button, Card, StatCard, PageHead, DashboardShell, Sidebar, Header, Foot
 ```
 
 Components: `Button`, `Card`, `StatCard`, `Input`, `Select`, `SearchInput`,
-`Table`, `DataTable`, `Modal`/`Dialog`, `Alert`, `Toast`, `ToastStack`,
-`Badge`, `EmptyState`, `Loading`, `ErrorState`, `Pagination`, `Chips`, `PageHead`,
-`DashboardShell`, `Header`, `Sidebar`, `Footer`, `LoginCard`, `StatsStrip`,
-`BrandLogo`, `LangPill`, `ThemeButton`, and the USA site
-components copied literally: `LandingHero`, `HeroArt`, `SiteHeader`,
-`PublicHeader`, `SiteFooter` (content via props; USA defaults).
+`PasswordInput`, `Checkbox`, `Switch`, `FormGrid`, `Table`, `DataTable`
+(sortable/caption/footer), `Modal`/`Dialog` (sizes), `Drawer`, `Dropdown`,
+`Tabs`, `Alert`, `Toast`, `ToastStack`, `Badge`, `EmptyState`, `Loading`,
+`ErrorState`, `Pagination` (incl. `numbered`), `Chips`, `PageHead`,
+`DashboardShell`, `Header`, `Sidebar`, `Footer`, `LoginCard`,
+`RegistrationCard`, `StatsStrip`, `BrandLogo`, `LangPill`, `ThemeButton`.
+USA is the source for Header/nav/registration/screens/forms/buttons/tables/
+sidebar/cards; `LandingHero`, `HeroArt`, `SiteFooter` are the AutoFlow Legal
+Hero/Footer housed centrally (Legal imports them from here, no local copy);
+`SiteHeader`/`PublicHeader` are USA's.
+
+Non-React consumers: `import { buttonHTML, mountTabs, ... } from
+"@autoflow/ui/vanilla"` — same `.af-*` classes, HTML-escaped data, mount
+helpers return `destroy()`.
 Peer: `react ^18 || ^19`. Depends on `@autoflow/icons`, `@autoflow/utils`, `@autoflow/config`,
 `@autoflow/design-tokens` (exact-pinned, see root README version policy).
 Note: `ui.css` `@import`s the tokens CSS — bundlers (Next.js/webpack/Vite)

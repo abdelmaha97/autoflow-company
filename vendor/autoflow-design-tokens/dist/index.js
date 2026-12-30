@@ -28,8 +28,7 @@ export const shadows = {
     cardDark: "0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.28)",
     primary: "0 4px 12px rgba(29,78,216,.22)",
 };
-/** Breakpoints actually used by USA globals.css media queries (px, min-width). */
-export const breakpoints = { xs: 520, sm: 600, md: 760, lg: 960, xl: 1280 };
+// Breakpoints are canonical in @autoflow/config (0.2.3 dedupe).
 /** HeroUI theme mapping (Cont): USA anchors + interpolated ramp steps.
  *  Values are exactly Cont's former hand-maintained DEFAULT_BRAND_COLORS;
  *  tenant overrides (buildBrandCss) still win at runtime. Dark-mode lifts
@@ -58,5 +57,5 @@ export const siteColorsDark = {
     primary500: "#38B6FF", primary600: "#86a8ff", accent: "#fbbf24",
     pattern: "#86a8ff", surface: "#111a33", textMuted: "#9aa6c3",
 };
-export const tokens = { colors, colorsDark, siteColors, siteColorsDark, fontSans, radii, spacing, layout, shadows, breakpoints, heroui };
+export const tokens = { colors, colorsDark, siteColors, siteColorsDark, fontSans, radii, spacing, layout, shadows, heroui };
 export default tokens;

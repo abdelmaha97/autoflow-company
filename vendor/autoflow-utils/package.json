@@ -1,6 +1,6 @@
 {
   "name": "@autoflow/utils",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "AutoFlow pure helpers: OMR/baisa money, ar/en dates, Oman phone normalization, cx, clamp.",
   "type": "module",
@@ -23,5 +23,8 @@
   ],
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@autoflow/config": "0.2.3"
   }
 }

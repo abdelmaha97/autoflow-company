@@ -1,16 +1,17 @@
-# @autoflow/design-tokens (0.1.0)
+# @autoflow/design-tokens (0.2.3)
 
 Canonical AutoFlow design tokens, extracted from AutoFlow USA
 (`us-cars-oman/repo/web/app/globals.css`): navy `#0a2a6b`, brand `#1d4ed8`,
 IBM Plex Sans Arabic / IBM Plex Sans, light + dark palettes, radii, shadows,
-layout sizes, breakpoints.
+layout sizes. (Breakpoints: `@autoflow/config`.)
 
 ## Use
 ```css
 @import "@autoflow/design-tokens/tokens.css";
 ```
 ```ts
-import { colors, colorsDark, breakpoints, tokens } from "@autoflow/design-tokens";
+import { colors, colorsDark, tokens } from "@autoflow/design-tokens";
+import { breakpoints } from "@autoflow/config";
 ```
 CSS variables are `--af-*`. Legacy USA names (`--navy`, `--brand`, `--bg`, ...)
 are defined as aliases so existing system CSS keeps working during migration;

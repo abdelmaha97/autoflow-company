@@ -75,8 +75,8 @@ export declare const phone: {
  */
 export declare const versionPinPolicy: {
     readonly strategy: "exact-pin-while-0x";
-    readonly currentVersion: "0.2.2";
-    readonly allowedRange: "0.2.2";
+    readonly currentVersion: "0.2.3";
+    readonly allowedRange: "0.2.3";
     readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
     readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
 };
@@ -131,8 +131,8 @@ export declare const config: {
     };
     readonly versionPinPolicy: {
         readonly strategy: "exact-pin-while-0x";
-        readonly currentVersion: "0.2.2";
-        readonly allowedRange: "0.2.2";
+        readonly currentVersion: "0.2.3";
+        readonly allowedRange: "0.2.3";
         readonly upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.";
         readonly breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.";
     };

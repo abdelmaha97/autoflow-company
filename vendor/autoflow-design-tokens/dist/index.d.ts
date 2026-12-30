@@ -78,14 +78,6 @@ export declare const shadows: {
     readonly cardDark: "0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.28)";
     readonly primary: "0 4px 12px rgba(29,78,216,.22)";
 };
-/** Breakpoints actually used by USA globals.css media queries (px, min-width). */
-export declare const breakpoints: {
-    readonly xs: 520;
-    readonly sm: 600;
-    readonly md: 760;
-    readonly lg: 960;
-    readonly xl: 1280;
-};
 /** HeroUI theme mapping (Cont): USA anchors + interpolated ramp steps.
  *  Values are exactly Cont's former hand-maintained DEFAULT_BRAND_COLORS;
  *  tenant overrides (buildBrandCss) still win at runtime. Dark-mode lifts
@@ -263,13 +255,6 @@ export declare const tokens: {
         readonly card: "0 1px 2px rgba(10,42,107,.04), 0 6px 18px rgba(10,42,107,.06)";
         readonly cardDark: "0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.28)";
         readonly primary: "0 4px 12px rgba(29,78,216,.22)";
-    };
-    readonly breakpoints: {
-        readonly xs: 520;
-        readonly sm: 600;
-        readonly md: 760;
-        readonly lg: 960;
-        readonly xl: 1280;
     };
     readonly heroui: {
         readonly primary: {

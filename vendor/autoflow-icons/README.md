@@ -1,4 +1,4 @@
-# @autoflow/icons (0.2.2)
+# @autoflow/icons (0.2.3)
 
 Inline SVG stroke icons (24x24, `currentColor`), extracted verbatim from
 AutoFlow USA `components/Icon.tsx` (32 icons) plus the AutoFlow Rent additions

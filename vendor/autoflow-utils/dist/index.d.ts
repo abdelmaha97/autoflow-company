@@ -1,4 +1,4 @@
-export type Lang = "ar" | "en";
+import type { Lang } from "@autoflow/config";
 export declare const localeOf: (lang?: Lang) => "ar-OM" | "en-OM";
 /** Join class names, dropping falsy values. */
 export declare function cx(...parts: Array<string | false | null | undefined>): string;

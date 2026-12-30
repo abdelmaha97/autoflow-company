@@ -96,8 +96,20 @@ const OLD_TOKENS = new Set(("lp-top lp-wrap lp-top-in lp-logo lp-links lp-btn lp
   "brand-sub logo-light logo-dark icon-circle cta-row").split(" "));
 const localCss = (index.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? "") + "\n" + read("assets/landing.css");
 const cssNoComments = localCss.replace(/\/\*[\s\S]*?\*\//g, "");
+// Every class central ui.css/tokens.css defines (.af-* plus legacy USA names
+// like .icon-badge/.lang-pill/.theme-btn/.btn-ink) is central-only: local CSS
+// may use the classes in markup but must never select/redefine them.
+const centralCss = read("assets/shared/ui.css") + "\n" + read("assets/shared/tokens.css");
+const centralClasses = new Set();
+for (const chunk of centralCss.replace(/\/\*[\s\S]*?\*\//g, "").split("}")) {
+  const selector = chunk.split("{")[0];
+  if (selector.includes(";")) continue; // declaration fragment, not a selector
+  for (const c of selector.matchAll(/\.([A-Za-z][\w-]*)/g)) centralClasses.add(c[1]);
+}
 for (const m of cssNoComments.matchAll(/^\s*([^{@]+)\{/gm)) {
   if (m[1].includes(".af-")) fail(`local CSS overrides central class: ${m[1].trim()}`);
+  for (const c of m[1].matchAll(/\.([\w-]+)/g))
+    if (centralClasses.has(c[1])) fail(`local CSS selects central class .${c[1]}: ${m[1].trim()}`);
   for (const c of m[1].matchAll(/\.([\w-]+)/g))
     if (OLD_TOKENS.has(c[1])) fail(`local CSS redefines unified class .${c[1]}`);
 }
@@ -109,7 +121,7 @@ for (const page of [...pages, "tools/build-landings.py"])
       if (OLD_TOKENS.has(tok)) fail(`${page}: pre-unification class token "${tok}"`);
 ok("no local @autoflow/* copies, aliases or overrides; central classes only");
 
-// 8. Unified chrome (0.2.2): central logo assets only (no embedded logo
+// 8. Unified chrome (0.2.3): central logo assets only (no embedded logo
 //    copies), LangPill EN | عربي on every page (never English/العربية/AR
 //    toggle labels), theme button, dynamic footer year + developed-by.
 for (const page of pages) {

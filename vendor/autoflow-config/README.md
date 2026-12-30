@@ -1,4 +1,4 @@
-# @autoflow/config (0.2.2)
+# @autoflow/config (0.2.3)
 
 Shared config **values only** — no secrets, no env access, no business rules.
 

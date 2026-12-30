@@ -2,14 +2,17 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // @autoflow/ui — props-driven presentational components, no business logic,
 // no data fetching, no router dependency (plain <a href> / callbacks).
-// Patterns follow AutoFlow USA + Showroom/Rent components/ui.tsx (PageHead, Kpi,
-// Pill, Pager, Field, Table). Styling: ../ui.css (.af-* classes, tokens based).
+// Source of truth: AutoFlow USA for Header/nav/registration/screens/forms/
+// buttons/tables/sidebar/cards; Hero/Footer (LandingHero/HeroArt/SiteFooter)
+// are the AutoFlow Legal components, housed here centrally — Legal itself
+// imports them from @autoflow/ui and keeps no local copy. Styling: ../ui.css.
 // Import once in the app:  import "@autoflow/ui/ui.css";
-import { useEffect, useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Icon, iconPaths } from "@autoflow/icons";
 import { cx } from "@autoflow/utils";
 import { labels, langLabels } from "@autoflow/config";
 import { LOGO_FULL_LG, LOGO_FULL_SM, LOGO_LIGHT_DATA, LOGO_MARK, LOGO_RATIO } from "./brand-logo-data.js";
+import { paginationWindow } from "./vanilla.js";
 export function Button({ variant = "primary", size = "md", href, icon, loading, className, children, disabled, ...rest }) {
     const cls = cx("af-btn", `af-btn-${variant}`, size === "sm" && "af-btn-sm", className);
     const body = (_jsxs(_Fragment, { children: [loading ? _jsx("span", { className: "af-spinner", "aria-hidden": "true" }) : icon ? _jsx(Icon, { name: icon, size: 18 }) : null, children] }));
@@ -54,11 +57,17 @@ export function SearchInput({ value, onChange, placeholder, label, name = "q", c
 export function Table({ head, children, empty, className }) {
     return (_jsx("div", { className: cx("af-table-wrap", className), children: _jsxs("table", { className: "af-table", children: [_jsx("thead", { children: _jsx("tr", { children: head.map((h, i) => _jsx("th", { children: h }, i)) }) }), _jsxs("tbody", { children: [children, empty ? _jsx("tr", { children: _jsx("td", { colSpan: head.length, className: "af-muted", children: empty }) }) : null] })] }) }));
 }
-export function DataTable({ columns, rows, rowKey, empty }) {
-    return (_jsx("div", { className: "af-table-wrap", children: _jsxs("table", { className: "af-table", children: [_jsx("thead", { children: _jsx("tr", { children: columns.map((c) => _jsx("th", { className: c.numeric ? "af-num-cell" : undefined, children: c.header }, c.key)) }) }), _jsxs("tbody", { children: [rows.map((row, i) => (_jsx("tr", { children: columns.map((c) => _jsx("td", { className: c.numeric ? "af-num-cell af-num" : undefined, children: c.render(row) }, c.key)) }, rowKey(row, i)))), rows.length === 0 && empty ? _jsx("tr", { children: _jsx("td", { colSpan: columns.length, className: "af-muted", children: empty }) }) : null] })] }) }));
+export function DataTable({ columns, rows, rowKey, empty, caption, sort, onSort, footer, className }) {
+    return (_jsx("div", { className: cx("af-table-wrap", className), children: _jsxs("table", { className: "af-table", children: [caption && _jsx("caption", { className: "af-table-caption", children: caption }), _jsx("thead", { children: _jsx("tr", { children: columns.map((c) => {
+                            const active = sort?.key === c.key;
+                            return (_jsx("th", { className: c.numeric ? "af-num-cell" : undefined, "aria-sort": c.sortable ? (active ? (sort.direction === "asc" ? "ascending" : "descending") : "none") : undefined, children: c.sortable && onSort
+                                    ? _jsxs("button", { type: "button", className: "af-th-sort", onClick: () => onSort(c.key), children: [c.header, _jsx("span", { "aria-hidden": "true", children: active ? (sort.direction === "asc" ? " ↑" : " ↓") : " ↕" })] })
+                                    : c.header }, c.key));
+                        }) }) }), _jsxs("tbody", { children: [rows.map((row, i) => (_jsx("tr", { children: columns.map((c) => _jsx("td", { className: c.numeric ? "af-num-cell af-num" : undefined, children: c.render(row) }, c.key)) }, rowKey(row, i)))), rows.length === 0 && empty ? _jsx("tr", { children: _jsx("td", { colSpan: columns.length, className: "af-muted", children: empty }) }) : null] }), footer && _jsx("tfoot", { children: _jsx("tr", { children: _jsx("td", { colSpan: columns.length, children: footer }) }) })] }) }));
 }
 /* ---------- Modal / Dialog ---------- */
-export function Modal({ open, onClose, title, children, footer, closeLabel = "Close" }) {
+export function Modal({ open, onClose, title, children, footer, closeLabel = "Close", size = "md" }) {
+    const titleId = useId();
     useEffect(() => {
         if (!open)
             return;
@@ -69,7 +78,7 @@ export function Modal({ open, onClose, title, children, footer, closeLabel = "Cl
     }, [open, onClose]);
     if (!open)
         return null;
-    return (_jsx("div", { className: "af-modal-backdrop", onClick: onClose, children: _jsxs("div", { className: "af-modal", role: "dialog", "aria-modal": "true", "aria-label": typeof title === "string" ? title : undefined, onClick: (e) => e.stopPropagation(), children: [(title || closeLabel) && (_jsxs("div", { className: "af-modal-head", children: [title && _jsx("h2", { className: "af-modal-title", children: title }), _jsx("button", { type: "button", className: "af-icon-btn", onClick: onClose, "aria-label": closeLabel, children: _jsx(Icon, { name: "x", size: 18 }) })] })), _jsx("div", { className: "af-modal-body", children: children }), footer && _jsx("div", { className: "af-modal-foot af-actions", children: footer })] }) }));
+    return (_jsx("div", { className: "af-modal-backdrop", onClick: onClose, children: _jsxs("div", { className: cx("af-modal", size !== "md" && `af-modal-${size}`), role: "dialog", "aria-modal": "true", "aria-labelledby": title ? titleId : undefined, "aria-label": !title ? closeLabel : undefined, onClick: (e) => e.stopPropagation(), children: [(title || closeLabel) && (_jsxs("div", { className: "af-modal-head", children: [title && _jsx("h2", { id: titleId, className: "af-modal-title", children: title }), _jsx("button", { type: "button", className: "af-icon-btn", onClick: onClose, "aria-label": closeLabel, children: _jsx(Icon, { name: "x", size: 18 }) })] })), _jsx("div", { className: "af-modal-body", children: children }), footer && _jsx("div", { className: "af-modal-foot af-actions", children: footer })] }) }));
 }
 export const Dialog = Modal;
 /* ---------- Alert / Toast / Badge ---------- */
@@ -100,7 +109,7 @@ export function ErrorState({ title, children, onRetry, retryLabel = "Retry" }) {
     return (_jsxs("div", { className: "af-empty af-error-state", role: "alert", children: [_jsx("span", { className: "af-empty-ico af-tone-bad", "aria-hidden": "true", children: _jsx(Icon, { name: "alert", size: 26 }) }), title && _jsx("p", { className: "af-empty-title", children: title }), children && _jsx("div", { className: "af-muted", children: children }), onRetry && _jsx("div", { className: "af-actions af-empty-action", children: _jsx(Button, { variant: "ghost", size: "sm", onClick: onRetry, children: retryLabel }) })] }));
 }
 /* ---------- Pagination ---------- */
-export function Pagination({ page, pages, hrefForPage, onPage, prevLabel = "Previous", nextLabel = "Next", hideDisabled, label = "Pagination" }) {
+export function Pagination({ page, pages, hrefForPage, onPage, prevLabel = "Previous", nextLabel = "Next", hideDisabled, label = "Pagination", numbered = false, pageLabel }) {
     if (pages <= 1)
         return null;
     const control = (target, label, enabled) => {
@@ -110,7 +119,12 @@ export function Pagination({ page, pages, hrefForPage, onPage, prevLabel = "Prev
             return _jsx("a", { className: "af-btn af-btn-ghost af-btn-sm", href: hrefForPage(target), children: label });
         return _jsx("button", { type: "button", className: "af-btn af-btn-ghost af-btn-sm", onClick: () => onPage?.(target), children: label });
     };
-    return (_jsxs("nav", { className: "af-actions af-pagination", "aria-label": label, children: [control(page - 1, prevLabel, page > 1), _jsxs("span", { className: "af-small af-muted af-num", children: [page, " / ", pages] }), control(page + 1, nextLabel, page < pages)] }));
+    return (_jsxs("nav", { className: "af-actions af-pagination", "aria-label": label, children: [control(page - 1, prevLabel, page > 1), numbered ? paginationWindow(page, pages).map((n, i) => n === null
+                ? _jsx("span", { className: "af-pagination-gap", "aria-hidden": "true", children: "\u2026" }, `gap-${i}`)
+                : hrefForPage
+                    ? _jsx("a", { className: cx("af-btn af-btn-sm", n === page ? "af-btn-primary" : "af-btn-ghost"), href: hrefForPage(n), "aria-current": n === page ? "page" : undefined, "aria-label": pageLabel?.(n), children: n }, n)
+                    : _jsx("button", { type: "button", className: cx("af-btn af-btn-sm", n === page ? "af-btn-primary" : "af-btn-ghost"), onClick: () => onPage?.(n), "aria-current": n === page ? "page" : undefined, "aria-label": pageLabel?.(n), children: n }, n))
+                : _jsxs("span", { className: "af-small af-muted af-num", children: [page, " / ", pages] }), control(page + 1, nextLabel, page < pages)] }));
 }
 /** Link-based tabs/filters (?tab=…): work without JS, deep-linkable. Plain <a>, no router. */
 export function Chips({ items, label, className }) {
@@ -143,7 +157,7 @@ export function PublicHeader({ logo, name, sub, homeHref = "/", actions }) {
 export function Footer({ children, className }) {
     return _jsx("footer", { className: cx("af-footer", className), children: children });
 }
-/** USA SiteFooter, literally: without `full` the single centered bottom bar
+/** Legal SiteFooter, literally: without `full` the single centered bottom bar
  *  (variant "dash" = dashboard .dash-foot surface, "site" = navy .site-foot);
  *  with `full` the deep 3-column footer (brand/about, quick links + sign-in,
  *  AI note) over the same bottom bar. Content is props; defaults are USA's. */
@@ -184,7 +198,7 @@ export function HeroArt({ className, icon = "car" }) {
     const r = heroRound;
     return (_jsxs("svg", { viewBox: "0 0 520 520", className: className, "aria-hidden": "true", focusable: "false", children: [_jsx("defs", { children: _jsxs("radialGradient", { id: "hero-glow", cx: "50%", cy: "50%", r: "50%", children: [_jsx("stop", { offset: "0%", stopColor: "currentColor", stopOpacity: "0.18" }), _jsx("stop", { offset: "100%", stopColor: "currentColor", stopOpacity: "0" })] }) }), _jsx("circle", { cx: "260", cy: "260", r: "250", fill: "url(#hero-glow)" }), _jsx("circle", { cx: "260", cy: "260", r: "200", fill: "none", stroke: "currentColor", strokeOpacity: "0.12", strokeDasharray: "4 10" }), _jsx("circle", { cx: "260", cy: "260", r: "140", fill: "none", stroke: "currentColor", strokeOpacity: "0.1" }), _jsx("g", { opacity: "0.45", children: heroBack.map((c, i) => (_jsx("rect", { x: r(c.x - c.w / 2), y: r(c.y - 12), width: r(c.w), height: "24", rx: "12", fill: "currentColor", fillOpacity: r(c.o * 0.6), transform: `rotate(${r(c.a)} ${r(c.x)} ${r(c.y)})` }, `b${i}`))) }), _jsx("g", { children: heroFront.map((c, i) => (_jsxs("g", { transform: `rotate(${r(c.a)} ${r(c.x)} ${r(c.y)})`, children: [_jsx("rect", { x: r(c.x - c.w / 2), y: r(c.y - 14), width: r(c.w), height: "28", rx: "14", fill: "currentColor", fillOpacity: r(c.o) }), _jsx("rect", { x: r(c.x - c.w / 2 + 8), y: r(c.y - 4), width: r(c.w - 16), height: "8", rx: "4", fill: "var(--color-surface)", fillOpacity: "0.35" })] }, `f${i}`))) }), _jsx("circle", { cx: "260", cy: "260", r: "64", fill: "var(--color-surface)", fillOpacity: "0.92" }), _jsx("circle", { cx: "260", cy: "260", r: "64", fill: "none", stroke: "currentColor", strokeOpacity: "0.25", strokeWidth: "2" }), _jsx("g", { transform: "translate(212 212) scale(4)", fill: "none", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round", children: _jsx("path", { d: iconPaths[icon] }) })] }));
 }
-/** USA LandingHero literally (aurora + pattern fade, gradient title, ink/soft
+/** Legal LandingHero literally (aurora + pattern fade, gradient title, ink/soft
  *  CTAs, check points, floating art + stat card + glass chip). */
 export function LandingHero({ locale, t, artIcon = "car", chipIcon = "globe", ctaIcon = "logout" }) {
     return (_jsxs("section", { className: "bg-hero pattern-bg pattern-fade af-hero", children: [_jsxs("div", { className: "aurora", "aria-hidden": "true", children: [_jsx("span", {}), _jsx("span", {}), _jsx("span", {})] }), _jsxs("div", { className: "af-hero-in", children: [_jsxs("div", { className: "af-hero-copy", children: [_jsx("span", { className: "eyebrow animate-fade-up", children: t.eyebrow }), _jsx("h1", { className: "text-gradient animate-fade-up", style: { ["--i"]: 1 }, children: t.title }), _jsx("p", { className: "af-hero-sub animate-fade-up", style: { ["--i"]: 2 }, children: t.subtitle }), _jsxs("div", { className: "af-hero-cta animate-fade-up", style: { ["--i"]: 3 }, children: [_jsxs("a", { href: t.primaryHref, className: "btn-ink", children: [t.primaryCta, _jsx("span", { style: { display: "inline-flex", transform: locale === "ar" ? "scaleX(-1)" : undefined }, children: _jsx(Icon, { name: ctaIcon, size: 18 }) })] }), _jsx("a", { href: t.secondaryHref, className: "btn-soft", children: t.secondaryCta })] }), t.points && t.points.length > 0 && (_jsx("ul", { className: "af-hero-points animate-fade-up", style: { ["--i"]: 4 }, children: t.points.map((pt) => _jsxs("li", { children: [_jsx(Icon, { name: "tick", size: 18 }), " ", pt] }, pt)) }))] }), _jsxs("div", { className: "af-hero-art", children: [_jsx(HeroArt, { className: "animate-float", icon: artIcon }), _jsxs("div", { className: "af-hero-stat animate-fade-up", style: { ["--i"]: 4 }, children: [_jsx("b", { children: t.statValue }), _jsx("span", { children: t.statLabel })] }), _jsx("div", { className: "af-hero-chip", children: _jsx("div", { className: "animate-fade-up", style: { ["--i"]: 5 }, children: _jsxs("div", { className: "glass animate-float-slow af-hero-chip-in", children: [_jsx("span", { className: "icon-badge", children: _jsx(Icon, { name: chipIcon, size: 16 }) }), _jsx("span", { children: t.chip })] }) }) })] })] })] }));
@@ -239,4 +253,93 @@ export function LangPill({ lang, label, className, hrefs, formAction, nextPath, 
  *  Theme state/persistence stays per system; this is the only button. */
 export function ThemeButton({ label, className, onClick }) {
     return (_jsxs("button", { type: "button", className: `hdr-icon-btn theme-btn${className ? " " + className : ""}`, "aria-label": label, title: label, onClick: onClick, children: [_jsx("span", { className: "th-moon", children: _jsx(Icon, { name: "moon", size: 18 }) }), _jsx("span", { className: "th-sun", children: _jsx(Icon, { name: "sun", size: 18 }) })] }));
+}
+/** USA header dropdown panel (.hdr-pop) as a reusable menu: button trigger,
+ *  Escape/outside-click close, menu/menuitem roles. Items are links or actions. */
+export function Dropdown({ label, items, align = "end", className, buttonClassName }) {
+    const [open, setOpen] = useState(false);
+    const rootRef = useRef(null);
+    useEffect(() => {
+        if (!open)
+            return;
+        const onDoc = (e) => { if (!rootRef.current?.contains(e.target))
+            setOpen(false); };
+        const onKey = (e) => { if (e.key === "Escape")
+            setOpen(false); };
+        document.addEventListener("mousedown", onDoc);
+        document.addEventListener("keydown", onKey);
+        return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
+    }, [open]);
+    return (_jsxs("div", { className: cx("af-dropdown", className), ref: rootRef, children: [_jsxs("button", { type: "button", className: cx("af-btn af-btn-ghost af-btn-sm", buttonClassName), "aria-haspopup": "menu", "aria-expanded": open, onClick: () => setOpen((o) => !o), children: [label, _jsx(Icon, { name: "chevron-down", size: 16 })] }), open && (_jsx("div", { className: cx("af-dropdown-menu", align === "start" && "af-dropdown-menu-start"), role: "menu", children: items.map((item) => item.href && !item.disabled ? (_jsxs("a", { href: item.href, role: "menuitem", className: cx("af-dropdown-item", item.danger && "af-dropdown-item-danger"), onClick: () => setOpen(false), children: [item.icon && _jsx(Icon, { name: item.icon, size: 17 }), item.label] }, item.key)) : (_jsxs("button", { type: "button", role: "menuitem", disabled: item.disabled, className: cx("af-dropdown-item", item.danger && "af-dropdown-item-danger"), onClick: () => { setOpen(false); item.onSelect?.(); }, children: [item.icon && _jsx(Icon, { name: item.icon, size: 17 }), item.label] }, item.key))) }))] }));
+}
+/** Side drawer (mobile nav / filters): backdrop + panel from inline-start/end,
+ *  Escape/backdrop close, dialog semantics. Content is the caller's. */
+export function Drawer({ open, onClose, title, children, footer, side = "start", closeLabel = "Close" }) {
+    const titleId = useId();
+    useEffect(() => {
+        if (!open)
+            return;
+        const onKey = (e) => { if (e.key === "Escape")
+            onClose(); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [open, onClose]);
+    if (!open)
+        return null;
+    return (_jsx("div", { className: "af-drawer-backdrop", onClick: onClose, children: _jsxs("div", { className: cx("af-drawer", side === "end" && "af-drawer-end"), role: "dialog", "aria-modal": "true", "aria-labelledby": title ? titleId : undefined, "aria-label": !title ? closeLabel : undefined, onClick: (e) => e.stopPropagation(), children: [_jsxs("div", { className: "af-modal-head", children: [title && _jsx("h2", { id: titleId, className: "af-modal-title", children: title }), _jsx("button", { type: "button", className: "af-icon-btn", onClick: onClose, "aria-label": closeLabel, children: _jsx(Icon, { name: "x", size: 18 }) })] }), _jsx("div", { className: "af-drawer-body", children: children }), footer && _jsx("div", { className: "af-modal-foot af-actions", children: footer })] }) }));
+}
+/** In-page tabs (distinct from Chips, which are link tabs): roving selection,
+ *  Arrow/Home/End keys, tab/tabpanel wiring. Controlled or uncontrolled. */
+export function Tabs({ items, value, defaultValue, onChange, label, className }) {
+    const baseId = useId();
+    const [inner, setInner] = useState(defaultValue ?? items.find((i) => !i.disabled)?.key);
+    const active = value ?? inner;
+    const select = (key) => { setInner(key); onChange?.(key); };
+    const onKey = (e) => {
+        const enabled = items.filter((i) => !i.disabled);
+        const idx = enabled.findIndex((i) => i.key === active);
+        let next;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
+            const step = (e.key === "ArrowRight") !== rtl ? 1 : -1;
+            next = enabled[(idx + step + enabled.length) % enabled.length];
+        }
+        else if (e.key === "Home")
+            next = enabled[0];
+        else if (e.key === "End")
+            next = enabled[enabled.length - 1];
+        if (next) {
+            e.preventDefault();
+            select(next.key);
+            document.getElementById(`${baseId}-${next.key}-tab`)?.focus();
+        }
+    };
+    return (_jsxs("div", { className: cx("af-tabs", className), children: [_jsx("div", { className: "af-tablist", role: "tablist", "aria-label": label, onKeyDown: onKey, children: items.map((item) => (_jsx("button", { type: "button", role: "tab", id: `${baseId}-${item.key}-tab`, "aria-selected": item.key === active, "aria-controls": `${baseId}-${item.key}-panel`, tabIndex: item.key === active ? 0 : -1, disabled: item.disabled, className: "af-tab", onClick: () => select(item.key), children: item.label }, item.key))) }), items.map((item) => item.key === active && (_jsx("div", { role: "tabpanel", id: `${baseId}-${item.key}-panel`, "aria-labelledby": `${baseId}-${item.key}-tab`, className: "af-tabpanel", children: item.content }, item.key)))] }));
+}
+/** Toggle switch (settings screens): native checkbox semantics + switch role. */
+export function Switch({ checked, onChange, label, disabled, name }) {
+    return (_jsxs("label", { className: cx("af-switch-row", disabled && "af-switch-disabled"), children: [_jsx("button", { type: "button", role: "switch", "aria-checked": checked, disabled: disabled, name: name, className: cx("af-switch", checked && "af-switch-on"), onClick: () => onChange?.(!checked), children: _jsx("span", { className: "af-switch-thumb", "aria-hidden": "true" }) }), label && _jsx("span", { children: label })] }));
+}
+/** Checkbox with label/hint (USA forms). */
+export function Checkbox({ label, hint, className, ...rest }) {
+    const auto = useId();
+    const id = rest.id ?? auto;
+    return (_jsxs("div", { className: cx("af-check-row", className), children: [_jsx("input", { ...rest, id: id, type: "checkbox", className: "af-check" }), _jsxs("label", { htmlFor: id, children: [label, hint && _jsx("span", { className: "af-field-hint af-check-hint", children: hint })] })] }));
+}
+export function PasswordInput({ label, hint, error, full, id, className, showLabel = "Show password", hideLabel = "Hide password", autoComplete = "current-password", ...rest }) {
+    const auto = useId();
+    const fieldId = id ?? auto;
+    const [visible, setVisible] = useState(false);
+    return (_jsx(FieldWrap, { id: fieldId, label: label, hint: hint, error: error, required: rest.required, full: full, children: _jsxs("div", { className: "af-password", children: [_jsx("input", { id: fieldId, type: visible ? "text" : "password", dir: "ltr", autoComplete: autoComplete, className: cx("af-input", error ? "af-input-error" : undefined, className), "aria-invalid": error ? true : undefined, ...rest }), _jsx("button", { type: "button", className: "af-password-toggle", "aria-pressed": visible, "aria-label": visible ? hideLabel : showLabel, title: visible ? hideLabel : showLabel, onClick: () => setVisible((v) => !v), children: _jsx(Icon, { name: visible ? "eye-off" : "eye", size: 18 }) })] }) }));
+}
+/** Two-column form grid (USA screens): fields stack on phone, .af-field-full spans. */
+export function FormGrid({ children, className }) {
+    return _jsx("div", { className: cx("af-form-grid", className), children: children });
+}
+/** Registration screen card: USA login shell, wider for multi-field sign-up
+ *  (name/email/password/confirm), same navy patterned wrap + back link. */
+export function RegistrationCard({ title, subtitle, logo, lang, error, children, footer, backHref, backLabel }) {
+    return (_jsx("main", { className: "af-login-wrap", children: _jsxs("div", { className: "af-login-box af-register-box", children: [lang && _jsx("div", { className: "af-login-lang", children: lang }), _jsxs("section", { className: "af-card af-login-card af-register-card", children: [_jsxs("div", { className: "af-login-head", children: [logo, title && _jsx("h1", { children: title }), subtitle && _jsx("p", { className: "af-login-sub", children: subtitle })] }), error && _jsx(Alert, { tone: "bad", children: error }), children] }), backHref
+                    ? _jsx("a", { href: backHref, className: "af-login-back", children: backLabel })
+                    : footer && _jsx("div", { className: "af-login-foot", children: footer })] }) }));
 }

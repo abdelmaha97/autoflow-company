@@ -42,8 +42,8 @@ export const phone = { countryCode: "+968", nationalLength: 8 };
  */
 export const versionPinPolicy = {
     strategy: "exact-pin-while-0x",
-    currentVersion: "0.2.2",
-    allowedRange: "0.2.2",
+    currentVersion: "0.2.3",
+    allowedRange: "0.2.3",
     upgradeRule: "Read CHANGELOG.md, upgrade one system, verify visually (ar/en, light/dark, phone/desktop), then roll to the rest.",
     breakingChangeRule: "Breaking changes bump the minor while 0.x (0.1.0 -> 0.2.0) and the major from 1.0.0.",
 };
