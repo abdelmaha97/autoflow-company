@@ -487,7 +487,10 @@ def render(system):
         <div>
           <a class="phone" href="tel:+96897238047">+968 9723 8047</a>
           <a href="https://wa.me/96897238047" target="_blank" rel="noopener" data-wa="default" data-event="whatsapp_click" data-system="{slug}">WhatsApp</a>
-          <a href="mailto:autoflow.digitalsolutions@outlook.com">autoflow.digitalsolutions@outlook.com</a>
+          <a href="mailto:info@autoflowdigital.com">info@autoflowdigital.com</a>
+          <a href="https://www.instagram.com/autoflow.digitalsolutions" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/AutoFlowDigitalSolutions" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.linkedin.com/company/autoflow-digital-solutions/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <p {t("footer_tag")}/p>
       </div>

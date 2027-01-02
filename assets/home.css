@@ -287,6 +287,9 @@ html[dir="rtl"] .contact .phone{text-align:right}
 .contact .loc{color:#bfe0ff; font-weight:600; margin-top:6px}
 .contact .email{display:block; margin-top:10px; direction:ltr; text-align:start; font-family:"IBM Plex Sans",sans-serif; font-weight:700; font-size:1.05rem; color:#fff; overflow-wrap:anywhere}
 .contact .email-label{display:block; margin-top:18px; color:#bfe0ff; font-weight:600}
+.contact .social{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px; font-family:"IBM Plex Sans",sans-serif; font-weight:700; font-size:1.05rem}
+html[dir="rtl"] .contact .social{justify-content:flex-end}
+.contact .social a{color:#fff}
       .contact-form{background:var(--af-card); color:var(--af-ink); border-radius:24px; padding:30px; box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
 .contact-form h3{margin:0 0 20px; font-size:1.26rem}
 .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}

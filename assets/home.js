@@ -327,7 +327,7 @@
     a6: "We do not disappear after launch: we train your team, follow up on performance, and develop features step by step as your business grows.",
     contactTitle: "Ready to grow your business?",
     contactDesc: "Tell us what you need — a new system, a demo of one of our products, WhatsApp automation, or a brand identity — and we will reply with a clear plan and practical steps.",
-    contactCta: "Start the chat on WhatsApp", contactEmail: "Email us", contactLoc: "Sultanate of Oman",
+    contactCta: "Start the chat on WhatsApp", contactEmail: "Email us", contactFollow: "Follow us",contactLoc: "Sultanate of Oman",
     formTitle: "Request a free consultation",
     formName: "Name", formNamePh: "Your name or company name",
     formPhone: "Phone number", formPhonePh: "+968 ...",

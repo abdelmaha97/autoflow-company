@@ -11,7 +11,7 @@
   "use strict";
 
   var WHATSAPP_NUMBER = "96897238047";
-  var EMAIL = "autoflow.digitalsolutions@outlook.com";
+  var EMAIL = "info@autoflowdigital.com";
   function metaContent(name) {
     var el = document.querySelector('meta[name="' + name + '"]');
     return el ? el.getAttribute("content") || el.content || "" : "";
