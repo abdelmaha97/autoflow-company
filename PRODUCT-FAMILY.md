@@ -42,7 +42,7 @@ Service (Next) هو الوجهة الوحيدة لخدمات صيانة السي
 
 **الوصف:** نظام متكامل لمكاتب تأجير السيارات يشمل الأسطول والحجوزات والعقود والتسليم والاستلام والفواتير والمخالفات والصيانة والحجز العام.
 
-**المنصة الحالية:** https://autoflow-rent-production.up.railway.app
+**المنصة الحالية:** https://rent.autoflowdigital.com
 
 ### 4. AutoFlow Car Service (Next)
 
@@ -52,7 +52,7 @@ Service (Next) هو الوجهة الوحيدة لخدمات صيانة السي
 المتكاملة، بما يشمل الحجوزات وأوامر العمل والفواتير والعملاء والمخزون
 وقطع الغيار.
 
-**المنصة الحالية:** https://autoflow-car-service-next-production.up.railway.app/
+**المنصة الحالية:** https://car-service.autoflowdigital.com/
 
 ### 5. AutoFlow Legal
 

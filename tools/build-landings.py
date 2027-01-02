@@ -8,7 +8,7 @@ Guardrails (Mohamed 2026-12-30 evening): seven public systems in the
 canonical order USA / Showroom / Rent / Car Service (Next) / Legal / Edu /
 Cont (no Market; Rent is public again — Reels publishing stays deferred).
 The old car-service system is cancelled outright:
-AutoFlow Car Service (Next) at autoflow-car-service-next-production.up.railway.app is the sole
+AutoFlow Car Service (Next) at car-service.autoflowdigital.com is the sole
 destination for car-service; /systems/car-service is its landing page.
 no prices, no WhatsApp-AI-live claims, no Mohamed face/persona,
 Arabic first with full English, IBM Plex, blue/white.
@@ -25,7 +25,7 @@ SYSTEMS = [
         "slug": "usa",
         "icons": ['calc', 'ship', 'store', 'users'],
         "name": "AutoFlow USA",
-        "demo": "https://autoflow-web-production-772c86d8.up.railway.app",
+        "demo": "https://usa.autoflowdigital.com",
         "sector_ar": "معارض استيراد السيارات الأمريكية",
         "sector_en": "US-import car showrooms",
         "hook_ar": "لسّا تحسب تكلفة الاستيراد في Excel وتتابع الشحنات في الدفاتر؟",
@@ -51,7 +51,7 @@ SYSTEMS = [
         "slug": "showroom",
         "icons": ['car', 'store', 'receipt', 'users'],
         "name": "AutoFlow Showroom",
-        "demo": "https://autoflow-showroom-production.up.railway.app",
+        "demo": "https://showroom.autoflowdigital.com",
         "sector_ar": "معارض السيارات العامة",
         "sector_en": "Car showrooms",
         "hook_ar": "مخزونك وعملاؤك وعروضك موزعة بين الدفاتر والملفات؟",
@@ -77,7 +77,7 @@ SYSTEMS = [
         "slug": "rent",
         "icons": ['car', 'calendar', 'key', 'receipt'],
         "name": "AutoFlow Rent",
-        "demo": "https://autoflow-rent-production.up.railway.app",
+        "demo": "https://rent.autoflowdigital.com",
         "sector_ar": "مكاتب تأجير السيارات",
         "sector_en": "Car Rental Offices",
         "hook_ar": "حجوزات وعقود وأسطول في جداول لا تتكلم مع بعضها؟",
@@ -103,7 +103,7 @@ SYSTEMS = [
         "slug": "car-service",
         "icons": ['sliders', 'calendar', 'receipt', 'building'],
         "name": "AutoFlow Car Service (Next)",
-        "demo": "https://autoflow-car-service-next-production.up.railway.app/",
+        "demo": "https://car-service.autoflowdigital.com/",
         "sector_ar": "مغاسل السيارات والورش",
         "sector_en": "Car washes & workshops",
         "hook_ar": "الحجوزات والاستقبال والفواتير ومتابعة الصيانة كلّ في دفتر؟",
@@ -129,7 +129,7 @@ SYSTEMS = [
         "slug": "legal",
         "icons": ['doc', 'calendar', 'list', 'shield'],
         "name": "AutoFlow Legal",
-        "demo": "https://autoflow-legal-production.up.railway.app",
+        "demo": "https://legal.autoflowdigital.com",
         "sector_ar": "مكاتب المحاماة",
         "sector_en": "Law firms",
         "hook_ar": "القضايا والمواعيد والمستندات موزعة بين الملفات والمحادثات؟",
@@ -155,7 +155,7 @@ SYSTEMS = [
         "slug": "edu",
         "icons": ['graduation-cap', 'wallet', 'calendar', 'shield'],
         "name": "AutoFlow Edu",
-        "demo": "https://autoflow-edu-production.up.railway.app",
+        "demo": "https://edu.autoflowdigital.com",
         "sector_ar": "المدارس والمعاهد ومراكز التدريب",
         "sector_en": "Schools, institutes & training centers",
         "hook_ar": "الطلاب والرسوم والحضور وتواصل أولياء الأمور في جداول منفصلة؟",
@@ -181,7 +181,7 @@ SYSTEMS = [
         "slug": "cont",
         "icons": ['chart', 'wrench', 'key', 'clock'],
         "name": "AutoFlow Cont",
-        "demo": "https://autoflow-cont-production.up.railway.app",
+        "demo": "https://cont.autoflowdigital.com",
         "sector_ar": "المقاولات والمعدات والشاحنات",
         "sector_en": "Contracting, equipment & trucks",
         "hook_ar": "المشاريع والمعدات والتأجير والتكاليف في جداول لا تتكلم مع بعضها؟",
@@ -337,11 +337,11 @@ def render(system):
     <meta name="description" content="{esc(system['desc_ar'])}" />
     <meta name="autoflow-system" content="{slug}" />
     <meta name="autoflow-system-name" content="{esc(system['name'])}" />
-    <link rel="canonical" href="https://autoflow-company-production.up.railway.app/systems/{slug}" />
+    <link rel="canonical" href="https://autoflowdigital.com/systems/{slug}" />
     <meta property="og:title" content="{esc(title_ar)}" />
     <meta property="og:description" content="{esc(system['desc_ar'])}" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://autoflow-company-production.up.railway.app/systems/{slug}" />
+    <meta property="og:url" content="https://autoflowdigital.com/systems/{slug}" />
     <meta property="og:locale" content="ar_OM" />
     <meta property="og:locale:alternate" content="en_US" />
     <title data-ar="{esc(title_ar)}" data-en="{esc(title_en)}">{esc(title_ar)}</title>

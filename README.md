@@ -19,7 +19,7 @@ cards, contact form, meta/JSON-LD, landings) in the canonical order above;
 Rent returned publicly on Mohamed's 2026-12-30 evening decision (Reels
 publishing stays deferred — publish nothing). The old car-service system
 is cancelled outright: AutoFlow Car Service (Next) at
-https://autoflow-car-service-next-production.up.railway.app/ is the sole
+https://car-service.autoflowdigital.com/ is the sole
 destination for car services, and `/systems/car-service` is its landing
 page (every link on it points to the Next system). `npm test` enforces the
 order and that no reference to the old system remains.

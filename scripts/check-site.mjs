@@ -56,7 +56,7 @@ ok("no drift blues in pages / landing.css / landing generator");
 //    console, product cards, contact form, footer, JSON-LD meta, landing
 //    nav/drawer/others, generator, server slug list); Rent is public;
 //    the old car-service system is cancelled — Car Service (Next) at
-//    autoflow-car-service-next-production.up.railway.app is the sole
+//    car-service.autoflowdigital.com is the sole
 //    car-service destination and /systems/car-service is its landing
 //    page, so zero references to the old host/name may remain. The old
 //    host is matched by pattern (production not followed by -next) so
@@ -70,7 +70,7 @@ for (const slug of PUBLIC)
 if (/ستة|الستة|\bsix\b/i.test(index)) fail("homepage still claims six public products");
 const NAMES = ["AutoFlow USA", "AutoFlow Showroom", "AutoFlow Rent",
   "AutoFlow Car Service (Next)", "AutoFlow Legal", "AutoFlow Edu", "AutoFlow Cont"];
-const NEXT_URL = "https://autoflow-car-service-next-production.up.railway.app/";
+const NEXT_URL = "https://car-service.autoflowdigital.com/";
 const norm = (v) => (v === "carservice" ? "car-service" : v);
 const seq = (label, got, want = PUBLIC) => {
   if (JSON.stringify(got) !== JSON.stringify(want))
